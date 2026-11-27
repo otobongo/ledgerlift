@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The migration experience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --coal:#21201C; --coral:#FE805C; --rust:#C04A1A; --sand:#CCC5A3;
+        --paper:#FFFFFF; --bg:#EDEAE0; --line:#E4E0CC; --mute:#7A735F; --tint:#FFF6F2; --cream:#FBFAF5; }
+* { box-sizing:border-box; }
+html { background:var(--bg); scroll-behavior:smooth; }
+body { margin:0; padding:40px 16px 80px; font-family:'Inter','Helvetica Neue',Arial,sans-serif;
+       color:var(--coal); font-size:15.5px; line-height:1.65; -webkit-font-smoothing:antialiased; }
+.page { position:relative; max-width:860px; margin:0 auto 36px; background:var(--paper);
+        padding:52px 76px 56px; border-radius:4px;
+        box-shadow:0 1px 2px rgba(33,32,28,.06), 0 12px 32px rgba(33,32,28,.08); }
+.page.first { border-top:8px solid var(--coral); }
+.page.internal { background:var(--cream); }
+.page.internal.first { border-top:8px solid var(--sand); }
+.lh { display:flex; justify-content:space-between; align-items:center; margin-bottom:34px; }
+.lh img { height:32px; }
+.badge { font-size:10.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+         color:var(--rust); border:1.5px solid var(--coral); padding:5px 11px; border-radius:3px; }
+.badge.soft { color:var(--mute); border-color:var(--sand); }
+.internal .badge { color:var(--mute); border-color:var(--sand); background:#fff; }
+h1 { font-family:'Anton','Impact',sans-serif; font-weight:400; text-transform:uppercase;
+     letter-spacing:.01em; font-size:52px; line-height:1; margin:0 0 16px; }
+.meta { margin:0 0 28px; padding-bottom:22px; border-bottom:1px solid var(--line);
+        font-size:13.5px; color:var(--mute); letter-spacing:.01em; }
+.meta strong { color:var(--rust); font-weight:700; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; }
+.toc { display:flex; flex-wrap:wrap; gap:8px 10px; margin:-8px 0 30px; }
+.toc a { font-size:12px; font-weight:600; letter-spacing:.04em; color:var(--coal); border:1px solid var(--line);
+         background:#fff; border-radius:999px; padding:5px 12px; text-decoration:none; }
+.toc a:hover { border-color:var(--coral); color:var(--rust); }
+h2 { font-family:'Anton','Impact',sans-serif; font-weight:400; text-transform:uppercase;
+     letter-spacing:.03em; font-size:22px; margin:40px 0 12px; display:flex; align-items:center; gap:12px; }
+h2::before { content:''; width:22px; height:4px; background:var(--coral); flex:none; }
+.lh + h2, .meta + h2, .toc + h2 { margin-top:0; }
+h3 { font-size:15px; font-weight:700; color:var(--coal); margin:34px 0 6px; padding-top:18px; border-top:1px solid var(--line); }
+h3 + p { color:var(--mute); font-size:14px; margin-top:4px; }
+h3 + p::first-line { }
+h4 { margin:0 0 6px; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--rust); }
+p { margin:10px 0; }
+a { color:var(--rust); text-decoration:none; border-bottom:1px solid rgba(192,74,26,.3); }
+code { font-family:'SF Mono','Menlo',monospace; font-size:.86em; background:#F1EFE6; padding:1px 6px; border-radius:3px; }
+.internal code { background:#EEEBDD; }
+ul, ol { margin:10px 0; padding-left:0; list-style:none; }
+ol { counter-reset:n; }
+li { position:relative; padding-left:24px; margin:8px 0; }
+ul > li::before { content:''; position:absolute; left:4px; top:.72em; width:7px; height:7px;
+                  background:var(--coral); border-radius:1px; }
+ol > li { counter-increment:n; padding-left:34px; }
+ol > li::before { content:counter(n); position:absolute; left:0; top:.12em; width:23px; height:23px;
+                  border-radius:50%; background:var(--coal); color:#fff; font-size:12px;
+                  font-weight:700; display:flex; align-items:center; justify-content:center; }
+strong { font-weight:650; }
+blockquote { margin:14px 0; padding:14px 18px 14px 20px; background:var(--tint); border-left:4px solid var(--coral);
+             border-radius:0 4px 4px 0; font-size:15.5px; }
+blockquote p { margin:0; }
+.internal blockquote { background:#F3F1E6; border-left-color:var(--sand); }
+.cards { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:18px 0 8px; }
+.card { background:var(--cream); border:1px solid var(--line); border-radius:6px; padding:16px 18px 14px; }
+.card p { margin:0; font-size:14px; line-height:1.55; }
+.internal .card { background:#fff; }
+table { width:100%; border-collapse:collapse; margin:14px 0 8px; font-size:14px; }
+thead th { text-align:left; font-size:11px; font-weight:700; letter-spacing:.1em;
+           text-transform:uppercase; color:var(--mute); padding:0 12px 9px; border-bottom:2px solid var(--coal); }
+td { padding:11px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+td:first-child { width:30%; color:var(--mute); }
+td:first-child strong { color:var(--coal); font-weight:600; }
+td:first-child code { color:var(--coal); }
+tr:last-child td { border-bottom:none; }
+tbody tr:nth-child(odd) td { background:#FAF9F4; }
+.internal tbody tr:nth-child(odd) td { background:#F4F2E8; }
+td strong { color:var(--coal); }
+td.gcell { width:64px; padding-right:0; text-align:center; }
+.grade { display:inline-block; min-width:36px; padding:3px 0; border-radius:3px; text-align:center;
+         font-weight:800; font-size:12.5px; letter-spacing:.02em; }
+.g-a { background:var(--coal); color:#fff; }
+.g-b { background:#fff; color:var(--coal); border:1.5px solid var(--coal); }
+.g-c { background:#fff; color:var(--mute); border:1.5px solid var(--sand); }
+.g-d { background:#fff; color:var(--rust); border:1.5px solid var(--coral); }
+.g-f { background:var(--rust); color:#fff; }
+.pf { margin-top:48px; padding-top:14px; border-top:1px solid var(--line); font-size:10.5px;
+      letter-spacing:.14em; text-transform:uppercase; color:#9D937C; display:flex; justify-content:space-between; }
+@media (max-width:700px) {
+  .page { padding:36px 22px 40px; }
+  h1 { font-size:36px; }
+  .cards { grid-template-columns:1fr; }
+  td:first-child { width:40%; }
+}
+@page { size:A4; margin:0; }
+@media print {
+  html, body { background:#fff; padding:0; }
+  body { font-size:11.5px; }
+  .page { max-width:none; margin:0; box-shadow:none; border-radius:0; padding:18mm 18mm 16mm;
+          min-height:297mm; page-break-after:always; break-after:page; background:#fff; }
+  .page:last-child { page-break-after:auto; break-after:auto; }
+  h1 { font-size:36px; }
+  h2 { font-size:16px; margin-top:24px; break-after:avoid; }
+  h3 { break-after:avoid; }
+  li, tr, .card, blockquote { break-inside:avoid; }
+  .toc { display:none; }
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+</style></head>
+<body>
+<section class="page first">
+<header class="lh"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAxNiIgaGVpZ2h0PSIzMjMiIHZpZXdCb3g9IjAgMCAxMDE2IDMyMyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik03ODQuOTY2IDk5Ljc1NjhDNzc4LjE2NCAxMDIuMjQxIDc3My45OTYgMTA3LjI1MSA3NzMuMTk3IDExMy45MDNDNzcyLjgxIDExNy4xMjEgNzczLjg5OCAxMjEuNzg4IDc3NS42NzggMTI0LjU0N0M3NzguMjYxIDEyOC41NSA3ODMuMzk4IDEzMS42OTkgNzg4LjMzMiAxMzIuMzAyQzc5My4zNzUgMTMyLjkxOCA4MDAuNjE0IDEzMC4wMjMgODAzLjQ2NiAxMjYuMjQ5QzgwNi4zMDEgMTIyLjQ5NyA4MDYuODk1IDEyMC42ODkgODA2Ljg5NCAxMTUuODEyQzgwNi44OTQgMTExLjcwNyA4MDYuNzI1IDExMC44MDcgODA1LjUwMyAxMDguMzY5QzgwMy44NjkgMTA1LjEwOSA4MDAuNDg1IDEwMS44ODQgNzk3LjE5IDEwMC40NDRDNzk0LjIzIDk5LjE1MTcgNzg3LjYzNyA5OC43ODA2IDc4NC45NjYgOTkuNzU2OFpNNzQxLjQ3OCAxMTYuNDYxQzczNy4zMjUgMTE5Ljg0MyA3MzEuNDMgMTI1LjkzNSA3MjkuNDUzIDEyOC44ODZMNzI4LjYxMiAxMzAuMTQzTDc0NC4xNCAxNDUuMzQxTDc1OS42NjkgMTYwLjU0SDczNy43MTZINzE1Ljc2M0w3MTUuMzYzIDE2Mi4zODNDNzE0Ljg0NSAxNjQuNzc0IDcxNC44NDQgMTgwLjg3OCA3MTUuMzYyIDE4My4yNjdMNzE1Ljc2MSAxODUuMTA1TDczNy42MzEgMTg1LjIzM0w3NTkuNTAxIDE4NS4zNjFMNzQ0LjE0OSAyMDAuMzUyQzczNS43MDYgMjA4LjU5NyA3MjguNzkzIDIxNS41MDEgNzI4Ljc4OCAyMTUuNjkzQzcyOC43ODMgMjE1Ljg4NiA3MzAuNDQ4IDIxOC4wMDUgNzMyLjQ4NyAyMjAuNDAzQzczNi4wOTkgMjI0LjY0OSA3NDAuOTUxIDIyOS4xODIgNzQ0LjYwNSAyMzEuNzI2TDc0Ni40MTEgMjMyLjk4M0w3NjEuOTYgMjE3Ljc3N0w3NzcuNTA5IDIwMi41N1YyMjQuMDYxVjI0NS41NTNMNzc4Ljg5MSAyNDUuOTMxQzc4MC42MzcgMjQ2LjQwOCA4MDAuNTY3IDI0Ni40MyA4MDEuNzQ4IDI0NS45NTVDODAyLjU2NyAyNDUuNjI2IDgwMi42MjggMjQ0LjExNiA4MDIuNjI4IDIyNC4wODZWMjAyLjU3TDgxOC4wNzkgMjE3LjY4MUM4MjYuNTc3IDIyNS45OTIgODMzLjcyMSAyMzIuNzkyIDgzMy45NTcgMjMyLjc5MkM4MzUuODkyIDIzMi43OTIgODUxLjM1OCAyMTcuNjYyIDg1MS4zNTggMjE1Ljc2OEM4NTEuMzU4IDIxNS41MzggODQ0LjQwNyAyMDguNTQ3IDgzNS45MTMgMjAwLjIzMkw4MjAuNDY4IDE4NS4xMTVIODQyLjYzNkg4NjQuODA1TDg2NS4xNDkgMTgxLjk2NUM4NjUuNjAxIDE3Ny44MzggODY1LjYwNiAxNjguOTE3IDg2NS4xNTkgMTY0LjI1TDg2NC44MDQgMTYwLjU0SDg0Mi42MzZIODIwLjQ2OEw4MzUuOTEzIDE0NS40MjNDODQ0LjQwNyAxMzcuMTA4IDg1MS4zNTggMTMwLjExOCA4NTEuMzU4IDEyOS44ODhDODUxLjM1OCAxMjcuOTk0IDgzNS44OTMgMTEyLjg2MyA4MzMuOTU3IDExMi44NjNDODMzLjcyMSAxMTIuODYzIDgyMy43NjEgMTIyLjQxNiA4MTEuODI1IDEzNC4wOTNMNzkwLjEyMSAxNTUuMzIzTDc2OC40NzYgMTM0LjIxNkM3NTYuNTcyIDEyMi42MDcgNzQ2LjYzNSAxMTMuMDQyIDc0Ni4zOTUgMTEyLjk2MUM3NDYuMTU1IDExMi44OCA3NDMuOTQzIDExNC40NTUgNzQxLjQ3OCAxMTYuNDYxWk04MDUuMTY5IDE3MC42MTZMODE5Ljc5NCAxODQuODdMODExLjIxMSAxODUuMDA0TDgwMi42MjggMTg1LjEzOFYxOTMuNTk4VjIwMi4wNThMNzk2LjM2IDE5NS45NEw3OTAuMDkyIDE4OS44MjNMNzg0LjA1MSAxOTUuNzU2TDc3OC4wMTEgMjAxLjY5VjE5My40MDNWMTg1LjExNUw3NjkuMDk0IDE4NS4xMTJMNzYwLjE3NyAxODUuMTFMNzc0Ljk5NyAxNzAuNjM3Qzc4My4xNDggMTYyLjY3NyA3ODkuOTggMTU2LjIwOCA3OTAuMTggMTU2LjI2M0M3OTAuMzggMTU2LjMxNyA3OTcuMTI1IDE2Mi43NzYgODA1LjE2OSAxNzAuNjE2WiIgZmlsbD0iIzExMTAwRSIvPgo8cGF0aCBkPSJNMjI0LjgwMyAwQzI1OC41NjcgMC4wMDAyNTQ2MTIgMjg1Ljg5OSAyNy4zMzI3IDI4NS44OTkgNjEuMDk2N1YxMDAuMDg2SDIzMC4wMjdWNjkuOTM5NUMyMzAuMDI3IDY1LjkyMDEgMjI4LjQxOSA2Mi43MDQyIDIyNi4wMDggNTkuODkwNkMyMjMuNTk2IDU3LjQ3OTEgMjE5Ljk3OCA1NS44NzExIDIxNS45NTkgNTUuODcxMUMyMDguMzIyIDU2LjI3MzIgMjAyLjI5MyA2Mi43MDQ3IDIwMi4yOTMgNzAuMzQxOFYyNTIuNDI3QzIwMi4yOTMgMjYwLjQ2NiAyMDkuMTI2IDI2Ny4yOTkgMjE3LjE2NSAyNjYuNDk1QzIyNC40IDI2Ni4wOTMgMjMwLjAyNyAyNjAuMDY0IDIzMC4wMjcgMjUyLjgyOVYxODguOTE4SDIyMS4xODVWMTMzLjA0N0gyODUuODk5VjMxNi4zMzhIMjMxLjIzM0wyMzQuODUyIDMwNS4wODNIMjMwLjAyN0MyMjMuNTk2IDMxNS45MzYgMjA5LjUyOCAzMjIuMzY3IDE5NC42NTUgMzIyLjM2N0MxNzcuMzcxIDMyMi4zNjcgMTU5LjI4NCAzMTQuMzI4IDE1MS42NDYgMjk1LjQzN0MxNDguNDMxIDI4Ny4zOTggMTQ2LjQyMSAyNzguNTU0IDE0Ni40MjEgMjY5LjMxVjYxLjA5NjdDMTQ2LjQyMSAyNy4zMzI2IDE3My43NTQgMCAyMDcuNTE5IDBIMjI0LjgwM1pNMTQwLjI4MiAzMTYuNDM5SDgxLjk5OUw4MC4zOTA2IDI2Ni45OTlINTkuODkxNkw1OC4yODMyIDMxNi40MzlIMEwxNy4yODQyIDYuMTMwODZIMTIyLjk5OEwxNDAuMjgyIDMxNi40MzlaTTUxOS4xMDQgMTMzLjU1MUg1MjMuOTI3VjYuMTMwODZINTc5Ljc5OFYzMTYuNDM5SDUyMy45MjdMNDg3LjM0OSAxODkuNDIySDQ4Mi41MjVWMzE2LjQzOUg0MjYuNjUzVjYuMTMwODZINDgyLjUyNUw1MTkuMTA0IDEzMy41NTFaTTQxOS40NDIgNjEuODk4NEgzNDkuNTAyVjEzMy40NDZINDEwLjE5N1YxODkuMzE3SDM0OS41MDJWMjYwLjg2NUg0MTkuNDQyVjMxNi4zMzVIMjkzLjYzMVY2LjAyNjM3SDQxOS40NDJWNjEuODk4NFpNNzI3Ljg3MiA2MS44OTg0SDY4Ni4wNjhWMzE2LjMzNUg2MzAuMTk2VjYxLjg5ODRINTg3LjU5VjYuMDI2MzdINzI3Ljg3MlY2MS44OTg0Wk02MS45MDE0IDIxMS4xMjhINzcuOTc5NUw3Mi43NTM5IDYyLjAwMjlINjcuNTI4M0w2MS45MDE0IDIxMS4xMjhaIiBmaWxsPSIjMTExMDBFIi8+CjxwYXRoIGQ9Ik05NDYuMDQgMzE2LjE1OUg4OTAuMTUyVjYuMTQzNTVIMTAxNlY2MS45NjI0SDk0Ni4wNFYxMzMuNDQzSDk5Ny41MDVWMTg5LjI2MUg5NDYuMDRWMzE2LjE1OVoiIGZpbGw9IiMxMTEwMEUiLz4KPC9zdmc+Cg==" alt="Agent F"><div class="badge soft">Case study</div></header>
+<h1 id="the-migration-experience">The migration experience</h1><p class="meta"><strong>Case study · Product Design Engineer</strong> · Take-home,
+2–3 days · Followed by a live walkthrough with the team</p><nav class="toc"><a href="#the-situation">The situation</a><a href="#the-customer">The customer</a><a href="#what-you-build">What you build</a><a href="#things-to-think-about">Things to think about</a><a href="#what-to-hand-in">What to hand in</a><a href="#rules">Rules</a><a href="#the-walkthrough">The walkthrough</a></nav>
+<h2 id="the-situation">The situation</h2>
+<p>When a German company moves to a new accounting system, it brings
+years of history from the old one: invoices, payments, customers,
+suppliers. Our engine loads that history, books it, matches it against
+the bank account and works out what it cannot decide on its own.</p>
+<p>Across the industry this is the moment customers lose trust. The data
+arrives somewhere they cannot see, numbers appear without explanation,
+and the questions that are theirs to answer are buried in an export or
+an e-mail thread. A good migration feels different: the customer watches
+their books arrive, understands what happened, decides what only they
+can decide, and can show anyone where a number came from.</p>
+<p>The engine has already run for one customer. Your task is to design
+and build what that customer experiences.</p>
+
+<footer class="pf"><span>Agent F · Berlin</span><span>felix@agent-f.com</span><span>1 / 3</span></footer>
+</section>
+<section class="page">
+<header class="lh"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAxNiIgaGVpZ2h0PSIzMjMiIHZpZXdCb3g9IjAgMCAxMDE2IDMyMyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik03ODQuOTY2IDk5Ljc1NjhDNzc4LjE2NCAxMDIuMjQxIDc3My45OTYgMTA3LjI1MSA3NzMuMTk3IDExMy45MDNDNzcyLjgxIDExNy4xMjEgNzczLjg5OCAxMjEuNzg4IDc3NS42NzggMTI0LjU0N0M3NzguMjYxIDEyOC41NSA3ODMuMzk4IDEzMS42OTkgNzg4LjMzMiAxMzIuMzAyQzc5My4zNzUgMTMyLjkxOCA4MDAuNjE0IDEzMC4wMjMgODAzLjQ2NiAxMjYuMjQ5QzgwNi4zMDEgMTIyLjQ5NyA4MDYuODk1IDEyMC42ODkgODA2Ljg5NCAxMTUuODEyQzgwNi44OTQgMTExLjcwNyA4MDYuNzI1IDExMC44MDcgODA1LjUwMyAxMDguMzY5QzgwMy44NjkgMTA1LjEwOSA4MDAuNDg1IDEwMS44ODQgNzk3LjE5IDEwMC40NDRDNzk0LjIzIDk5LjE1MTcgNzg3LjYzNyA5OC43ODA2IDc4NC45NjYgOTkuNzU2OFpNNzQxLjQ3OCAxMTYuNDYxQzczNy4zMjUgMTE5Ljg0MyA3MzEuNDMgMTI1LjkzNSA3MjkuNDUzIDEyOC44ODZMNzI4LjYxMiAxMzAuMTQzTDc0NC4xNCAxNDUuMzQxTDc1OS42NjkgMTYwLjU0SDczNy43MTZINzE1Ljc2M0w3MTUuMzYzIDE2Mi4zODNDNzE0Ljg0NSAxNjQuNzc0IDcxNC44NDQgMTgwLjg3OCA3MTUuMzYyIDE4My4yNjdMNzE1Ljc2MSAxODUuMTA1TDczNy42MzEgMTg1LjIzM0w3NTkuNTAxIDE4NS4zNjFMNzQ0LjE0OSAyMDAuMzUyQzczNS43MDYgMjA4LjU5NyA3MjguNzkzIDIxNS41MDEgNzI4Ljc4OCAyMTUuNjkzQzcyOC43ODMgMjE1Ljg4NiA3MzAuNDQ4IDIxOC4wMDUgNzMyLjQ4NyAyMjAuNDAzQzczNi4wOTkgMjI0LjY0OSA3NDAuOTUxIDIyOS4xODIgNzQ0LjYwNSAyMzEuNzI2TDc0Ni40MTEgMjMyLjk4M0w3NjEuOTYgMjE3Ljc3N0w3NzcuNTA5IDIwMi41N1YyMjQuMDYxVjI0NS41NTNMNzc4Ljg5MSAyNDUuOTMxQzc4MC42MzcgMjQ2LjQwOCA4MDAuNTY3IDI0Ni40MyA4MDEuNzQ4IDI0NS45NTVDODAyLjU2NyAyNDUuNjI2IDgwMi42MjggMjQ0LjExNiA4MDIuNjI4IDIyNC4wODZWMjAyLjU3TDgxOC4wNzkgMjE3LjY4MUM4MjYuNTc3IDIyNS45OTIgODMzLjcyMSAyMzIuNzkyIDgzMy45NTcgMjMyLjc5MkM4MzUuODkyIDIzMi43OTIgODUxLjM1OCAyMTcuNjYyIDg1MS4zNTggMjE1Ljc2OEM4NTEuMzU4IDIxNS41MzggODQ0LjQwNyAyMDguNTQ3IDgzNS45MTMgMjAwLjIzMkw4MjAuNDY4IDE4NS4xMTVIODQyLjYzNkg4NjQuODA1TDg2NS4xNDkgMTgxLjk2NUM4NjUuNjAxIDE3Ny44MzggODY1LjYwNiAxNjguOTE3IDg2NS4xNTkgMTY0LjI1TDg2NC44MDQgMTYwLjU0SDg0Mi42MzZIODIwLjQ2OEw4MzUuOTEzIDE0NS40MjNDODQ0LjQwNyAxMzcuMTA4IDg1MS4zNTggMTMwLjExOCA4NTEuMzU4IDEyOS44ODhDODUxLjM1OCAxMjcuOTk0IDgzNS44OTMgMTEyLjg2MyA4MzMuOTU3IDExMi44NjNDODMzLjcyMSAxMTIuODYzIDgyMy43NjEgMTIyLjQxNiA4MTEuODI1IDEzNC4wOTNMNzkwLjEyMSAxNTUuMzIzTDc2OC40NzYgMTM0LjIxNkM3NTYuNTcyIDEyMi42MDcgNzQ2LjYzNSAxMTMuMDQyIDc0Ni4zOTUgMTEyLjk2MUM3NDYuMTU1IDExMi44OCA3NDMuOTQzIDExNC40NTUgNzQxLjQ3OCAxMTYuNDYxWk04MDUuMTY5IDE3MC42MTZMODE5Ljc5NCAxODQuODdMODExLjIxMSAxODUuMDA0TDgwMi42MjggMTg1LjEzOFYxOTMuNTk4VjIwMi4wNThMNzk2LjM2IDE5NS45NEw3OTAuMDkyIDE4OS44MjNMNzg0LjA1MSAxOTUuNzU2TDc3OC4wMTEgMjAxLjY5VjE5My40MDNWMTg1LjExNUw3NjkuMDk0IDE4NS4xMTJMNzYwLjE3NyAxODUuMTFMNzc0Ljk5NyAxNzAuNjM3Qzc4My4xNDggMTYyLjY3NyA3ODkuOTggMTU2LjIwOCA3OTAuMTggMTU2LjI2M0M3OTAuMzggMTU2LjMxNyA3OTcuMTI1IDE2Mi43NzYgODA1LjE2OSAxNzAuNjE2WiIgZmlsbD0iIzExMTAwRSIvPgo8cGF0aCBkPSJNMjI0LjgwMyAwQzI1OC41NjcgMC4wMDAyNTQ2MTIgMjg1Ljg5OSAyNy4zMzI3IDI4NS44OTkgNjEuMDk2N1YxMDAuMDg2SDIzMC4wMjdWNjkuOTM5NUMyMzAuMDI3IDY1LjkyMDEgMjI4LjQxOSA2Mi43MDQyIDIyNi4wMDggNTkuODkwNkMyMjMuNTk2IDU3LjQ3OTEgMjE5Ljk3OCA1NS44NzExIDIxNS45NTkgNTUuODcxMUMyMDguMzIyIDU2LjI3MzIgMjAyLjI5MyA2Mi43MDQ3IDIwMi4yOTMgNzAuMzQxOFYyNTIuNDI3QzIwMi4yOTMgMjYwLjQ2NiAyMDkuMTI2IDI2Ny4yOTkgMjE3LjE2NSAyNjYuNDk1QzIyNC40IDI2Ni4wOTMgMjMwLjAyNyAyNjAuMDY0IDIzMC4wMjcgMjUyLjgyOVYxODguOTE4SDIyMS4xODVWMTMzLjA0N0gyODUuODk5VjMxNi4zMzhIMjMxLjIzM0wyMzQuODUyIDMwNS4wODNIMjMwLjAyN0MyMjMuNTk2IDMxNS45MzYgMjA5LjUyOCAzMjIuMzY3IDE5NC42NTUgMzIyLjM2N0MxNzcuMzcxIDMyMi4zNjcgMTU5LjI4NCAzMTQuMzI4IDE1MS42NDYgMjk1LjQzN0MxNDguNDMxIDI4Ny4zOTggMTQ2LjQyMSAyNzguNTU0IDE0Ni40MjEgMjY5LjMxVjYxLjA5NjdDMTQ2LjQyMSAyNy4zMzI2IDE3My43NTQgMCAyMDcuNTE5IDBIMjI0LjgwM1pNMTQwLjI4MiAzMTYuNDM5SDgxLjk5OUw4MC4zOTA2IDI2Ni45OTlINTkuODkxNkw1OC4yODMyIDMxNi40MzlIMEwxNy4yODQyIDYuMTMwODZIMTIyLjk5OEwxNDAuMjgyIDMxNi40MzlaTTUxOS4xMDQgMTMzLjU1MUg1MjMuOTI3VjYuMTMwODZINTc5Ljc5OFYzMTYuNDM5SDUyMy45MjdMNDg3LjM0OSAxODkuNDIySDQ4Mi41MjVWMzE2LjQzOUg0MjYuNjUzVjYuMTMwODZINDgyLjUyNUw1MTkuMTA0IDEzMy41NTFaTTQxOS40NDIgNjEuODk4NEgzNDkuNTAyVjEzMy40NDZINDEwLjE5N1YxODkuMzE3SDM0OS41MDJWMjYwLjg2NUg0MTkuNDQyVjMxNi4zMzVIMjkzLjYzMVY2LjAyNjM3SDQxOS40NDJWNjEuODk4NFpNNzI3Ljg3MiA2MS44OTg0SDY4Ni4wNjhWMzE2LjMzNUg2MzAuMTk2VjYxLjg5ODRINTg3LjU5VjYuMDI2MzdINzI3Ljg3MlY2MS44OTg0Wk02MS45MDE0IDIxMS4xMjhINzcuOTc5NUw3Mi43NTM5IDYyLjAwMjlINjcuNTI4M0w2MS45MDE0IDIxMS4xMjhaIiBmaWxsPSIjMTExMDBFIi8+CjxwYXRoIGQ9Ik05NDYuMDQgMzE2LjE1OUg4OTAuMTUyVjYuMTQzNTVIMTAxNlY2MS45NjI0SDk0Ni4wNFYxMzMuNDQzSDk5Ny41MDVWMTg5LjI2MUg5NDYuMDRWMzE2LjE1OVoiIGZpbGw9IiMxMTEwMEUiLz4KPC9zdmc+Cg==" alt="Agent F"><div class="badge soft">Case study</div></header>
+
+
+<h2 id="the-customer">The customer</h2>
+<p>Nordlicht Werkzeuge GmbH is a fictional German tool wholesaler with
+around 100 customers and 60 suppliers. Three people will use what you
+build:</p>
+<ul>
+<li><strong>The finance lead</strong> runs the migration. They know the
+business and its numbers well and are not an accountant by training.
+Their goal: get the books into the new system and be able to stand
+behind every number in them.</li>
+<li><strong>The tax advisor</strong> is external and an accountant. They
+check the books before the first VAT return and want to trace any figure
+back to its source.</li>
+<li><strong>The managing director</strong> wants to know whether the
+move worked and whether anything needs them.</li>
+</ul>
+<p>The engine's output is in the folder <code>engine-output/</code>,
+described in <code>engine-output/README.md</code>. It is what our
+product's API returns for this customer. It is complete, and it contains
+what a real migration contains: things that loaded cleanly, things the
+engine is unsure about, decisions only the customer can make, and one
+load that failed and was retried.</p>
+<p>What the finance lead needs:</p>
+<ul>
+<li>To see their books arrive and understand what loaded, what did not,
+and how sure the system is.</li>
+<li>To make the decisions that are theirs, in a sensible order, and to
+see the effect of each.</li>
+<li>To open any number and see where it came from.</li>
+<li>To hand the result to their tax advisor with confidence.</li>
+</ul>
+<h2 id="what-you-build">What you build</h2>
+<p>A working front end for this customer, covering their journey from
+the first login to the moment they trust the result. Design it and build
+it. The tools are yours to choose.</p>
+<p>Every customer we onboard is a different business with different
+people, words and priorities. Build this so that the next customer can
+get their own version without a copy of your code.</p>
+<p>We expect you to use AI agents to build it. We are interested in how
+you direct them, and in what you decide yourself.</p>
+
+<footer class="pf"><span>Agent F · Berlin</span><span>felix@agent-f.com</span><span>2 / 3</span></footer>
+</section>
+<section class="page">
+<header class="lh"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAxNiIgaGVpZ2h0PSIzMjMiIHZpZXdCb3g9IjAgMCAxMDE2IDMyMyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik03ODQuOTY2IDk5Ljc1NjhDNzc4LjE2NCAxMDIuMjQxIDc3My45OTYgMTA3LjI1MSA3NzMuMTk3IDExMy45MDNDNzcyLjgxIDExNy4xMjEgNzczLjg5OCAxMjEuNzg4IDc3NS42NzggMTI0LjU0N0M3NzguMjYxIDEyOC41NSA3ODMuMzk4IDEzMS42OTkgNzg4LjMzMiAxMzIuMzAyQzc5My4zNzUgMTMyLjkxOCA4MDAuNjE0IDEzMC4wMjMgODAzLjQ2NiAxMjYuMjQ5QzgwNi4zMDEgMTIyLjQ5NyA4MDYuODk1IDEyMC42ODkgODA2Ljg5NCAxMTUuODEyQzgwNi44OTQgMTExLjcwNyA4MDYuNzI1IDExMC44MDcgODA1LjUwMyAxMDguMzY5QzgwMy44NjkgMTA1LjEwOSA4MDAuNDg1IDEwMS44ODQgNzk3LjE5IDEwMC40NDRDNzk0LjIzIDk5LjE1MTcgNzg3LjYzNyA5OC43ODA2IDc4NC45NjYgOTkuNzU2OFpNNzQxLjQ3OCAxMTYuNDYxQzczNy4zMjUgMTE5Ljg0MyA3MzEuNDMgMTI1LjkzNSA3MjkuNDUzIDEyOC44ODZMNzI4LjYxMiAxMzAuMTQzTDc0NC4xNCAxNDUuMzQxTDc1OS42NjkgMTYwLjU0SDczNy43MTZINzE1Ljc2M0w3MTUuMzYzIDE2Mi4zODNDNzE0Ljg0NSAxNjQuNzc0IDcxNC44NDQgMTgwLjg3OCA3MTUuMzYyIDE4My4yNjdMNzE1Ljc2MSAxODUuMTA1TDczNy42MzEgMTg1LjIzM0w3NTkuNTAxIDE4NS4zNjFMNzQ0LjE0OSAyMDAuMzUyQzczNS43MDYgMjA4LjU5NyA3MjguNzkzIDIxNS41MDEgNzI4Ljc4OCAyMTUuNjkzQzcyOC43ODMgMjE1Ljg4NiA3MzAuNDQ4IDIxOC4wMDUgNzMyLjQ4NyAyMjAuNDAzQzczNi4wOTkgMjI0LjY0OSA3NDAuOTUxIDIyOS4xODIgNzQ0LjYwNSAyMzEuNzI2TDc0Ni40MTEgMjMyLjk4M0w3NjEuOTYgMjE3Ljc3N0w3NzcuNTA5IDIwMi41N1YyMjQuMDYxVjI0NS41NTNMNzc4Ljg5MSAyNDUuOTMxQzc4MC42MzcgMjQ2LjQwOCA4MDAuNTY3IDI0Ni40MyA4MDEuNzQ4IDI0NS45NTVDODAyLjU2NyAyNDUuNjI2IDgwMi42MjggMjQ0LjExNiA4MDIuNjI4IDIyNC4wODZWMjAyLjU3TDgxOC4wNzkgMjE3LjY4MUM4MjYuNTc3IDIyNS45OTIgODMzLjcyMSAyMzIuNzkyIDgzMy45NTcgMjMyLjc5MkM4MzUuODkyIDIzMi43OTIgODUxLjM1OCAyMTcuNjYyIDg1MS4zNTggMjE1Ljc2OEM4NTEuMzU4IDIxNS41MzggODQ0LjQwNyAyMDguNTQ3IDgzNS45MTMgMjAwLjIzMkw4MjAuNDY4IDE4NS4xMTVIODQyLjYzNkg4NjQuODA1TDg2NS4xNDkgMTgxLjk2NUM4NjUuNjAxIDE3Ny44MzggODY1LjYwNiAxNjguOTE3IDg2NS4xNTkgMTY0LjI1TDg2NC44MDQgMTYwLjU0SDg0Mi42MzZIODIwLjQ2OEw4MzUuOTEzIDE0NS40MjNDODQ0LjQwNyAxMzcuMTA4IDg1MS4zNTggMTMwLjExOCA4NTEuMzU4IDEyOS44ODhDODUxLjM1OCAxMjcuOTk0IDgzNS44OTMgMTEyLjg2MyA4MzMuOTU3IDExMi44NjNDODMzLjcyMSAxMTIuODYzIDgyMy43NjEgMTIyLjQxNiA4MTEuODI1IDEzNC4wOTNMNzkwLjEyMSAxNTUuMzIzTDc2OC40NzYgMTM0LjIxNkM3NTYuNTcyIDEyMi42MDcgNzQ2LjYzNSAxMTMuMDQyIDc0Ni4zOTUgMTEyLjk2MUM3NDYuMTU1IDExMi44OCA3NDMuOTQzIDExNC40NTUgNzQxLjQ3OCAxMTYuNDYxWk04MDUuMTY5IDE3MC42MTZMODE5Ljc5NCAxODQuODdMODExLjIxMSAxODUuMDA0TDgwMi42MjggMTg1LjEzOFYxOTMuNTk4VjIwMi4wNThMNzk2LjM2IDE5NS45NEw3OTAuMDkyIDE4OS44MjNMNzg0LjA1MSAxOTUuNzU2TDc3OC4wMTEgMjAxLjY5VjE5My40MDNWMTg1LjExNUw3NjkuMDk0IDE4NS4xMTJMNzYwLjE3NyAxODUuMTFMNzc0Ljk5NyAxNzAuNjM3Qzc4My4xNDggMTYyLjY3NyA3ODkuOTggMTU2LjIwOCA3OTAuMTggMTU2LjI2M0M3OTAuMzggMTU2LjMxNyA3OTcuMTI1IDE2Mi43NzYgODA1LjE2OSAxNzAuNjE2WiIgZmlsbD0iIzExMTAwRSIvPgo8cGF0aCBkPSJNMjI0LjgwMyAwQzI1OC41NjcgMC4wMDAyNTQ2MTIgMjg1Ljg5OSAyNy4zMzI3IDI4NS44OTkgNjEuMDk2N1YxMDAuMDg2SDIzMC4wMjdWNjkuOTM5NUMyMzAuMDI3IDY1LjkyMDEgMjI4LjQxOSA2Mi43MDQyIDIyNi4wMDggNTkuODkwNkMyMjMuNTk2IDU3LjQ3OTEgMjE5Ljk3OCA1NS44NzExIDIxNS45NTkgNTUuODcxMUMyMDguMzIyIDU2LjI3MzIgMjAyLjI5MyA2Mi43MDQ3IDIwMi4yOTMgNzAuMzQxOFYyNTIuNDI3QzIwMi4yOTMgMjYwLjQ2NiAyMDkuMTI2IDI2Ny4yOTkgMjE3LjE2NSAyNjYuNDk1QzIyNC40IDI2Ni4wOTMgMjMwLjAyNyAyNjAuMDY0IDIzMC4wMjcgMjUyLjgyOVYxODguOTE4SDIyMS4xODVWMTMzLjA0N0gyODUuODk5VjMxNi4zMzhIMjMxLjIzM0wyMzQuODUyIDMwNS4wODNIMjMwLjAyN0MyMjMuNTk2IDMxNS45MzYgMjA5LjUyOCAzMjIuMzY3IDE5NC42NTUgMzIyLjM2N0MxNzcuMzcxIDMyMi4zNjcgMTU5LjI4NCAzMTQuMzI4IDE1MS42NDYgMjk1LjQzN0MxNDguNDMxIDI4Ny4zOTggMTQ2LjQyMSAyNzguNTU0IDE0Ni40MjEgMjY5LjMxVjYxLjA5NjdDMTQ2LjQyMSAyNy4zMzI2IDE3My43NTQgMCAyMDcuNTE5IDBIMjI0LjgwM1pNMTQwLjI4MiAzMTYuNDM5SDgxLjk5OUw4MC4zOTA2IDI2Ni45OTlINTkuODkxNkw1OC4yODMyIDMxNi40MzlIMEwxNy4yODQyIDYuMTMwODZIMTIyLjk5OEwxNDAuMjgyIDMxNi40MzlaTTUxOS4xMDQgMTMzLjU1MUg1MjMuOTI3VjYuMTMwODZINTc5Ljc5OFYzMTYuNDM5SDUyMy45MjdMNDg3LjM0OSAxODkuNDIySDQ4Mi41MjVWMzE2LjQzOUg0MjYuNjUzVjYuMTMwODZINDgyLjUyNUw1MTkuMTA0IDEzMy41NTFaTTQxOS40NDIgNjEuODk4NEgzNDkuNTAyVjEzMy40NDZINDEwLjE5N1YxODkuMzE3SDM0OS41MDJWMjYwLjg2NUg0MTkuNDQyVjMxNi4zMzVIMjkzLjYzMVY2LjAyNjM3SDQxOS40NDJWNjEuODk4NFpNNzI3Ljg3MiA2MS44OTg0SDY4Ni4wNjhWMzE2LjMzNUg2MzAuMTk2VjYxLjg5ODRINTg3LjU5VjYuMDI2MzdINzI3Ljg3MlY2MS44OTg0Wk02MS45MDE0IDIxMS4xMjhINzcuOTc5NUw3Mi43NTM5IDYyLjAwMjlINjcuNTI4M0w2MS45MDE0IDIxMS4xMjhaIiBmaWxsPSIjMTExMDBFIi8+CjxwYXRoIGQ9Ik05NDYuMDQgMzE2LjE1OUg4OTAuMTUyVjYuMTQzNTVIMTAxNlY2MS45NjI0SDk0Ni4wNFYxMzMuNDQzSDk5Ny41MDVWMTg5LjI2MUg5NDYuMDRWMzE2LjE1OVoiIGZpbGw9IiMxMTEwMEUiLz4KPC9zdmc+Cg==" alt="Agent F"><div class="badge soft">Case study</div></header>
+
+
+<h2 id="things-to-think-about">Things to think about</h2>
+<blockquote>
+<p>The finance lead is not an accountant. The tax advisor is. They look
+at the same numbers.</p>
+</blockquote>
+<blockquote>
+<p>Nobody trusts a number they cannot open.</p>
+</blockquote>
+<blockquote>
+<p>There are 168 open questions. They are not equally important.</p>
+</blockquote>
+<blockquote>
+<p>Something will be missing, wrong or still loading. Decide what the
+customer sees then.</p>
+</blockquote>
+<blockquote>
+<p>This is the customer's data. Decide who sees what on screen.</p>
+</blockquote>
+<blockquote>
+<p>The next customer is not a tool wholesaler.</p>
+</blockquote>
+<h2 id="what-to-hand-in">What to hand in</h2>
+<div class="cards"><div class="card"><h4>Customer document</h4><p>One to two pages, written before you build: who uses this, what they
+see and do, and the questions they will ask. A press release and FAQ
+format works well</p></div><div class="card"><h4>Working front end</h4><p>Runs from a clean checkout with one documented command, against the
+files in <code>engine-output/</code>. Tests included</p></div><div class="card"><h4>Design rationale</h4><p>The journey, the key screens and why they are shaped this way: what
+you tried and rejected, and how a new customer gets their own
+version</p></div><div class="card"><h4>Agent log</h4><p>How you used AI agents: how you split the work, what context you
+gave them, what they got wrong and how you caught it. Include
+transcripts or logs</p></div><div class="card"><h4>Screen recording</h4><p>Five minutes at most: the finance lead's journey from first login to
+sign-off, narrated</p></div><div class="card"><h4>What you would measure</h4><p>How you would know, after launch, that customers get through this
+faster and trust it more</p></div></div>
+<h2 id="rules">Rules</h2>
+<ul>
+<li>Use any language, framework, tools and AI agents you like.</li>
+<li>Use only the provided data. Do not send it to a service you would
+not send real customer data to.</li>
+<li>Spend 2–3 days. A smaller product that is finished, polished and
+explained beats a larger one that is not. Write down what you left out
+and why.</li>
+<li>Keep everything in one repository or archive and share it with us
+before the walkthrough.</li>
+</ul>
+<h2 id="the-walkthrough">The walkthrough</h2>
+<p>You lead a walkthrough of what you built, starting from the customer,
+then take questions from the team. In the second half we bring you a new
+customer and work with you, live, on giving them their own version.
+Bring a machine with your project and your usual tools ready.</p>
+<p>Questions: <strong><a
+href="mailto:felix@agent-f.com">felix@agent-f.com</a></strong></p>
+
+<footer class="pf"><span>Agent F · Berlin</span><span>felix@agent-f.com</span><span>3 / 3</span></footer>
+</section>
+</body></html>
