@@ -70,3 +70,61 @@ describe("S5 hand-over", () => {
     expect(document.querySelector('[aria-busy="true"]')).not.toBeNull();
   });
 });
+
+describe("narrow screens", () => {
+  it("stacks the check table below 768 px, with a column name on each cell", async () => {
+    install();
+    renderAt("/handover", FL);
+    await screen.findByRole("heading", { level: 1, name: "Hand over to the tax advisor" });
+    const table = screen.getAllByRole("table")[0]!;
+    expect(table).toHaveClass("stack-table");
+    const first = table.querySelectorAll("tbody tr")[0]!;
+    expect([...first.querySelectorAll("td")].map((c) => c.getAttribute("data-label"))).toEqual(["Check", "Status", "What it found"]);
+  });
+});
+
+describe("sign-off signposting", () => {
+  const signOffLink = () => screen.getByRole("link", { name: /^Sign off/ });
+
+  it("lists Sign off last in the finance lead's sidebar, locked until hand-over", async () => {
+    install();
+    renderAt("/handover", FL);
+    await screen.findByRole("heading", { level: 1, name: "Hand over to the tax advisor" });
+    const nav = screen.getAllByRole("link").filter((l) => l.closest('[data-slot="sidebar-menu-item"]'));
+    expect(nav.at(-1)).toBe(signOffLink());
+    expect(signOffLink()).toHaveTextContent("Locked");
+    expect(screen.queryByRole("link", { name: "Next: sign off the books" })).not.toBeInTheDocument();
+  });
+
+  it("says Ready after hand-over, with a Next: sign off line on the hand-over page, and Signed once signed", async () => {
+    install({ events: [ev("handover", FL, "finance_lead", "2026-11-28T09:00:00.000Z")] });
+    renderAt("/handover", FL);
+    await screen.findByRole("heading", { level: 1, name: "Hand over to the tax advisor" });
+    expect(signOffLink()).toHaveTextContent("Ready");
+    expect(screen.getByRole("link", { name: "Next: sign off the books" })).toHaveAttribute("href", "/sign-off");
+  });
+
+  it("shows Signed in the sidebar after sign-off", async () => {
+    install({ events: [ev("handover", FL, "finance_lead", "2026-11-28T09:00:00.000Z"), ev("signoff", FL, "finance_lead", "2026-11-28T11:00:00.000Z")] });
+    renderAt("/handover", FL);
+    await screen.findByRole("heading", { level: 1, name: "Hand over to the tax advisor" });
+    expect(signOffLink()).toHaveTextContent("Signed");
+  });
+
+  it("words the disabled sign-off reason as Available after hand-over", async () => {
+    install();
+    renderAt("/sign-off", FL);
+    await screen.findByRole("heading", { level: 1, name: "Sign off the books" });
+    expect(screen.getByText("Available after hand-over")).toBeInTheDocument();
+  });
+
+  it("gives the advisor's sidebar the advisor's own state, never Can hand over", async () => {
+    install({ events: [ev("handover", FL, "finance_lead", "2026-11-28T09:00:00.000Z")] });
+    renderAt("/advisor", "tax-advisor");
+    await screen.findByRole("heading", { level: 1, name: "Hand-over" });
+    const link = screen.getAllByRole("link", { name: /^Hand-over/ })[0]!;
+    expect(link).not.toHaveTextContent("Can hand over");
+    expect(link).toHaveTextContent(/New, not opened|Opened/);
+    expect(document.body.textContent).not.toContain("Can hand over");
+  });
+});

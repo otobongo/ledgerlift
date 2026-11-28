@@ -2,6 +2,7 @@
   "app": {
     "productName": "Migration review",
     "demoSwitch": "Demo: switch user",
+    "switchUser": "Switch user",
     "demoSwitchHint": "This is a demo. Pick a person to see the app as they would.",
     "signedInAs": "Signed in as {name}",
     "skipToContent": "Skip to content",
@@ -69,6 +70,15 @@
     "opened": "Opened",
     "notOpened": "Not opened yet",
     "signed": "Signed",
+    "signLocked": "Locked",
+    "signReady": "Ready",
+    "advisor": {
+      "notReady": "Not handed over",
+      "ready": "Not handed over",
+      "handedOver": "New, not opened",
+      "opened": "Opened",
+      "signed": "Signed"
+    },
     "signedSentence": "Signed on {date} by {role}.",
     "notYet": "Not yet",
     "notYetSentence": "The books are not signed yet.",

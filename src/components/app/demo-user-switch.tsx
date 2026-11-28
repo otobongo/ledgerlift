@@ -36,3 +36,16 @@ export function DemoUserSwitch({ compact = false }: { compact?: boolean }) {
     </fieldset>
   );
 }
+
+/** The same switch, folded into the page header, for roles that have no sidebar to hold it. */
+export function DemoUserMenu() {
+  const t = useWords();
+  return (
+    <details className="group relative ml-auto text-sm">
+      <summary className="cursor-pointer list-none rounded-md px-2 py-1 underline underline-offset-[3px] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none">{t("app.switchUser")}</summary>
+      <div className="absolute right-0 z-20 mt-2 w-72 rounded-lg border bg-popover p-3 text-popover-foreground shadow-md">
+        <DemoUserSwitch compact />
+      </div>
+    </details>
+  );
+}

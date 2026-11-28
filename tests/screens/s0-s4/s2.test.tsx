@@ -2,11 +2,16 @@
 // S2 Questions: the queue, grouped by partner, bulk accept with blocked rows, filters, keyboard.
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { queueItems } from "../../../src/domain/queue";
+import { buildQueue, queueItems } from "../../../src/domain/queue";
 import { fixtures, testConfig } from "../../fixtures";
 import { renderAt, setup, version } from "./harness";
 
-afterEach(() => vi.unstubAllGlobals());
+const restore: (() => void)[] = [];
+const afterTest = (fn: () => void) => restore.push(fn);
+afterEach(() => {
+  vi.unstubAllGlobals();
+  while (restore.length) restore.pop()!();
+});
 const items = () => queueItems(fixtures(), testConfig(), null);
 const rows = () => [...document.querySelectorAll<HTMLAnchorElement>("[data-row-link]")];
 
@@ -15,9 +20,10 @@ describe("S2 Questions", () => {
     setup({ user: "finance-lead" });
     renderAt("/questions");
     expect(await screen.findByRole("heading", { level: 1, name: "Questions" })).toBeInTheDocument();
-    expect(screen.getByText(/0 of 30 answered\. EUR [\d,.]+ still open\./)).toBeInTheDocument();
+    expect(screen.getByText(/0 of 30 answered\. EUR [\d,.]+, USD [\d,.]+ still open\./)).toBeInTheDocument();
     expect(rows().length).toBe(30);
-    expect(screen.getAllByRole("heading", { level: 3 }).length).toBeGreaterThan(3);
+    expect(screen.getAllByRole("heading", { level: 2 }).length).toBeGreaterThan(3);
+    expect(screen.queryAllByRole("heading", { level: 3 }).length).toBe(0);
     expect(screen.getAllByText("Open").length).toBe(30);
     // Plain-word question types, not engine ids.
     expect(screen.getAllByText(/Rounding difference/).length).toBeGreaterThan(0);
@@ -39,10 +45,11 @@ describe("S2 Questions", () => {
     await screen.findByRole("heading", { level: 1, name: "Questions" });
     const eligible = items().filter((i) => i.bulk.eligible);
     expect(eligible.length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Can change VAT. Answer one at a time.").length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/Above EUR 1,000\.00\. Answer one at a time\./).length).toBeGreaterThan(0);
     const blockedBox = screen.getByRole("checkbox", { name: `Select ${items().find((i) => i.canChangeVat)!.decision.title}` });
     expect(blockedBox).toBeDisabled();
+    expect(blockedBox).toHaveAttribute("title", "Can change VAT. Answer one at a time.");
+    const overLimit = items().find((i) => i.bulk.reason === "aboveLimit")!;
+    expect(screen.getByRole("checkbox", { name: `Select ${overLimit.decision.title}` })).toHaveAttribute("title", "Above EUR 1,000.00. Answer one at a time.");
     await userEvent.click(screen.getByRole("button", { name: `Select the ${eligible.length} that can be accepted` }));
     await userEvent.click(screen.getByRole("button", { name: `Accept ${eligible.length} suggestion${eligible.length === 1 ? "" : "s"}` }));
     expect(await screen.findByText(new RegExp(`Accepted ${eligible.length} suggestions?\\. Recorded as one bulk action by Finance Lead \\(sample\\)`))).toBeInTheDocument();
@@ -113,6 +120,55 @@ describe("S2 Questions", () => {
     setup({ user: "finance-lead", failData: true });
     renderAt("/questions");
     expect(await screen.findByText("Something went wrong")).toBeInTheDocument();
+  });
+});
+
+describe("S2 calm queue", () => {
+  it("shows the bulk bar only once a row is selected, and the select link in the list header", async () => {
+    setup({ user: "finance-lead" });
+    renderAt("/questions");
+    await screen.findByRole("heading", { level: 1, name: "Questions" });
+    expect(screen.queryByRole("button", { name: /^Accept \d+ suggestion/ })).not.toBeInTheDocument();
+    const eligible = items().filter((i) => i.bulk.eligible);
+    await userEvent.click(screen.getByRole("checkbox", { name: `Select ${eligible[0]!.decision.title}` }));
+    expect(screen.getByRole("button", { name: "Accept 1 suggestion" })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Clear selection" }));
+    expect(screen.queryByRole("button", { name: /^Accept \d+ suggestion/ })).not.toBeInTheDocument();
+  });
+
+  it("puts the filters on one line, with the order as its last item", async () => {
+    setup({ user: "finance-lead" });
+    renderAt("/questions");
+    await screen.findByRole("heading", { level: 1, name: "Questions" });
+    const form = screen.getByRole("form", { name: "Filter the questions" });
+    const controls = within(form).getAllByRole("combobox");
+    expect(controls.map((c) => c.getAttribute("aria-label"))).toEqual(["Type", "Partner", "Order"]);
+    expect(within(form).getByRole("checkbox", { name: "Can change VAT" })).toBeInTheDocument();
+  });
+
+  it("opens the first open question beside the list at wide widths", async () => {
+    setup({ user: "finance-lead" });
+    const original = window.matchMedia;
+    afterTest(() => (window.matchMedia = original));
+    window.matchMedia = ((q: string) => ({ matches: true, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false })) as never;
+    renderAt("/questions");
+    const first = buildQueue(items(), testConfig())[0]!.items[0]!;
+    expect(await screen.findByRole("heading", { level: 1, name: first.decision.title })).toBeInTheDocument();
+  });
+
+  it("keeps the list when the width is narrow", async () => {
+    setup({ user: "finance-lead" });
+    renderAt("/questions");
+    expect(await screen.findByRole("heading", { level: 1, name: "Questions" })).toBeInTheDocument();
+  });
+
+  it("says on the row and in the detail that the engine's currency label is wrong", async () => {
+    setup({ user: "finance-lead" });
+    renderAt("/questions/D0123");
+    await screen.findByRole("heading", { level: 1, name: /Customer 018 paid 10\.01 USD more/ });
+    expect(screen.getAllByText("The engine labels this amount EUR; the invoice is in USD.").length).toBe(3); // two list rows and the detail
+    expect(screen.getAllByText("USD 10.01").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("In a currency the limit does not cover. Answer one at a time.").length).toBeGreaterThan(0);
   });
 });
 

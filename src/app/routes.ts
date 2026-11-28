@@ -27,7 +27,7 @@ export const SCREEN_CODE: Record<Screen, string> = {
 };
 
 /** Screens that appear in the sidebar, in role.screens order. */
-export const NAV_SCREENS: Screen[] = ["arrived", "questions", "handover", "advisor", "overview"];
+export const NAV_SCREENS: Screen[] = ["arrived", "questions", "handover", "signOff", "advisor", "overview"];
 
 export function pathFor(screen: Screen, params: { id?: string; n?: string | number } = {}): string {
   return SCREEN_PATH[screen].replace(":id", encodeURIComponent(params.id ?? "")).replace(":n", String(params.n ?? "1"));

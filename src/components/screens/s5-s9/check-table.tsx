@@ -92,7 +92,7 @@ export function CheckTable({ report }: { report: HandoverReport }) {
   const t = useWords();
   return (
     <div className={TABLE_WRAP}>
-      <Table>
+      <Table className="stack-table">
         <TableHeader>
           <TableRow>
             <TableHead className="w-[28%]">{t("s59.col.check")}</TableHead>
@@ -103,11 +103,11 @@ export function CheckTable({ report }: { report: HandoverReport }) {
         <TableBody>
           {report.checks.map((c) => (
             <TableRow key={c.id}>
-              <TableCell className="font-medium whitespace-normal">{t(`checks.${c.id}`)}</TableCell>
-              <TableCell>
+              <TableCell data-label={t("s59.col.check")} className="font-medium whitespace-normal">{t(`checks.${c.id}`)}</TableCell>
+              <TableCell data-label={t("s59.col.status")}>
                 <StatusBadge tone={c.status as Tone}>{statusWord(t, c)}</StatusBadge>
               </TableCell>
-              <TableCell className="whitespace-normal">
+              <TableCell data-label={t("s59.col.found")} className="whitespace-normal">
                 <Found check={c} />
               </TableCell>
             </TableRow>

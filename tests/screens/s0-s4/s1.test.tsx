@@ -34,6 +34,40 @@ describe("S1 What arrived", () => {
     expect(screen.getByText(/Invoice dates run from/)).toBeInTheDocument();
   });
 
+  it("each per-kind count with records behind it is an openable figure, and partners stay plain", async () => {
+    setup({ user: "finance-lead" });
+    renderAt("/arrived");
+    await screen.findByText("What came in");
+    const a = arrivalSummary(fixtures(), testConfig());
+    const table = screen.getAllByRole("table")[0]!;
+    const multi = a.kinds.find((k) => k.hasAmount && k.amounts.length > 1)!;
+    expect(multi).toBeTruthy(); // the fixtures have invoices in two currencies
+    const labelOf = (k: string) => (k === "salesInvoice" ? "Sales invoices" : k === "supplierInvoice" ? "Supplier invoices" : k === "creditNote" ? "Credit notes" : k === "bankTransaction" ? "Bank transactions" : k === "customer" ? "Customers" : "Suppliers");
+    for (const k of a.kinds.filter((x) => x.hasAmount)) {
+      const row = within(table).getByText(labelOf(k.kind)).closest("tr")!;
+      expect(within(row).getByRole("button", { name: `Open source of ${k.loaded} ${labelOf(k.kind)}` })).toBeInTheDocument();
+    }
+    const partner = within(table).getByText("Customers").closest("tr")!;
+    expect(within(partner).queryByRole("button", { name: /^Open source of \d+ Customers$/ })).not.toBeInTheDocument();
+    await userEvent.click(within(within(table).getByText(labelOf(multi.kind)).closest("tr")!).getByRole("button", { name: new RegExp(`^Open source of ${multi.loaded} `) }));
+    const dialog = await screen.findByRole("dialog", { name: "Where this number came from" });
+    expect(within(dialog).getByText(/each currency/)).toBeInTheDocument();
+  });
+
+  it("stacks its tables below 768 px: a class for the stacked layout and a column name on every cell", async () => {
+    setup({ user: "finance-lead" });
+    renderAt("/arrived");
+    await screen.findByText("What came in");
+    const tables = screen.getAllByRole("table");
+    expect(tables.length).toBeGreaterThanOrEqual(2);
+    for (const table of tables) {
+      expect(table).toHaveClass("stack-table");
+      for (const cell of table.querySelectorAll("tbody td:not([colspan])")) expect(cell.getAttribute("data-label")).toBeTruthy();
+    }
+    const first = tables[0]!.querySelector("tbody td")!;
+    expect(first.getAttribute("data-label")).toBe("Kind");
+  });
+
   it("a figure opens its source: duplicates are counted, not listed", async () => {
     setup({ user: "finance-lead" });
     renderAt("/arrived");

@@ -46,7 +46,7 @@ describe("S6 sign off", () => {
     install();
     renderAt("/sign-off", FL);
     expect(await screen.findByRole("button", { name: "Sign off books" })).toBeDisabled();
-    expect(screen.getAllByText("Off until the books are handed over.").length).toBe(1);
+    expect(screen.getAllByText("Available after hand-over").length).toBe(1);
     expect(screen.getByRole("link", { name: "Go to the hand-over" })).toHaveAttribute("href", "/handover");
   });
 

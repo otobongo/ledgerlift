@@ -1,5 +1,5 @@
 // Lookup maps over the engine data, built once per data set.
-import type { Account, BankTransaction, Decision, EngineData, Invoice, Partner } from "./types.ts";
+import type { Account, BankTransaction, Decision, EngineData, Invoice, MoneyJson, Partner } from "./types.ts";
 
 export interface DataIndex {
   data: EngineData;
@@ -52,6 +52,31 @@ export function invoicesOfDecision(idx: DataIndex, d: Decision): Invoice[] {
     if (r.transaction) for (const id of idx.transaction.get(r.transaction)?.match?.invoices ?? []) if (!ids.includes(id)) ids.push(id);
   }
   return ids.map((id) => idx.invoice.get(id)).filter((x): x is Invoice => !!x);
+}
+
+export interface QuestionAmount {
+  /** The amount with its currency corrected to the linked invoice's original currency. */
+  amount: MoneyJson | null;
+  /** The currency the engine put on the amount (null when there is no amount). */
+  engineCurrency: string | null;
+  /** True when the engine's label disagrees with the invoice's original currency. */
+  currencyMismatch: boolean;
+}
+
+/**
+ * The amount a question affects. The engine sometimes labels it EUR on a question about a USD invoice.
+ * When every linked invoice is in one currency and the engine's label is not that currency, the invoice's
+ * currency wins and `currencyMismatch` is set. The number is kept as the engine gave it.
+ */
+export function questionAmount(idx: DataIndex, d: Decision): QuestionAmount {
+  const a = d.amount_affected;
+  if (!a) return { amount: null, engineCurrency: null, currencyMismatch: false };
+  const currencies = new Set(invoicesOfDecision(idx, d).map((i) => i.original.gross.currency));
+  if (currencies.size === 1) {
+    const [cur] = [...currencies] as [string];
+    if (cur !== a.currency) return { amount: { amount: a.amount, currency: cur }, engineCurrency: a.currency, currencyMismatch: true };
+  }
+  return { amount: a, engineCurrency: a.currency, currencyMismatch: false };
 }
 
 /**

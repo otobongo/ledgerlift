@@ -134,3 +134,52 @@
   }
 }
 
+
+/* Below 768 px a data table stacks: each row becomes a block, each cell shows its column name above its value
+   (data-label on the cell). The header row stays for screen readers. Unlayered on purpose: it must beat the
+   utility classes on the cells. */
+@media (max-width: 767px) {
+  .stack-table,
+  .stack-table tbody,
+  .stack-table tr,
+  .stack-table td {
+    display: block;
+    width: 100%;
+  }
+  .stack-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .stack-table tr {
+    height: auto;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .stack-table td {
+    height: auto;
+    max-width: none;
+    padding: 0.25rem 0;
+    overflow: visible;
+    text-align: start;
+    text-overflow: clip;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .stack-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+  }
+  .stack-table td:empty {
+    display: none;
+  }
+  .stack-table td > * {
+    justify-content: flex-start;
+  }
+}

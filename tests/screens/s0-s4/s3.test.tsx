@@ -8,6 +8,25 @@ afterEach(() => vi.unstubAllGlobals());
 const h1 = (name: string | RegExp) => screen.findByRole("heading", { level: 1, name });
 const D1 = /ER-L00102-01511: gross in export is off by 0.01 EUR/;
 
+describe("S3 option effects", () => {
+  it("shows an effect that every option shares once, above the options", async () => {
+    setup({ user: "finance-lead" });
+    renderAt("/questions/D0038");
+    await h1(/ER-L00122-01303/);
+    expect(screen.getAllByText(/Books the expense to this account\./).length).toBe(1);
+    expect(screen.getByText("Each option: Books the expense to this account.")).toBeInTheDocument();
+  });
+
+  it("keeps each option's own effect when they differ", async () => {
+    setup({ user: "finance-lead" });
+    renderAt("/questions/D0001");
+    await h1(D1);
+    const group = screen.getByRole("radiogroup", { name: "Options" });
+    expect(group.textContent).toMatch(/rounding posting|Keeps|Books/i);
+    expect(screen.queryByText(/^Each option:/)).not.toBeInTheDocument();
+  });
+});
+
 describe("S3 Answer one question", () => {
   it("shows the question, the suggestion with why, the options and the records it touches", async () => {
     setup({ user: "finance-lead" });
@@ -32,7 +51,7 @@ describe("S3 Answer one question", () => {
     expect(within(box).getByText("Preview, not saved")).toBeInTheDocument();
     expect(within(box).getByText(/gets a rounding posting of/)).toBeInTheDocument();
     expect(within(box).getByText("This question can change VAT. Answer it on its own.")).toBeInTheDocument();
-    expect(box.textContent).toMatch(/Still open EUR [\d,.]+ to EUR [\d,.]+\./);
+    expect(box.textContent).toMatch(/Still open EUR [\d,.]+, USD [\d,.]+ to EUR [\d,.]+, USD [\d,.]+\./);
     expect(ctl.posts).toEqual([]);
   });
 

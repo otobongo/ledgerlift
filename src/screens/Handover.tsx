@@ -100,6 +100,13 @@ export default function HandoverScreen() {
             </span>
           </div>
         )}
+        {(handedOver || (answers.canSignOff && !signed)) && (
+          <p className="text-base">
+            <Link to={pathFor("signOff")} className="font-medium underline underline-offset-[3px]">
+              {t("s5.nextSignOff")}
+            </Link>
+          </p>
+        )}
         {h.state === "notReady" && (
           <Alert className="border-failed-edge bg-failed-surface text-failed" role="alert">
             <AlertTitle>{t("status.notReady")}</AlertTitle>
@@ -165,24 +172,16 @@ export default function HandoverScreen() {
         </Section>
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t pt-6">
-        {canHandOver && (
-          <>
-            <Button className="min-w-44" disabled={busy || h.blocked} aria-describedby="handover-reason" onClick={handOver}>
-              {label}
-            </Button>
-            <p id="handover-reason" className="text-sm text-muted-foreground">
-              {h.blocked ? t("s5.reason.blocked") : t("s5.reason.openAllowed")}
-            </p>
-          </>
-        )}
-        {(handedOver || (answers.canSignOff && !signed)) && (
-          <Link to={pathFor("signOff")} className="font-medium underline underline-offset-[3px]">
-            {t("s5.nextSignOff")}
-          </Link>
-        )}
-      </div>
+      {canHandOver && (
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t pt-6">
+          <Button className="min-w-44" disabled={busy || h.blocked} aria-describedby="handover-reason" onClick={handOver}>
+            {label}
+          </Button>
+          <p id="handover-reason" className="text-sm text-muted-foreground">
+            {h.blocked ? t("s5.reason.blocked") : t("s5.reason.openAllowed")}
+          </p>
+        </div>
+      )}
     </div>
   );
-
 }

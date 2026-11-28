@@ -10,6 +10,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
 import { AppSidebar, navScreens } from "@/components/app/app-sidebar";
 import { TraceSheet } from "@/components/app/trace-sheet";
+import { DemoUserMenu } from "@/components/app/demo-user-switch";
 import { useConfig, useCurrentUser, useLoadState, useWords } from "./data";
 import { pathFor } from "./routes";
 import { word, type Screen } from "@/domain/config";
@@ -95,6 +96,7 @@ export function Shell() {
             )}
           </BreadcrumbList>
         </Breadcrumb>
+        {!withSidebar && user && <DemoUserMenu />}
       </header>
       <main id="main" className="flex-1 p-4 md:p-6 xl:p-8">
         <MissingFiles />

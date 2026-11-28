@@ -1,7 +1,7 @@
 // S2 and S3 together: the list on the left (440 wide) and the open question on the right.
 // Below 1280 only one of them shows: the list, or the question as its own page.
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, Navigate, useLocation } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHeading } from "@/components/app/placeholder";
@@ -9,7 +9,8 @@ import { useActions, useFormat, useWords } from "@/app/data";
 import { pathFor } from "@/app/routes";
 import { cn } from "@/lib/utils";
 import { AnswerPane } from "./answer-pane";
-import { QueueList, useListSearch } from "./queue-list";
+import { nextOpen } from "@/domain/queue";
+import { QueueList, useFilteredGroups, useListSearch } from "./queue-list";
 import { SectionHeading, useUserName } from "./shared";
 
 interface SavedState {
@@ -50,10 +51,28 @@ function SavedLine({ saved }: { saved: SavedState }) {
   );
 }
 
+/** True from the width where the list and the open question sit side by side (Tailwind xl, 1280). */
+function useWide(): boolean {
+  const query = "(min-width: 1280px)";
+  const [wide, setWide] = useState(() => (typeof window !== "undefined" && window.matchMedia ? window.matchMedia(query).matches : false));
+  useEffect(() => {
+    if (!window.matchMedia) return;
+    const mql = window.matchMedia(query);
+    const on = () => setWide(mql.matches);
+    on();
+    mql.addEventListener?.("change", on);
+    return () => mql.removeEventListener?.("change", on);
+  }, []);
+  return wide;
+}
+
 export function QueueWorkspace({ selectedId }: { selectedId: string | null }) {
   const t = useWords();
   const location = useLocation();
   const search = useListSearch();
+  const wide = useWide();
+  const { groups } = useFilteredGroups();
+  const first = selectedId ? null : nextOpen(groups, null);
   const [failedIds, setFailedIds] = useState<Set<string>>(new Set());
   const saved = (location.state as { saved?: SavedState } | null)?.saved ?? null;
 
@@ -68,6 +87,9 @@ export function QueueWorkspace({ selectedId }: { selectedId: string | null }) {
       else next.delete(id);
       return next;
     });
+
+  // Side by side, an empty detail pane is dead space: open the first open question.
+  if (wide && first) return <Navigate replace to={`${pathFor("question", { id: first })}${search}`} />;
 
   const heading = selectedId ? <SectionHeading>{t("screens.questions")}</SectionHeading> : <PageHeading>{t("screens.questions")}</PageHeading>;
 

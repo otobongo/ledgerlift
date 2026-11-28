@@ -2,7 +2,7 @@
 // Uses only fields in the data. Where the engine's own effect text is the only source, it is passed on verbatim.
 import type { AnswersState } from "./answers.ts";
 import type { CustomerConfig } from "./config.ts";
-import { indexData, invoicesOfDecision } from "./indexes.ts";
+import { indexData, invoicesOfDecision, questionAmount } from "./indexes.ts";
 import { MoneyBag, fromJson, sub, type Money } from "./money.ts";
 import { canChangeVat } from "./rules.ts";
 import type { Decision, EngineData } from "./types.ts";
@@ -56,9 +56,10 @@ export function answerEffect(data: EngineData, config: CustomerConfig, answers: 
   for (const x of data.decisions) {
     if (answered.has(x.id)) continue;
     openBefore++;
-    if (x.amount_affected) {
-      before.add(x.amount_affected);
-      if (x.id !== d.id) after.add(x.amount_affected);
+    const amt = questionAmount(idx, x).amount;
+    if (amt) {
+      before.add(amt);
+      if (x.id !== d.id) after.add(amt);
     }
   }
   for (const m of before.list()) if (!after.has(m.currency)) after.add({ currency: m.currency, minor: 0n });
@@ -109,7 +110,7 @@ function movesFor(idx: ReturnType<typeof indexData>, d: Decision, optionId: stri
           invoiceId: inv.id,
           bookedGross,
           exportGross,
-          difference: comparable ? sub(exportGross, bookedGross) : fromJson(d.amount_affected ?? inv.booked.gross),
+          difference: comparable ? sub(exportGross, bookedGross) : fromJson(questionAmount(idx, d).amount ?? inv.booked.gross),
           addsPosting: !(KEEPS_BOOKS.rounding_difference ?? []).includes(optionId),
         },
       ];
@@ -117,7 +118,7 @@ function movesFor(idx: ReturnType<typeof indexData>, d: Decision, optionId: stri
     case "unmatched_receipt":
       return tx ? [{ kind: "bankMatch", transactionId: tx.id, amount: fromJson(tx.amount), leavesOpen: (KEEPS_BOOKS.unmatched_receipt ?? []).includes(optionId) }] : [{ kind: "unknown" }];
     case "overpayment":
-      return [{ kind: "overpayment", transactionId: tx?.id ?? null, invoiceId: invoices[0]?.id ?? null, excess: d.amount_affected ? fromJson(d.amount_affected) : null }];
+      return [{ kind: "overpayment", transactionId: tx?.id ?? null, invoiceId: invoices[0]?.id ?? null, excess: questionAmount(idx, d).amount ? fromJson(questionAmount(idx, d).amount!) : null }];
     case "unexplained_refund":
       return tx ? [{ kind: "refund", transactionId: tx.id, amount: fromJson(tx.amount) }] : [{ kind: "unknown" }];
     case "malformed_vat_id":

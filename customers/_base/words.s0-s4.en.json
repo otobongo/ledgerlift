@@ -101,6 +101,9 @@
   "s2": {
     "filters": "Filter the questions",
     "filter": { "type": "Type", "allTypes": "All types", "partner": "Partner", "allPartners": "All partners", "order": "Order" },
+    "currencyNote": "The engine labels this amount {engine}; the invoice is in {currency}.",
+    "clearSelection": "Clear selection",
+    
     "none": "There are no questions in the data.",
     "block": {
       "changesVat": "Can change VAT. Answer one at a time.",
@@ -124,6 +127,7 @@
     "pickPrompt": "Pick a question from the list to see it here."
   },
   "s3": {
+    "sameEffect": "Each option: {effect}",
     "notFound": "This question is not in the data.",
     "backToList": "Back to the questions",
     "position": "Question {n} of {total}",
@@ -258,6 +262,7 @@
     "load": { "title": "Load {id}", "finished": "Finished", "failedAt": "It stopped at the step {step} after {rows} rows." },
     "account": { "lines": "Posting lines" },
     "total": {
+      "eachCurrency": "each currency",
       "openReceivables": "{amount} is still open on customer invoices. It is made of {records} records.",
       "openPayables": "{amount} is still open on supplier invoices. It is made of {records} records.",
       "kind": "{amount} is the total of {kind} in {currency}. It is made of {records} records.",

@@ -27,12 +27,40 @@ describe("S9 managing director overview", () => {
     if (above.length === 0) expect(needs.getByText("No open questions above EUR 10,000.00.")).toBeInTheDocument();
     else {
       expect(needs.getAllByRole("row").length).toBeGreaterThanOrEqual(1 + above.length);
-      for (const d of above) expect(needs.getByRole("button", { name: `Open source of ${d.id}` })).toBeInTheDocument();
+      expect(needs.getAllByRole("button", { name: /^Open source of / })).toHaveLength(above.length);
+      expect(needs.queryByText(/\bD\d{4}\b/)).not.toBeInTheDocument();
+      expect(needs.queryByRole("button", { name: /\bD\d{4}\b/ })).not.toBeInTheDocument();
     }
     const details = within(screen.getByRole("heading", { level: 2, name: "Details" }).closest("section")!);
     expect(details.getByText("Receivables")).toBeInTheDocument();
     expect(details.getByText("Bank matched").nextElementSibling?.textContent).toBe("27 of 37 transactions, 10 not matched");
     expect(details.getByRole("button", { name: "Open source of Books balance" })).toHaveTextContent("Balanced");
+  });
+
+  it("answers did the move work in one sentence with its reason, and says loads the way the arrival screen does", async () => {
+    install({ events: [handed, opened] });
+    renderAt("/overview", OWNER);
+    await screen.findByRole("heading", { level: 1, name: "Overview" });
+    expect(screen.getByRole("status")).toHaveTextContent("Not yet: the books balance and every load finished, but questions are still open.");
+    const details = within(screen.getByRole("heading", { level: 2, name: "Details" }).closest("section")!);
+    expect(details.getByText("Everything loaded.")).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/\b\d+ of \d+ loads\b/);
+  });
+
+  it("says why when the books do not balance", async () => {
+    install({ events: [handed], mutate: (d) => void (d.invoices[0]!.postings[0]!.debit = "999999.00") });
+    renderAt("/overview", OWNER);
+    await screen.findByRole("heading", { level: 1, name: "Overview" });
+    expect(screen.getByRole("status")).toHaveTextContent("Not yet: the books do not balance.");
+  });
+
+  it("keeps the demo switch reachable in the header, since the owner has no sidebar", async () => {
+    install({ events: [handed] });
+    renderAt("/overview", OWNER);
+    await screen.findByRole("heading", { level: 1, name: "Overview" });
+    const header = screen.getByText("Switch user").closest("header")!;
+    expect(header.querySelector("nav")).not.toBeNull(); // the breadcrumb sits in the same header
+    expect(within(header).getByRole("radio", { name: /Finance Lead/ })).toBeInTheDocument();
   });
 
   it("shows personal data to nobody: no e-mail, bank or VAT ID, and no failed-load line", async () => {

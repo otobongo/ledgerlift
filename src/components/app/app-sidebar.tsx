@@ -1,6 +1,6 @@
 // shadcn Sidebar with each stage's live status (design brief section 3). Items come from the role's screens.
 import { NavLink, useLocation } from "react-router-dom";
-import { FileStack, ListChecks, Send, ClipboardCheck, LayoutDashboard } from "lucide-react";
+import { FileStack, ListChecks, Send, ClipboardCheck, LayoutDashboard, PenLine } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import {
   Sidebar,
@@ -23,6 +23,7 @@ const ICONS: Partial<Record<Screen, typeof FileStack>> = {
   arrived: FileStack,
   questions: ListChecks,
   handover: Send,
+  signOff: PenLine,
   advisor: ClipboardCheck,
   overview: LayoutDashboard,
 };
@@ -43,7 +44,10 @@ export function AppSidebar() {
   const status = (s: Screen): string | null => {
     if (!stages) return null;
     if (s === "arrived") return t(`status.${stages.arrived.status === "loaded" ? "loaded" : stages.arrived.status === "running" ? "running" : "attention"}`);
-    if (s === "handover" || s === "advisor") return t(`status.${stages.handover.state}`);
+    if (s === "handover") return t(`status.${stages.handover.state}`);
+    if (s === "signOff") return t(stages.handover.state === "signed" ? "status.signed" : stages.handover.state === "handedOver" || stages.handover.state === "opened" ? "status.signReady" : "status.signLocked");
+    // The advisor's own state, not the finance lead's "Can hand over".
+    if (s === "advisor") return t(`status.advisor.${stages.handover.state}`);
     return null;
   };
 

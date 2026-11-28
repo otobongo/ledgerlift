@@ -1,7 +1,7 @@
 // Product rules that depend on config. Each rule is stated once, here.
 import type { CustomerConfig } from "./config.ts";
 import { compare, fromJson } from "./money.ts";
-import type { Decision } from "./types.ts";
+import type { Decision, MoneyJson } from "./types.ts";
 
 /**
  * "Can change VAT": a question can change a VAT amount or VAT treatment when its type is listed in
@@ -24,21 +24,23 @@ export function bulkEligibility(
   d: Decision,
   config: Pick<CustomerConfig, "rules" | "thresholds">,
   answered = false,
+  /** The question's amount with its currency corrected (see questionAmount). Defaults to the engine's. */
+  amount: MoneyJson | null | undefined = d.amount_affected,
 ): { eligible: boolean; reason: BulkBlockReason | null } {
   const block = (reason: BulkBlockReason) => ({ eligible: false, reason });
   if (answered) return block("answered");
   if (!d.suggested_option || !d.options.some((o) => o.id === d.suggested_option)) return block("noSuggestion");
   if (canChangeVat(d, config)) return block("changesVat");
-  if (!d.amount_affected) return block("noAmount");
+  if (!amount) return block("noAmount");
   const limit = fromJson(config.thresholds.bulkAcceptLimit);
-  if (d.amount_affected.currency !== limit.currency) return block("otherCurrency");
-  if (compare(fromJson(d.amount_affected), limit) > 0) return block("aboveLimit");
+  if (amount.currency !== limit.currency) return block("otherCurrency");
+  if (compare(fromJson(amount), limit) > 0) return block("aboveLimit");
   return { eligible: true, reason: null };
 }
 
 /** Managing director's list: questions at or above thresholds.directorListAmount, same currency. */
-export function isAboveDirectorAmount(d: Decision, config: Pick<CustomerConfig, "thresholds">): boolean {
-  if (!d.amount_affected) return false;
+export function isAboveDirectorAmount(d: Decision, config: Pick<CustomerConfig, "thresholds">, amount: MoneyJson | null | undefined = d.amount_affected): boolean {
+  if (!amount) return false;
   const line = fromJson(config.thresholds.directorListAmount);
-  return d.amount_affected.currency === line.currency && compare(fromJson(d.amount_affected), line) >= 0;
+  return amount.currency === line.currency && compare(fromJson(amount), line) >= 0;
 }

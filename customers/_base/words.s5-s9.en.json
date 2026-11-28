@@ -172,7 +172,7 @@
       "retry": "Try again"
     },
     "reason": {
-      "handover": "Off until the books are handed over.",
+      "handover": "Available after hand-over",
       "ready": "Opens a short confirmation."
     }
   },
@@ -259,6 +259,14 @@
     "addNoteOn": "Add note on {label}"
   },
   "s9": {
+    "headline": {
+      "signed": "Signed: the books balance and every load finished.",
+      "notYetOpen": "Not yet: the books balance and every load finished, but questions are still open.",
+      "notYetReady": "Not yet: the books balance and every load finished. Sign-off is next.",
+      "notBalanced": "Not yet: the books do not balance.",
+      "loadNotRedone": "Not yet: a load failed and has not been redone.",
+      "running": "Not yet: a load is still running."
+    },
     "openSentence": {
       "one": "{count} question is open, with {amount} behind it.",
       "other": "{count} questions are open, with {amount} behind them."

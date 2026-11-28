@@ -10,6 +10,8 @@ export type TotalId =
   | `open-receivables:${string}`
   | `open-payables:${string}`
   | `kind:${RecordKind}:${string}`
+  /** All currencies of one record kind (each currency stays its own total). */
+  | `kind:${RecordKind}`
   | "balance"
   | "duplicates-removed"
   | "unreviewed-model"
@@ -266,8 +268,8 @@ function traceTotal(data: EngineData, config: CustomerConfig, id: TotalId): Tota
     const [, kind, currency] = id.split(":") as [string, RecordKind, string];
     const madeOf =
       kind === "bankTransaction"
-        ? data.bankTransactions.filter((t) => t.amount.currency === currency).map((t) => ({ ref: `transaction:${t.id}`, amount: fromJson(t.amount) }))
-        : data.invoices.filter((i) => invoiceKind(i) === kind && i.original.gross.currency === currency).map((i) => ({ ref: `invoice:${i.id}`, amount: fromJson(i.original.gross) }));
+        ? data.bankTransactions.filter((t) => !currency || t.amount.currency === currency).map((t) => ({ ref: `transaction:${t.id}`, amount: fromJson(t.amount) }))
+        : data.invoices.filter((i) => invoiceKind(i) === kind && (!currency || i.original.gross.currency === currency)).map((i) => ({ ref: `invoice:${i.id}`, amount: fromJson(i.original.gross) }));
     return { kind: "total", id, value: bagOf(madeOf), madeOf, leavesOut: [], notListed: false };
   }
   switch (id) {

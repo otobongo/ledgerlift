@@ -4,7 +4,7 @@
 
 import type { CustomerConfig } from "./config.ts";
 import { can, roleOf } from "./config.ts";
-import type { DataIndex } from "./indexes.ts";
+import { questionAmount, type DataIndex } from "./indexes.ts";
 import { bulkEligibility } from "./rules.ts";
 import { PERSONAL_FIELDS, REVEAL_KINDS, fieldAccess } from "./visibility.ts";
 
@@ -195,7 +195,7 @@ export function applyCommand(
           skipped.push({ decisionId: id, reason: "unknown" });
           continue;
         }
-        const e = bulkEligibility(d, ctx.config, state.answeredIds.has(id));
+        const e = bulkEligibility(d, ctx.config, state.answeredIds.has(id), questionAmount(ctx.idx, d).amount);
         if (!e.eligible || !d.suggested_option) {
           skipped.push({ decisionId: id, reason: e.reason ?? "noSuggestion" });
           continue;

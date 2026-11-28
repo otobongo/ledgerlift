@@ -1,7 +1,7 @@
 // S2 the question queue: grouped by partner, groups by money at stake, items by amount.
 import type { AnswersState } from "./answers.ts";
 import type { CustomerConfig } from "./config.ts";
-import { indexData, invoicesOfDecision, partnerOfDecision } from "./indexes.ts";
+import { indexData, invoicesOfDecision, partnerOfDecision, questionAmount } from "./indexes.ts";
 import { MoneyBag, fromJson, type Money } from "./money.ts";
 import { bulkEligibility, canChangeVat, type BulkBlockReason } from "./rules.ts";
 import type { Decision, EngineData } from "./types.ts";
@@ -10,6 +10,10 @@ export interface QueueItem {
   decision: Decision;
   partnerId: string | null;
   amount: Money | null;
+  /** The engine labels the amount with a currency that is not the invoice's. `amount` carries the invoice's. */
+  currencyMismatch: boolean;
+  /** The currency the engine put on the amount. */
+  engineCurrency: string | null;
   canChangeVat: boolean;
   bulk: { eligible: boolean; reason: BulkBlockReason | null };
   answered: boolean;
@@ -68,12 +72,15 @@ export function queueItems(data: EngineData, config: CustomerConfig, answers: An
     const state = answers?.byDecision.get(d.id);
     const answered = state?.optionId != null;
     const figures = new Set([`decision:${d.id}`, ...recordKeys.map((k) => (k.startsWith("i:") ? `invoice:${k.slice(2)}` : `transaction:${k.slice(2)}`))]);
+    const qa = questionAmount(idx, d);
     return {
       decision: d,
       partnerId: partnerOfDecision(idx, d)?.id ?? null,
-      amount: d.amount_affected ? fromJson(d.amount_affected) : null,
+      amount: qa.amount ? fromJson(qa.amount) : null,
+      currencyMismatch: qa.currencyMismatch,
+      engineCurrency: qa.engineCurrency,
       canChangeVat: canChangeVat(d, config),
-      bulk: bulkEligibility(d, config, answered),
+      bulk: bulkEligibility(d, config, answered, qa.amount),
       answered,
       optionId: state?.optionId ?? null,
       sharesRecordWith: shares,

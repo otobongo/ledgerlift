@@ -5,6 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useArrival, useConfig, useCurrentUser, useEngineData, useFormat, useLoadState, useWords } from "@/app/data";
 import { questionTypeWords } from "@/domain/config";
+import { indexData, questionAmount } from "@/domain/indexes";
 import { MoneyBag, fromJson } from "@/domain/money";
 import type { AccountTrace, DecisionTrace, InvoiceTrace, LoadTrace, PartnerTrace, Trace, TotalTrace, TransactionTrace } from "@/domain/provenance";
 import { AccountingDetail, Block, MONO, Masked, Notes, Row, Rows } from "./trace-parts";
@@ -329,6 +330,8 @@ function DecisionView({ r, raw }: { r: DecisionTrace; raw: string }) {
   const f = useFormat();
   const config = useConfig();
   const d = r.decision;
+  const all = useEngineData();
+  const qa = all ? questionAmount(indexData(all), d) : { amount: d.amount_affected, engineCurrency: d.amount_affected?.currency ?? null, currencyMismatch: false };
   const suggested = d.options.find((o) => o.id === d.suggested_option);
   return (
     <>
@@ -372,9 +375,10 @@ function DecisionView({ r, raw }: { r: DecisionTrace; raw: string }) {
               <span className="text-muted-foreground">{t("trace.notInData")}</span>
             )}
           </Row>
-          {d.amount_affected && (
+          {qa.amount && (
             <Row label={t("s3.col.amount")}>
-              <PlainAmount m={fromJson(d.amount_affected)} />
+              <PlainAmount m={fromJson(qa.amount)} />
+              {qa.currencyMismatch && <span className="block text-xs text-muted-foreground">{t("s2.currencyNote", { engine: qa.engineCurrency ?? "", currency: qa.amount.currency })}</span>}
             </Row>
           )}
           {d.confidence !== undefined && <Row label={t("s4.acc.confidenceLabel")}>{f.confidence(d.confidence)}</Row>}
@@ -486,7 +490,7 @@ function TotalView({ r }: { r: TotalTrace }) {
   const sumList = sums.list();
   return (
     <>
-      <Title>{t(`s4.total.${TOTAL_WORD[head ?? ""] ?? "kind"}`, { amount: value, count: value, kind: kindLabel, currency: rest[1] ?? rest[0] ?? "", records: f.count(r.madeOf.length) })}</Title>
+      <Title>{t(`s4.total.${TOTAL_WORD[head ?? ""] ?? "kind"}`, { amount: value, count: value, kind: kindLabel, currency: head === "kind" ? (rest[1] ?? t("s4.total.eachCurrency")) : (rest[1] ?? rest[0] ?? ""), records: f.count(r.madeOf.length) })}</Title>
       {r.notListed && <Missing>{t("trace.notListed")}</Missing>}
       {r.madeOf.length > 0 && (
         <Block title={t("trace.madeOf")}>

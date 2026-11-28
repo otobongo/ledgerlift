@@ -17,7 +17,7 @@ import { trace } from "@/domain/provenance";
 import { nextOpen } from "@/domain/queue";
 import { showField } from "@/domain/visibility";
 import { EffectsView } from "./effects-view";
-import { useFilteredGroups, useListSearch } from "./queue-list";
+import { BLOCK_KEY, useFilteredGroups, useListSearch } from "./queue-list";
 import { Fig, MoneyFig, Notice, SectionHeading, useUserName } from "./shared";
 
 export function AnswerPane({ id, setFailed, failed }: { id: string; setFailed: (id: string, failed: boolean) => void; failed: boolean }) {
@@ -113,6 +113,10 @@ export function AnswerPane({ id, setFailed, failed }: { id: string; setFailed: (
     }
   };
   const skipTo = nextOpen(groups, id);
+  const limitText = f.money(fromJson(config.thresholds.bulkAcceptLimit));
+  const bulkReason = user?.can("bulkAccept") && item && !item.answered && !item.bulk.eligible && item.bulk.reason && item.bulk.reason !== "changesVat" ? t(BLOCK_KEY[item.bulk.reason] ?? "s2.block.noAmount", { amount: limitText }) : null;
+  const effects = decision.options.map((o) => o.effect);
+  const sameEffect = effects.length > 1 && !!effects[0] && effects.every((e) => e === effects[0]);
   const latest = state?.latest ?? null;
 
   return (
@@ -133,6 +137,7 @@ export function AnswerPane({ id, setFailed, failed }: { id: string; setFailed: (
             <span className="text-muted-foreground">{t("queue.noAmount")}</span>
           )}
         </p>
+        {item?.currencyMismatch && item.amount && <p className="text-sm text-muted-foreground">{t("s2.currencyNote", { engine: item.engineCurrency ?? "", currency: item.amount.currency })}</p>}
         <p className="max-w-[65ch] text-base leading-6">{decision.question}</p>
         <p className="max-w-[65ch] text-sm text-muted-foreground">{typeWords.explain}</p>
         <div className="flex flex-wrap gap-1.5">
@@ -143,6 +148,7 @@ export function AnswerPane({ id, setFailed, failed }: { id: string; setFailed: (
             </Badge>
           )}
         </div>
+        {bulkReason && <p className="text-sm text-muted-foreground">{bulkReason}</p>}
       </header>
 
       {notes.length > 0 && (
@@ -176,6 +182,7 @@ export function AnswerPane({ id, setFailed, failed }: { id: string; setFailed: (
 
       <section aria-labelledby="s3-options" className="flex flex-col gap-3">
         <SectionHeading id="s3-options">{t("s3.options")}</SectionHeading>
+        {sameEffect && <p className="text-sm text-muted-foreground">{t("s3.sameEffect", { effect: effects[0] ?? "" })}</p>}
         <RadioGroup value={pick ?? ""} onValueChange={setPick} disabled={locked} aria-labelledby="s3-options" className="gap-2">
           {decision.options.map((o) => (
             <div key={o.id} className="flex items-start gap-3 rounded-lg border p-3 has-[[data-state=checked]]:border-foreground">
@@ -185,7 +192,7 @@ export function AnswerPane({ id, setFailed, failed }: { id: string; setFailed: (
                   {o.label}
                   {o.id === decision.suggested_option && <span className="ml-2 text-xs font-normal text-muted-foreground">{t("s3.suggestedTag")}</span>}
                 </span>
-                <span className="text-sm text-muted-foreground">{o.effect}</span>
+                {!sameEffect && <span className="text-sm text-muted-foreground">{o.effect}</span>}
               </Label>
             </div>
           ))}

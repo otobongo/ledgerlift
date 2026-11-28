@@ -231,6 +231,12 @@ Project rules (data access, numbers, git, no external calls, config not code, sc
 - **Why:** not stated.
 - **Rejected:** either order.
 
+### 2026-11-28: Fix all five critique issues
+- **Decision:** fix all five priority issues from the Impeccable critique: currency correctness in the queue (take the currency from the linked invoice, flag the engine's mismatch, totals per currency); a calmer queue (one filter line, bulk bar only on selection, first question opened, shorter rows); a clearer owner view (one sentence on whether the move worked, the same load wording as the arrival screen, titles instead of ids, role switch in view); sign-off signposted (sidebar step, "Available after hand-over"); stacked rows at phone width. Plus the skipped heading level the detector found.
+- **Options considered:** all five; only the three P1 issues.
+- **Why:** not stated.
+- **Rejected:** P1 only.
+
 ## Open
 
 Copied from `CLAUDE.md`, "Open decisions (Otee's to make)", with the ones decided above removed:

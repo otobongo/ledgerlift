@@ -99,3 +99,15 @@ describe("other records", () => {
     expect(acc.kind === "account" && acc.lines).toBeGreaterThan(0);
   });
 });
+
+describe("a record kind in every currency", () => {
+  it("lists all invoices of the kind, each currency kept as its own total", () => {
+    const all = trace(data, config, { kind: "total", id: "kind:salesInvoice" });
+    const eur = trace(data, config, { kind: "total", id: "kind:salesInvoice:EUR" });
+    const usd = trace(data, config, { kind: "total", id: "kind:salesInvoice:USD" });
+    if (all?.kind !== "total" || eur?.kind !== "total" || usd?.kind !== "total") throw new Error("expected totals");
+    expect(all.madeOf.length).toBe(eur.madeOf.length + usd.madeOf.length);
+    expect(usd.madeOf.length).toBeGreaterThan(0);
+    expect(Array.isArray(all.value) && all.value.map((m) => m.currency).sort()).toEqual(["EUR", "USD"]);
+  });
+});

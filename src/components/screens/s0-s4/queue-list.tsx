@@ -15,7 +15,7 @@ import { showField } from "@/domain/visibility";
 import { cn } from "@/lib/utils";
 import { Fig, Notice, moneyText } from "./shared";
 
-const BLOCK_KEY: Record<string, string> = {
+export const BLOCK_KEY: Record<string, string> = {
   changesVat: "s2.block.changesVat",
   aboveLimit: "queue.aboveLimit",
   noSuggestion: "queue.noBulkSuggestion",
@@ -23,7 +23,7 @@ const BLOCK_KEY: Record<string, string> = {
   otherCurrency: "s2.block.otherCurrency",
 };
 
-const SELECT = "h-9 w-full rounded-md border border-input bg-background px-2 text-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none";
+const SELECT = "h-8 w-auto max-w-[9.5rem] min-w-0 rounded-md border border-input bg-background px-2 text-xs focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none";
 
 export function useListSearch() {
   const [params] = useSearchParams();
@@ -152,49 +152,38 @@ export function QueueList({ selectedId, heading, failedIds, notice }: { selected
         )}
       </div>
 
-      <form className="grid grid-cols-2 gap-3" onSubmit={(e) => e.preventDefault()} aria-label={t("s2.filters")}>
-        <label className="flex flex-col gap-1 text-xs font-medium text-muted-foreground">
-          {t("s2.filter.type")}
-          <select className={SELECT} value={typeFilter} onChange={(e) => setParam("type", e.target.value)}>
-            <option value="">{t("s2.filter.allTypes")}</option>
-            {types.map((ty) => (
-              <option key={ty} value={ty}>
-                {questionTypeWords(config.words, ty).label}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="flex flex-col gap-1 text-xs font-medium text-muted-foreground">
-          {t("s2.filter.partner")}
-          <select className={SELECT} value={partnerFilter} onChange={(e) => setParam("partner", e.target.value)}>
-            <option value="">{t("s2.filter.allPartners")}</option>
-            {partners.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="flex flex-col gap-1 text-xs font-medium text-muted-foreground">
-          {t("s2.filter.order")}
-          <select className={SELECT} value={order} onChange={(e) => setParam("order", e.target.value === config.ranking.default ? "" : e.target.value)}>
-            {(["partner-money", "money", "type"] as const).map((o) => (
-              <option key={o} value={o}>
-                {t(`queue.orders.${o}`)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="flex items-end gap-2 pb-2 text-sm">
+      <form className="flex flex-wrap items-center gap-2" onSubmit={(e) => e.preventDefault()} aria-label={t("s2.filters")}>
+        <select aria-label={t("s2.filter.type")} className={SELECT} value={typeFilter} onChange={(e) => setParam("type", e.target.value)}>
+          <option value="">{t("s2.filter.allTypes")}</option>
+          {types.map((ty) => (
+            <option key={ty} value={ty}>
+              {questionTypeWords(config.words, ty).label}
+            </option>
+          ))}
+        </select>
+        <select aria-label={t("s2.filter.partner")} className={SELECT} value={partnerFilter} onChange={(e) => setParam("partner", e.target.value)}>
+          <option value="">{t("s2.filter.allPartners")}</option>
+          {partners.map((p) => (
+            <option key={p.id} value={p.id}>
+              {p.name}
+            </option>
+          ))}
+        </select>
+        <label className="flex items-center gap-1.5 text-xs">
           <Checkbox checked={vatFilter} onCheckedChange={(c) => setParam("vat", c === true ? "1" : "")} />
           {t("queue.canChangeVat")}
         </label>
+        <select aria-label={t("s2.filter.order")} className={cn(SELECT, "ml-auto")} value={order} onChange={(e) => setParam("order", e.target.value === config.ranking.default ? "" : e.target.value)}>
+          {(["partner-money", "money", "type"] as const).map((o) => (
+            <option key={o} value={o}>
+              {t(`queue.orders.${o}`)}
+            </option>
+          ))}
+        </select>
         {anyFilter && filtered.length > 0 && (
-          <div className="col-span-2">
-            <Button type="button" variant="ghost" size="sm" onClick={clear}>
-              {t("actions.clearFilters")}
-            </Button>
-          </div>
+          <Button type="button" variant="ghost" size="xs" onClick={clear}>
+            {t("actions.clearFilters")}
+          </Button>
         )}
       </form>
 
@@ -212,20 +201,17 @@ export function QueueList({ selectedId, heading, failedIds, notice }: { selected
         />
       )}
 
-      {canBulk && (
+      {canBulk && chosen.length > 0 && (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border bg-muted/40 px-3 py-2 text-sm">
-          <Button
-            size="sm"
-            disabled={chosen.length === 0 || busy}
-            onClick={accept}
-            className="min-w-[11rem]"
-          >
+          <Button size="sm" disabled={busy} onClick={accept} className="min-w-[11rem]">
             {busy ? t("status.saving") : t("actions.acceptSuggestions", { count: chosen.length })}
           </Button>
-          <button type="button" className="rounded-sm underline underline-offset-[3px] disabled:no-underline disabled:opacity-60" disabled={eligible.length === 0} onClick={() => setPicked(new Set(eligible.map((i) => i.decision.id)))}>
-            {t("s2.selectEligible", { count: eligible.length })}
+          <span className="text-muted-foreground">
+            {t("s2.selected", { count: chosen.length })}. {t("queue.bulkRecorded")}
+          </span>
+          <button type="button" className="rounded-sm underline underline-offset-[3px]" onClick={() => setPicked(new Set())}>
+            {t("s2.clearSelection")}
           </button>
-          <span className="text-muted-foreground">{chosen.length > 0 ? t("s2.selected", { count: chosen.length }) : t("queue.bulkRecorded")}</span>
         </div>
       )}
 
@@ -254,6 +240,14 @@ export function QueueList({ selectedId, heading, failedIds, notice }: { selected
       )}
       {queue.items.length === 0 && <p className="py-4">{t("s2.none")}</p>}
 
+      {canBulk && eligible.length > 0 && chosen.length === 0 && (
+        <p className="text-xs">
+          <button type="button" className="rounded-sm underline underline-offset-[3px]" onClick={() => setPicked(new Set(eligible.map((i) => i.decision.id)))}>
+            {t("s2.selectEligible", { count: eligible.length })}
+          </button>
+        </p>
+      )}
+
       <div onKeyDown={onKeyDown} className="flex flex-col gap-6">
         {groups.map((g) => {
           const collapsed = g.openCount === 0 && !open.has(g.key) && !g.items.some((i) => i.decision.id === selectedId) && g.kind !== "all";
@@ -262,9 +256,9 @@ export function QueueList({ selectedId, heading, failedIds, notice }: { selected
             <section key={g.key} aria-label={name} className="flex flex-col">
               {g.kind !== "all" && (
                 <div className="flex items-baseline justify-between gap-3 border-b pb-1.5">
-                  <h3 className="min-w-0 truncate text-sm font-semibold" title={name}>
+                  <h2 className="min-w-0 truncate text-sm font-semibold" title={name}>
                     {name}
-                  </h3>
+                  </h2>
                   <p className="shrink-0 text-xs text-muted-foreground tabular-nums">
                     {t("queue.groupCount", { count: g.items.length })} · {moneyText(f, g.open.length ? g.open : g.total, t("queue.noAmount"))}
                     {collapsed || g.openCount === 0 ? (
@@ -304,15 +298,13 @@ export function QueueList({ selectedId, heading, failedIds, notice }: { selected
 function Row({ item, selected, canBulk, checked, onCheck, suggestion, failed, search, limit }: { item: QueueItem; selected: boolean; canBulk: boolean; checked: boolean; onCheck: (c: boolean) => void; suggestion: string | null; failed: boolean; search: string; limit: string }) {
   const t = useWords();
   const f = useFormat();
-  const config = useConfig();
   const d = item.decision;
-  const typeLabel = questionTypeWords(config.words, d.type).label;
-  const reason = canBulk && !item.answered && item.bulk.reason ? t(BLOCK_KEY[item.bulk.reason] ?? "s2.block.noAmount", { amount: limit }) : null;
+  const blocked = canBulk && !item.answered && !item.bulk.eligible && item.bulk.reason ? t(BLOCK_KEY[item.bulk.reason] ?? "s2.block.noAmount", { amount: limit }) : undefined;
   return (
     <li className={cn("grid items-start gap-x-2 border-b py-2.5", canBulk ? "grid-cols-[1.5rem_1fr_auto]" : "grid-cols-[1fr_auto]", selected && "bg-muted")}>
       {canBulk && (
         <div className="pt-0.5">
-          <Checkbox checked={checked} disabled={!item.bulk.eligible} onCheckedChange={(c) => onCheck(c === true)} aria-label={t("s2.select", { title: d.title })} />
+          <Checkbox checked={checked} disabled={!item.bulk.eligible} title={blocked} onCheckedChange={(c) => onCheck(c === true)} aria-label={t("s2.select", { title: d.title })} />
         </div>
       )}
       <div className="flex min-w-0 flex-col gap-1">
@@ -323,30 +315,30 @@ function Row({ item, selected, canBulk, checked, onCheck, suggestion, failed, se
           className="block rounded-sm px-1 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           <span className="line-clamp-2 text-sm font-medium">{d.title}</span>
-          <span className="mt-0.5 block text-xs text-muted-foreground">
-            {typeLabel} · {suggestion ? t("queue.suggested", { option: suggestion }) : t("s2.noSuggestionShort")}
-          </span>
+          <span className="mt-0.5 block text-xs text-muted-foreground">{suggestion ? t("queue.suggested", { option: suggestion }) : t("s2.noSuggestionShort")}</span>
         </Link>
-        <div className="flex flex-wrap items-center gap-1.5 px-1">
-          {item.canChangeVat && (
-            <Badge variant="outline" className="gap-1 rounded-sm border-attention-edge bg-attention-surface font-medium text-attention">
-              <TriangleAlert aria-hidden className="size-3.5 text-attention-icon" strokeWidth={1.75} />
-              {t("queue.canChangeVat")}
-            </Badge>
-          )}
-          {item.sharesRecordWith.length > 0 && (
-            <Badge variant="outline" className="rounded-sm font-medium">
-              {t("queue.twoQuestions")}
-            </Badge>
-          )}
-          {item.noteCount > 0 && (
-            <Badge variant="outline" className="gap-1 rounded-sm font-medium">
-              <MessageSquare aria-hidden className="size-3.5" strokeWidth={1.75} />
-              {t("queue.fromAdvisor")}
-            </Badge>
-          )}
-        </div>
-        {reason && <p className="px-1 text-xs text-muted-foreground">{reason}</p>}
+        {(item.canChangeVat || item.sharesRecordWith.length > 0 || item.noteCount > 0) && (
+          <div className="flex flex-wrap items-center gap-1.5 px-1">
+            {item.canChangeVat && (
+              <Badge variant="outline" className="gap-1 rounded-sm border-attention-edge bg-attention-surface font-medium text-attention">
+                <TriangleAlert aria-hidden className="size-3.5 text-attention-icon" strokeWidth={1.75} />
+                {t("queue.canChangeVat")}
+              </Badge>
+            )}
+            {item.sharesRecordWith.length > 0 && (
+              <Badge variant="outline" className="rounded-sm font-medium">
+                {t("queue.twoQuestions")}
+              </Badge>
+            )}
+            {item.noteCount > 0 && (
+              <Badge variant="outline" className="gap-1 rounded-sm font-medium">
+                <MessageSquare aria-hidden className="size-3.5" strokeWidth={1.75} />
+                {t("queue.fromAdvisor")}
+              </Badge>
+            )}
+          </div>
+        )}
+        {item.currencyMismatch && item.amount && <p className="px-1 text-xs text-muted-foreground">{t("s2.currencyNote", { engine: item.engineCurrency ?? "", currency: item.amount.currency })}</p>}
       </div>
       <div className="flex flex-col items-end gap-1 text-sm">
         {item.amount ? (

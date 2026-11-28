@@ -94,3 +94,32 @@ describe("filters and progress", () => {
     expect(nextOpen(buildQueue(queueItems(data, config, all), config), null)).toBeNull();
   });
 });
+
+describe("currency of a question", () => {
+  const usd = (id: string) => items.find((i) => i.decision.id === id)!;
+
+  it("uses the invoice's currency when the engine label disagrees, and flags it", () => {
+    for (const id of ["D0109", "D0123"]) {
+      expect(usd(id).currencyMismatch).toBe(true);
+      expect(usd(id).amount?.currency).toBe("USD");
+      expect(usd(id).engineCurrency).toBe("EUR");
+    }
+    expect(items.filter((i) => i.currencyMismatch)).toHaveLength(2);
+    expect(usd("D0041").currencyMismatch).toBe(false);
+    expect(usd("D0041").amount?.currency).toBe("EUR");
+  });
+
+  it("keeps EUR and USD apart in group totals and in the open sum", () => {
+    const groups = buildQueue(items, config, "partner-money");
+    const g = groups.find((x) => x.items.some((i) => i.decision.id === "D0123"))!;
+    expect(g.open.find((m) => m.currency === "USD")!.minor).toBeGreaterThanOrEqual(1001n);
+    const eurTotal = queueProgress(items, config).openAmount.find((m) => m.currency === "EUR")!.minor;
+    const eurByHand = items.filter((i) => i.amount?.currency === "EUR").reduce((s, i) => s + i.amount!.minor, 0n);
+    expect(eurTotal).toBe(eurByHand);
+    expect(queueProgress(items, config).openAmount.some((m) => m.currency === "USD")).toBe(true);
+  });
+
+  it("blocks bulk accept for a USD question even when the number is under the EUR limit", () => {
+    expect(usd("D0123").bulk).toEqual({ eligible: false, reason: "otherCurrency" });
+  });
+});

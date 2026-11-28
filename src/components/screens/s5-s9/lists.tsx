@@ -49,7 +49,7 @@ export function ChangesTable({ rows }: { rows: ChangeRow[] }) {
   const who = (id: string) => config.users.find((u) => u.id === id)?.name ?? id;
   return (
     <div className={TABLE_WRAP}>
-      <Table>
+      <Table className="stack-table">
         <TableHeader>
           <TableRow>
             <TableHead>{t("s59.col.question")}</TableHead>
@@ -62,15 +62,15 @@ export function ChangesTable({ rows }: { rows: ChangeRow[] }) {
         <TableBody>
           {rows.map((r) => (
             <TableRow key={r.decisionId}>
-              <TableCell className="max-w-[320px] whitespace-normal">
+              <TableCell data-label={t("s59.col.question")} className="max-w-[320px] whitespace-normal">
                 <Link to={pathFor("question", { id: r.decisionId })} className="underline underline-offset-[3px]">
                   {r.title}
                 </Link>
               </TableCell>
-              <TableCell className="whitespace-normal text-muted-foreground line-through">{r.was ?? t("status.open")}</TableCell>
-              <TableCell className="whitespace-normal">{r.now ?? t("status.open")}</TableCell>
-              <TableCell>{who(r.userId)}</TableCell>
-              <TableCell className="tabular-nums">{fmt.dateTime(r.at)}</TableCell>
+              <TableCell data-label={t("s59.col.was")} className="whitespace-normal text-muted-foreground line-through">{r.was ?? t("status.open")}</TableCell>
+              <TableCell data-label={t("s59.col.now")} className="whitespace-normal">{r.now ?? t("status.open")}</TableCell>
+              <TableCell data-label={t("s59.col.changedBy")}>{who(r.userId)}</TableCell>
+              <TableCell data-label={t("s59.col.when")} className="tabular-nums">{fmt.dateTime(r.at)}</TableCell>
             </TableRow>
           ))}
         </TableBody>
@@ -140,7 +140,7 @@ export function UnreviewedTable({ report, advisor = false }: { report: HandoverR
   return (
     <div className="flex flex-col gap-3">
       <div className={TABLE_WRAP}>
-        <Table>
+        <Table className="stack-table">
           <TableHeader>
             <TableRow>
               <TableHead>{t("s59.u.decidedBy")}</TableHead>
@@ -155,19 +155,19 @@ export function UnreviewedTable({ report, advisor = false }: { report: HandoverR
           <TableBody>
             {rows.slice(0, limit).map((r) => (
               <TableRow key={`${r.by}:${r.recordId}`}>
-                <TableCell>
+                <TableCell data-label={t("s59.u.decidedBy")}>
                   <span className="inline-flex items-center gap-1.5">
                     {r.by === "model" ? <Cpu className="size-4" aria-hidden /> : <EqualApproximately className="size-4" aria-hidden />}
                     {r.by === "model" ? t("decidedBy.model") : t("decidedBy.approximate")}
                   </span>
                 </TableCell>
-                <TableCell className="font-mono text-[13px]">
+                <TableCell data-label={t("s59.u.record")} className="font-mono text-[13px]">
                   <Fig trace={r.trace} label={r.recordId}>{r.recordId}</Fig>
                 </TableCell>
-                <TableCell className="whitespace-normal">
+                <TableCell data-label={t("s59.u.what")} className="whitespace-normal">
                   <span className="font-mono text-[13px]">{r.what}</span> {r.whatDetail}
                 </TableCell>
-                <TableCell className="whitespace-normal">
+                <TableCell data-label={t("s59.u.sure")} className="whitespace-normal">
                   <Rich
                     text={t("s59.u.sureValue")}
                     slots={{
@@ -176,16 +176,16 @@ export function UnreviewedTable({ report, advisor = false }: { report: HandoverR
                     }}
                   />
                 </TableCell>
-                <TableCell className="whitespace-normal text-muted-foreground">
+                <TableCell data-label={t("s59.u.line")} className="whitespace-normal text-muted-foreground">
                   {r.confidence >= line ? t("s59.u.atOrAbove", { line: fmt.confidence(line) }) : t("s59.u.below", { line: fmt.confidence(line) })}
                 </TableCell>
                 {advisor && (
-                  <TableCell>
+                  <TableCell data-label={t("s59.u.bank")}>
                     {r.bank ? <MaskedField record={r.bank.record} dataField={r.bank.field} configField="iban" value={r.bank.value} /> : t("trace.notInData")}
                   </TableCell>
                 )}
                 {advisor && (
-                  <TableCell>
+                  <TableCell data-label={t("s59.col.note")}>
                     <NoteCell figure={r.trace} label={r.recordId} />
                   </TableCell>
                 )}

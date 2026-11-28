@@ -13,6 +13,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { questionTypeWords, type CustomerConfig } from "@/domain/config";
 import { MoneyBag, fromJson } from "@/domain/money";
 import { isAboveDirectorAmount } from "@/domain/rules";
+import { showField } from "@/domain/visibility";
 
 function joinMoney(list: ReturnType<MoneyBag["list"]>, fmt: ReturnType<typeof useFormat>, and: string) {
   return list.map((m) => fmt.money(m)).join(` ${and} `);
@@ -62,15 +63,40 @@ export default function OverviewScreen() {
       : t("s9.advisor.notHanded");
   const receivables = arrival.openTotals.receivables;
   const payables = arrival.openTotals.payables;
-  const loadsDone = arrival.loads.filter((l) => l.state === "finished").length;
+  const failed = arrival.failedLoad;
+  const loadBase = running ? "running" : failed ? (failed.retryFinished ? "allLoaded" : "failedNotRetried") : "allLoaded";
+  const loadsLine = t(`s1.status.${loadBase}`);
+  // One sentence: did the move work, with its reason. A failed load that was redone is not told here (decisions, 2026-11-28).
+  const headlineKey = running
+    ? "running"
+    : loadBase === "failedNotRetried"
+      ? "loadNotRedone"
+      : !arrival.balance.balanced
+        ? "notBalanced"
+        : signed
+          ? "signed"
+          : progress.open > 0
+            ? "notYetOpen"
+            : "notYetReady";
+  const partnerOf = (id: string | null) => {
+    const p = data.partners.find((x) => x.id === id);
+    if (!p) return "";
+    const v = showField(full, user.roleId, "partnerName", p.name);
+    return v.access === "hide" ? "" : v.text;
+  };
+  const questionName = (i: (typeof queue.items)[number]) => {
+    const type = questionTypeWords(config.words, i.decision.type).label;
+    const partner = partnerOf(i.partnerId);
+    return partner ? `${type} · ${partner}` : type;
+  };
   const sortedCurrencies = (list: typeof receivables) => [...list].sort((a, b) => order.indexOf(a.currency) - order.indexOf(b.currency));
 
   return (
     <div className="flex max-w-[880px] flex-col gap-10">
       <header className="flex flex-col gap-3">
         <ScreenH1>{t("screens.overview")}</ScreenH1>
-        <p role="status" className="text-[30px] leading-9 font-semibold tracking-[-0.02em]">
-          {signed ? t("status.signed") : t("status.notYet")}
+        <p role="status" className="max-w-[40ch] text-[30px] leading-9 font-semibold tracking-[-0.02em]">
+          {t(`s9.headline.${headlineKey}`)}
         </p>
         <p className="max-w-[65ch] text-base leading-6">
           {signed
@@ -116,7 +142,7 @@ export default function OverviewScreen() {
         ) : (
           <>
             <div className={TABLE_WRAP}>
-              <Table>
+              <Table className="stack-table">
                 <TableHeader>
                   <TableRow>
                     <TableHead>{t("s9.needs.type")}</TableHead>
@@ -129,19 +155,19 @@ export default function OverviewScreen() {
                   {grouped.map((g) => (
                     <Fragment key={g.type}>
                       <TableRow className="bg-muted/40">
-                        <TableCell className="font-semibold whitespace-normal">{questionTypeWords(config.words, g.type).label}</TableCell>
-                        <TableCell className="text-right tabular-nums font-semibold">{fmt.count(g.items.length)}</TableCell>
-                        <TableCell className="text-right tabular-nums font-semibold">{joinMoney(g.bag.list(order), fmt, and) || t("queue.noAmount")}</TableCell>
-                        <TableCell>{g.items.some((i) => i.canChangeVat) ? t("s59.yes") : t("s59.no")}</TableCell>
+                        <TableCell data-label={t("s9.needs.type")} className="font-semibold whitespace-normal">{questionTypeWords(config.words, g.type).label}</TableCell>
+                        <TableCell data-label={t("status.open")} className="text-right tabular-nums font-semibold">{fmt.count(g.items.length)}</TableCell>
+                        <TableCell data-label={t("s59.col.amount")} className="text-right tabular-nums font-semibold">{joinMoney(g.bag.list(order), fmt, and) || t("queue.noAmount")}</TableCell>
+                        <TableCell data-label={t("queue.canChangeVat")}>{g.items.some((i) => i.canChangeVat) ? t("s59.yes") : t("s59.no")}</TableCell>
                       </TableRow>
                       {g.items.map((i) => (
                         <TableRow key={i.decision.id}>
-                          <TableCell className="pl-6 font-mono text-[13px] text-muted-foreground">{i.decision.id}</TableCell>
+                          <TableCell data-label={t("s9.needs.type")} className="pl-6 whitespace-normal text-muted-foreground">{questionName(i)}</TableCell>
                           <TableCell />
-                          <TableCell className="text-right tabular-nums">
-                            {i.amount ? <Fig trace={`decision:${i.decision.id}`} label={i.decision.id}>{fmt.money(i.amount)}</Fig> : t("queue.noAmount")}
+                          <TableCell data-label={t("s59.col.amount")} className="text-right tabular-nums">
+                            {i.amount ? <Fig trace={`decision:${i.decision.id}`} label={questionName(i)}>{fmt.money(i.amount)}</Fig> : t("queue.noAmount")}
                           </TableCell>
-                          <TableCell>{i.canChangeVat ? t("s59.yes") : t("s59.no")}</TableCell>
+                          <TableCell data-label={t("queue.canChangeVat")}>{i.canChangeVat ? t("s59.yes") : t("s59.no")}</TableCell>
                         </TableRow>
                       ))}
                     </Fragment>
@@ -192,7 +218,7 @@ export default function OverviewScreen() {
             )}
           </dd>
           <dt className="text-muted-foreground">{t("checks.loadsFinished")}</dt>
-          <dd className="tabular-nums">{t("s9.details.of", { a: fmt.count(loadsDone), b: fmt.count(arrival.loads.length) })}</dd>
+          <dd>{loadsLine}</dd>
         </dl>
       </Section>
     </div>
