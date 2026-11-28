@@ -1,6 +1,8 @@
-// Placeholder. The screen builder replaces this file. See src/screens/README.md.
-import { Placeholder } from "@/components/app/placeholder";
+// S2 Questions: the queue. At 1280 and wider the open question sits beside it (S3).
+import { usePageTitle } from "@/components/app/placeholder";
+import { QueueWorkspace } from "@/components/screens/s0-s4/queue-workspace";
 
 export default function QuestionsScreen() {
-  return <Placeholder screen="questions" />;
+  usePageTitle("questions");
+  return <QueueWorkspace selectedId={null} />;
 }

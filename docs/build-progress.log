@@ -13,3 +13,15 @@
 21:08 foundation-fix: done; 143 tests pass, typecheck clean
 21:13 screens-2: read done, writing shared components
 21:13 screens-1: started, read README, brief, wireframes, domain; writing shared helpers
+21:14 screens-2: shared components written; writing S5 S6 S7
+21:14 screens-1: S1 Arrived done (sections, missing kinds); next S0, queue workspace (S2/S3), S4 trace body
+21:15 screens-2: S5 S6 S7 written; writing S8 S9
+21:16 screens-2: all five screens written; words next
+21:16 screens-2: words written, typecheck run; writing second customer and tests
+21:17 screens-1: S0, S1, S2/S3 written (queue-list, answer-pane, effects-view, workspace); next S4 trace body, words, tests
+21:20 screens-2: second customer config, harness, S5 tests pass; writing S6 to S9 tests
+21:20 screens-1: S4 trace body + sheet and words written; typechecking
+21:21 screens-2: done; 173 tests pass (30 new in tests/screens/s5-s9), typecheck clean
+21:22 screens-1: S0 and S1 tests pass (14); writing S2/S3 and S4 tests
+21:24 screens-1: 49 screen tests pass, typecheck clean; running full npm test
+21:24 screens-1: done; 49 tests in tests/screens/s0-s4, full suite 222 pass, typecheck clean

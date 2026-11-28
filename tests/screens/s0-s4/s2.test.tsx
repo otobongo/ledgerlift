@@ -1,0 +1,134 @@
+// @vitest-environment jsdom
+// S2 Questions: the queue, grouped by partner, bulk accept with blocked rows, filters, keyboard.
+import { screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { queueItems } from "../../../src/domain/queue";
+import { fixtures, testConfig } from "../../fixtures";
+import { renderAt, setup, version } from "./harness";
+
+afterEach(() => vi.unstubAllGlobals());
+const items = () => queueItems(fixtures(), testConfig(), null);
+const rows = () => [...document.querySelectorAll<HTMLAnchorElement>("[data-row-link]")];
+
+describe("S2 Questions", () => {
+  it("lists every question grouped by partner with its amount, and the progress line", async () => {
+    setup({ user: "finance-lead" });
+    renderAt("/questions");
+    expect(await screen.findByRole("heading", { level: 1, name: "Questions" })).toBeInTheDocument();
+    expect(screen.getByText(/0 of 30 answered\. EUR [\d,.]+ still open\./)).toBeInTheDocument();
+    expect(rows().length).toBe(30);
+    expect(screen.getAllByRole("heading", { level: 3 }).length).toBeGreaterThan(3);
+    expect(screen.getAllByText("Open").length).toBe(30);
+    // Plain-word question types, not engine ids.
+    expect(screen.getAllByText(/Rounding difference/).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/uncertain_classification/)).not.toBeInTheDocument();
+  });
+
+  it("the amount of a row opens its source", async () => {
+    setup({ user: "finance-lead" });
+    renderAt("/questions");
+    const first = items().find((i) => i.amount)!;
+    const buttons = await screen.findAllByRole("button", { name: new RegExp(`^Open source of .* on ${first.decision.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`) });
+    await userEvent.click(buttons[0]!);
+    expect(await screen.findByRole("dialog", { name: "Where this number came from" })).toBeInTheDocument();
+  });
+
+  it("bulk accept: blocked rows say why, eligible ones are accepted and recorded", async () => {
+    const ctl = setup({ user: "finance-lead" });
+    renderAt("/questions");
+    await screen.findByRole("heading", { level: 1, name: "Questions" });
+    const eligible = items().filter((i) => i.bulk.eligible);
+    expect(eligible.length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Can change VAT. Answer one at a time.").length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Above EUR 1,000\.00\. Answer one at a time\./).length).toBeGreaterThan(0);
+    const blockedBox = screen.getByRole("checkbox", { name: `Select ${items().find((i) => i.canChangeVat)!.decision.title}` });
+    expect(blockedBox).toBeDisabled();
+    await userEvent.click(screen.getByRole("button", { name: `Select the ${eligible.length} that can be accepted` }));
+    await userEvent.click(screen.getByRole("button", { name: `Accept ${eligible.length} suggestion${eligible.length === 1 ? "" : "s"}` }));
+    expect(await screen.findByText(new RegExp(`Accepted ${eligible.length} suggestions?\\. Recorded as one bulk action by Finance Lead \\(sample\\)`))).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`^${eligible.length} of 30 answered`))).toBeInTheDocument();
+    expect(ctl.file.versions.length).toBe(eligible.length);
+    expect(new Set(ctl.file.versions.map((v) => v.bulkId)).size).toBe(1);
+  });
+
+  it("bulk accept that the server refuses keeps the selection and says nothing was saved", async () => {
+    const ctl = setup({ user: "finance-lead" });
+    renderAt("/questions");
+    await screen.findByRole("heading", { level: 1, name: "Questions" });
+    ctl.failPosts = true;
+    await userEvent.click(screen.getByRole("button", { name: /^Select the \d+ that can be accepted/ }));
+    await userEvent.click(screen.getByRole("button", { name: /^Accept \d+ suggestions?$/ }));
+    expect(await screen.findByText("The suggestions were not accepted. Nothing was saved.")).toBeInTheDocument();
+    expect(screen.getByText(/0 of 30 answered/)).toBeInTheDocument();
+  });
+
+  it("a filter narrows the list, and a filter with no results offers Clear filters", async () => {
+    setup({ user: "finance-lead" });
+    renderAt("/questions");
+    await screen.findByRole("heading", { level: 1, name: "Questions" });
+    await userEvent.selectOptions(screen.getByLabelText("Type"), "Rounding difference");
+    const roundingCount = items().filter((i) => i.decision.type === "rounding_difference").length;
+    expect(rows().length).toBe(roundingCount);
+    await userEvent.selectOptions(screen.getByLabelText("Type"), "Overpayment");
+    await userEvent.click(screen.getByRole("checkbox", { name: "Can change VAT" }));
+    expect(await screen.findByText("No questions match these filters.")).toBeInTheDocument();
+    await userEvent.click(screen.getAllByRole("button", { name: "Clear filters" })[0]!);
+    await waitFor(() => expect(rows().length).toBe(30));
+  });
+
+  it("when everything is answered it says so and points at the hand-over check", async () => {
+    const all = fixtures().decisions.map((d, i) => version(i + 1, d.id, d.options[0]!.id));
+    setup({ user: "finance-lead", answers: { versions: all } });
+    renderAt("/questions");
+    expect(await screen.findByText("No open questions. Next, check the books before hand-over.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Check before hand-over" })).toHaveAttribute("href", "/handover");
+    expect(screen.getByText(/30 of 30 answered/)).toBeInTheDocument();
+  });
+
+  it("is usable by keyboard: arrows move between rows and Enter opens the question", async () => {
+    setup({ user: "finance-lead" });
+    renderAt("/questions");
+    await screen.findByRole("heading", { level: 1, name: "Questions" });
+    const links = rows();
+    links[0]!.focus();
+    await userEvent.keyboard("{ArrowDown}");
+    expect(document.activeElement).toBe(links[1]);
+    await userEvent.keyboard("{ArrowDown}{ArrowUp}");
+    expect(document.activeElement).toBe(links[1]);
+    await userEvent.keyboard("{Enter}");
+    const title = links[1]!.querySelector("span")!.textContent!;
+    const h1 = await screen.findByRole("heading", { level: 1, name: title });
+    await waitFor(() => expect(document.activeElement).toBe(h1));
+  });
+
+  it("the tax advisor reads the list but has no bulk accept", async () => {
+    setup({ user: "tax-advisor" });
+    renderAt("/questions/D0001");
+    await screen.findByRole("heading", { level: 1, name: /gross in export is off by 0.01/ });
+    expect(screen.queryByRole("button", { name: /^Accept \d+ suggestion/ })).not.toBeInTheDocument();
+    expect(screen.queryAllByRole("checkbox", { name: /^Select / }).length).toBe(0);
+  });
+
+  it("a server error shows the plain error", async () => {
+    setup({ user: "finance-lead", failData: true });
+    renderAt("/questions");
+    expect(await screen.findByText("Something went wrong")).toBeInTheDocument();
+  });
+});
+
+describe("S2 groups", () => {
+  it("collapses a group that is fully answered, and Show opens it", async () => {
+    const it0 = items();
+    // Answer every question of the first group's partner so that group is closed.
+    const target = it0.find((i) => i.partnerId)!;
+    const same = it0.filter((i) => i.partnerId === target.partnerId);
+    setup({ user: "finance-lead", answers: { versions: same.map((i, n) => version(n + 1, i.decision.id, i.decision.options[0]!.id)) } });
+    renderAt("/questions");
+    await screen.findByRole("heading", { level: 1, name: "Questions" });
+    expect(rows().length).toBe(30 - same.length);
+    const show = screen.getAllByRole("button", { name: "Show" })[0]!;
+    await userEvent.click(show);
+    expect(rows().length).toBe(30);
+    expect(within(show.closest("section")!).getAllByText("Answered").length).toBe(same.length);
+  });
+});

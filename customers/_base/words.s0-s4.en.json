@@ -1,1 +1,277 @@
-{}
+{
+  "s0": {
+    "intro": "Pick who you are for this demo. Each person lands on the screen their role needs first.",
+    "noUsers": "No users are set up for this customer. Add them in the customer config.",
+    "pick": "Pick a user to continue.",
+    "signedInAs": "Signed in as {name}, {role}. Opens {screen}.",
+    "usersTitle": "Users in this customer config",
+    "col": { "user": "User", "role": "Role", "lands": "Lands on" },
+    "whoAndWhen": "Every saved answer and note carries the user's name and the time."
+  },
+  "s1": {
+    "status": {
+      "allLoaded": "Everything loaded.",
+      "failedAndRetried": "One load failed, booked nothing, and its retry finished.",
+      "failedNotRetried": "One load failed and booked nothing. It has not been retried yet.",
+      "running": "A load is still running.",
+      "waiting": { "one": "{count} question is waiting for you.", "other": "{count} questions are waiting for you." },
+      "noneWaiting": "All questions are answered."
+    },
+    "cameIn": { "title": "What came in" },
+    "col": {
+      "kind": "Kind",
+      "loaded": "Loaded",
+      "amount": "Amount loaded",
+      "note": "Note",
+      "partner": "Partner",
+      "currency": "Currency",
+      "openInvoices": "Open invoices",
+      "openAmount": "Open amount",
+      "load": "Load",
+      "file": "File",
+      "status": "Status",
+      "started": "Started",
+      "booked": "What it booked",
+      "retry": "Retry",
+      "area": "What",
+      "decidedBy": "Decided by",
+      "count": "Count",
+      "below": "Below review line {line}",
+      "above": "At or above {line}",
+      "asQuestions": "Sent to you as questions",
+      "notSent": "Not sent for review"
+    },
+    "noAmount": "No amount",
+    "note": {
+      "bank": "{matched} matched, {unmatched} not matched.",
+      "versions": { "one": "{n} invoice has two versions. Both kept.", "other": "{n} invoices have two versions. Both kept." },
+      "minus": "Shown with a minus sign."
+    },
+    "label": {
+      "count": "{count} {kind}",
+      "duplicates": "{count} duplicate rows removed",
+      "unmatched": "{count} bank transactions not matched",
+      "partner": "{name}",
+      "load": "Load {load}",
+      "notSent": "{count} not sent for review, {what}",
+      "debits": "Debits {amount}",
+      "credits": "Credits {amount}"
+    },
+    "rowsLine": "{read} export rows were read. {dups} were removed as duplicates, {versions} were kept as earlier versions of an invoice, and {rejected} were rejected.",
+    "currencyNote": "EUR and USD are never added together.",
+    "months": {
+      "none": "No invoice dates in the data.",
+      "line": { "one": "All invoices are dated {first}.", "other": "Invoice dates run from {first} to {last}. {count} months have invoices." }
+    },
+    "open": {
+      "title": "Open balances per customer and supplier",
+      "total": { "customer": "Customers owe you", "supplier": "You owe suppliers" },
+      "nothing": "Nothing open",
+      "hint": "To compare with the old system. Each row opens the invoices behind it.",
+      "credits": { "one": "{count} open credit note is left out of the totals:", "other": "{count} open credit notes are left out of the totals:" }
+    },
+    "loads": {
+      "title": "Load history",
+      "failedTitle": "Load {load} failed.",
+      "failedBody": "It stopped at the step {step} after {rows} rows of {file}. It booked nothing.",
+      "failedBodyBooked": "It stopped at the step {step} after {rows} rows of {file}.",
+      "retryFinished": "Its retry, {retry}, finished.",
+      "retryNotFinished": "Its retry, {retry}, has not finished.",
+      "booked": { "one": "{n} record", "other": "{n} records" },
+      "nothing": "Nothing",
+      "redid": "Redid",
+      "retriedBy": "Retried by"
+    },
+    "area": { "classification": "Account choices", "bankMatch": "Payment matches" },
+    "decided": {
+      "title": "Who decided and how sure",
+      "note": "The last column lists decisions the engine made without asking you. The tax advisor gets the same list, with how sure each one is."
+    },
+    "balance": {
+      "line": "Debits {debits}, credits {credits}.",
+      "differ": "Debits and credits differ by",
+      "blocked": "Hand-over stays blocked until they match."
+    },
+    "missing": {
+      "title": "A data file is missing or unreadable",
+      "body": "{files} could not be read. Nothing from it is shown until it is back. Ask the data owner to send it again.",
+      "notLoaded": "Not loaded"
+    }
+  },
+  "s2": {
+    "filters": "Filter the questions",
+    "filter": { "type": "Type", "allTypes": "All types", "partner": "Partner", "allPartners": "All partners", "order": "Order" },
+    "none": "There are no questions in the data.",
+    "block": {
+      "changesVat": "Can change VAT. Answer one at a time.",
+      "noAmount": "No amount, so the size is unknown. Answer one at a time.",
+      "otherCurrency": "In a currency the limit does not cover. Answer one at a time."
+    },
+    "bulkDone": {
+      "one": "Accepted {count} suggestion. Recorded as one bulk action by {name} on {date} at {time}.",
+      "other": "Accepted {count} suggestions. Recorded as one bulk action by {name} on {date} at {time}."
+    },
+    "bulkSkipped": { "one": "{count} stayed open.", "other": "{count} stayed open." },
+    "bulkFailed": "The suggestions were not accepted. Nothing was saved.",
+    "selectEligible": { "one": "Select the {count} that can be accepted", "other": "Select the {count} that can be accepted" },
+    "selected": { "one": "{count} selected", "other": "{count} selected" },
+    "show": "Show",
+    "hide": "Hide",
+    "select": "Select {title}",
+    "noSuggestionShort": "No suggestion",
+    "label": { "amount": "{amount} on {title}" },
+    "savedBy": "By {name} on {date} at {time}.",
+    "pickPrompt": "Pick a question from the list to see it here."
+  },
+  "s3": {
+    "notFound": "This question is not in the data.",
+    "backToList": "Back to the questions",
+    "position": "Question {n} of {total}",
+    "noteBy": "{name}, {date}",
+    "suggestion": "Suggestion",
+    "options": "Options",
+    "suggestedTag": "Suggested",
+    "touches": "This record has a second question",
+    "touchesHint": "Open it first, or save this one anyway. Both stay possible.",
+    "records": "Records it touches",
+    "col": { "kind": "Kind", "record": "Record", "amount": "Amount" },
+    "kind": { "invoice": "Invoice", "transaction": "Bank transaction", "partner": "Partner" },
+    "saveFailed": "The answer was not saved.",
+    "saveFailedBody": "Your pick is still selected and the question stays open.",
+    "readOnly": "You can read this question. Only the finance lead answers it.",
+    "savedTitle": "Saved answer",
+    "version": "v{n}: {option}, {name}, {when}",
+    "undone": "Undone",
+    "undoHint": "Undo goes back one version.",
+    "keyHint": "Ctrl or Cmd + Enter saves and opens the next question.",
+    "pickFirst": "Pick an option to see what it changes.",
+    "vat": { "can": "This question can change VAT. Answer it on its own." },
+    "label": { "invoice": "Invoice {id}", "transaction": "Bank transaction {id}", "partner": "{name}" },
+    "move": {
+      "account": "{invoice} moves from {from} to {to}. Amount {amount}.",
+      "accountSame": "{invoice} stays on {account}.",
+      "roundingAdds": "{invoice} gets a rounding posting of {difference}.",
+      "roundingKeeps": "{invoice} stays as booked. The old system's gross differs by {difference}.",
+      "receiptOpen": "Receipt {transaction} of {amount} stays unmatched.",
+      "receiptMatched": "Receipt {transaction} of {amount} gets matched. The invoice's open balance drops by that amount.",
+      "overpayment": "Payment {transaction} is {excess} more than {invoice}. Your pick decides what happens to the excess.",
+      "refund": "Refund {transaction} of {amount} gets linked to a credit note or booked as you pick.",
+      "vatId": "The VAT ID of {partner} changes from {from} to the one you enter.",
+      "country": "The country of {partner} changes from {from} to the one you pick.",
+      "merge": "Open balances combine: {parts} become {combined}.",
+      "mergeKeep": "Both partners stay as they are."
+    }
+  },
+  "s4": {
+    "openSource": "Open source of {label}",
+    "showField": "Show {label}",
+    "hideField": "Hide {label}",
+    "hide": "Hide",
+    "revealFailed": "Could not show this value.",
+    "visibleTo": "Visible to: {roles}.",
+    "fileMissing": "{file} is missing. This figure cannot be traced until it is back.",
+    "running": "A load is still running. This figure can change.",
+    "who": "Who decided and how sure",
+    "where": "Where it came from",
+    "bookedTo": "Booked to {account}.",
+    "versionsOpen": "The booked version is not the latest. Both are shown. Which one counts is not decided yet.",
+    "row": "row {row}",
+    "vat": "VAT",
+    "sum": "Sum",
+    "yes": "Yes",
+    "no": "No",
+    "notes": {
+      "title": "Notes on this figure",
+      "label": "Note for the finance lead",
+      "hint": "It appears in the finance lead's list, marked From advisor.",
+      "sent": "Note sent on {date}. It is in the finance lead's list.",
+      "failed": "The note was not sent.",
+      "textStays": "Your text is still in the box."
+    },
+    "crumb": {
+      "invoice": "Invoice {id}",
+      "transaction": "Bank transaction {id}",
+      "partner": "Partner {id}",
+      "decision": "Question {id}",
+      "load": "Load {id}",
+      "account": "Account {id}",
+      "total": "Total"
+    },
+    "plain": {
+      "rule": "A rule chose this account: {rule}.",
+      "model": "A model chose this account. It was {band}.",
+      "belowLine": "That is below the review line, so it became a question for you.",
+      "aboveLine": "That is above the review line, so it did not become a question.",
+      "person": "A person chose this account.",
+      "other": "This account was chosen by {by}."
+    },
+    "invoice": { "title": "Invoice {id} booked to {account}" },
+    "col": { "version": "Version", "marked": "Marked", "account": "Account" },
+    "acc": {
+      "decidedBy": "Decided by",
+      "decided": "{by}, confidence {value}, review line {line}",
+      "decidedConf": "{by}, confidence {value}",
+      "confidence": "confidence {value}",
+      "confidenceLabel": "Engine confidence",
+      "rule": "Rule text",
+      "modelInput": "Model input",
+      "vatAmount": "VAT amount",
+      "vatRate": "VAT rate",
+      "month": "Invoice month",
+      "monthFrom": "{month}, from the invoice date {date}",
+      "taxMethod": "Tax method",
+      "taxMethodHint": "Standard or cash is not in the engine output.",
+      "source": "Source",
+      "versionsLine": "booked v{booked}, latest v{latest}",
+      "rate": "Exchange rate",
+      "rateLine": "{rate} on {date}",
+      "ruleText": "Rule text",
+      "originalBooked": "Original and booked",
+      "originalBookedLine": "{original} and {booked}, never added together",
+      "bankMatch": "Bank match"
+    },
+    "field": { "bank": "Partner bank", "email": "Partner e-mail", "vatId": "VAT ID", "contact": "Contact person" },
+    "tx": {
+      "title": "Bank transaction {id}",
+      "matched": "This payment was matched to {invoices}. The match was {band}.",
+      "unmatched": "This payment is not matched to any invoice.",
+      "questions": "Questions about it:",
+      "from": "From {file}, transaction {id}, read in {load}.",
+      "reference": "Reference",
+      "valueDate": "Value date",
+      "counterparty": "Counterparty",
+      "matchKind": "Match kind",
+      "account": "Account",
+      "inReference": "Invoice number in the reference"
+    },
+    "partner": {
+      "open": "Open balance",
+      "openInvoices": "Open on invoices",
+      "openCredits": "Open credit notes",
+      "invoices": "Invoices",
+      "questions": "Questions",
+      "country": "Country",
+      "city": "City",
+      "flags": "Flags from the engine"
+    },
+    "decision": { "status": "Status" },
+    "load": { "title": "Load {id}", "finished": "Finished", "failedAt": "It stopped at the step {step} after {rows} rows." },
+    "account": { "lines": "Posting lines" },
+    "total": {
+      "openReceivables": "{amount} is still open on customer invoices. It is made of {records} records.",
+      "openPayables": "{amount} is still open on supplier invoices. It is made of {records} records.",
+      "kind": "{amount} is the total of {kind} in {currency}. It is made of {records} records.",
+      "balance": "{amount} is the sum of all debit lines, one row per invoice.",
+      "duplicates": "{count} export rows were removed as duplicates.",
+      "unreviewed": "{count} bookings were chosen by a model that was sure enough to skip review. They did not become questions.",
+      "approximate": "{count} bank transactions were matched to invoices by an approximate reference match.",
+      "bankUnmatched": "{count} bank transactions are not matched to any invoice."
+    },
+    "leavesOut": {
+      "openCreditNotes": "{count} open credit notes, {amount}.",
+      "otherCurrencies": "{count} invoices open in another currency, {amount}.",
+      "bankMovements": "{count} bank transactions. Only invoice postings are counted.",
+      "bankFees": "{count} bank fees, {amount}."
+    }
+  }
+}

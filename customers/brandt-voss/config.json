@@ -1,0 +1,248 @@
+{
+  "$schema": "../config.schema.json",
+  "id": "brandt-voss",
+  "company": {
+    "name": "Brandt & Voss Architekten PartG",
+    "shortName": "Brandt & Voss"
+  },
+  "locale": {
+    "language": "en",
+    "numberLocale": "de-DE",
+    "dateLocale": "de-DE",
+    "timeZone": "Europe/Berlin"
+  },
+  "currencies": {
+    "base": "EUR",
+    "display": [
+      {
+        "code": "EUR",
+        "label": "Euro"
+      },
+      {
+        "code": "USD",
+        "label": "US dollar"
+      }
+    ]
+  },
+  "users": [
+    {
+      "id": "practice-manager",
+      "name": "Practice Manager (sample)",
+      "role": "practice_manager",
+      "landing": "arrived"
+    },
+    {
+      "id": "external-accountant",
+      "name": "External Accountant (sample)",
+      "role": "external_accountant",
+      "landing": "advisor"
+    },
+    {
+      "id": "managing-partner",
+      "name": "Managing Partner (sample)",
+      "role": "managing_partner",
+      "landing": "overview"
+    }
+  ],
+  "roles": {
+    "practice_manager": {
+      "label": "Practice manager",
+      "landing": "arrived",
+      "screens": [
+        "arrived",
+        "questions",
+        "question",
+        "handover",
+        "signOff",
+        "signed"
+      ],
+      "capabilities": [
+        "answer",
+        "bulkAccept",
+        "undo",
+        "handOver",
+        "signOff",
+        "seeQuestions",
+        "seeTrace",
+        "exportJournal"
+      ],
+      "defaultDepth": "plain",
+      "fields": {
+        "partnerName": "show",
+        "contactPerson": "mask",
+        "email": "mask",
+        "iban": "mask",
+        "vatId": "show",
+        "counterpartyName": "show"
+      }
+    },
+    "external_accountant": {
+      "label": "External accountant",
+      "landing": "advisor",
+      "screens": [
+        "advisor",
+        "arrived",
+        "question",
+        "signed"
+      ],
+      "capabilities": [
+        "note",
+        "markOpened",
+        "seeQuestions",
+        "seeTrace",
+        "exportJournal"
+      ],
+      "defaultDepth": "accounting",
+      "fields": {
+        "partnerName": "show",
+        "contactPerson": "mask",
+        "email": "mask",
+        "iban": "mask",
+        "vatId": "show",
+        "counterpartyName": "show"
+      }
+    },
+    "managing_partner": {
+      "label": "Managing partner",
+      "landing": "overview",
+      "screens": [
+        "overview",
+        "signed"
+      ],
+      "capabilities": [
+        "seeTrace"
+      ],
+      "defaultDepth": "plain",
+      "fields": {
+        "partnerName": "show",
+        "contactPerson": "hide",
+        "email": "hide",
+        "iban": "hide",
+        "vatId": "hide",
+        "counterpartyName": "show"
+      }
+    }
+  },
+  "thresholds": {
+    "reviewLine": 0.9,
+    "bulkAcceptLimit": {
+      "amount": "500.00",
+      "currency": "EUR"
+    },
+    "directorListAmount": {
+      "amount": "5000.00",
+      "currency": "EUR"
+    },
+    "confidenceBands": [
+      {
+        "min": 0.97,
+        "word": "verySure"
+      },
+      {
+        "min": 0.9,
+        "word": "fairlySure"
+      },
+      {
+        "min": 0.6,
+        "word": "unsure"
+      },
+      {
+        "min": 0,
+        "word": "veryUnsure"
+      }
+    ]
+  },
+  "rules": {
+    "changesVat": [
+      "rounding_difference",
+      "missing_country",
+      "malformed_vat_id"
+    ],
+    "vatAccounts": [
+      "1406",
+      "3801",
+      "3806"
+    ]
+  },
+  "ranking": {
+    "default": "money",
+    "typeOrder": [
+      "unmatched_receipt",
+      "uncertain_classification",
+      "overpayment",
+      "unexplained_refund",
+      "rounding_difference",
+      "missing_country",
+      "malformed_vat_id",
+      "possible_duplicate_partner"
+    ]
+  },
+  "brand": {
+    "primary": "#155e75"
+  },
+  "data": {
+    "path": "fixtures"
+  },
+  "answers": {
+    "path": ".local/answers-brandt-voss.json"
+  },
+  "words": {
+    "screens": {
+      "handover": "Accountant hand-over",
+      "advisor": "Accountant hand-over",
+      "overview": "Partner overview"
+    },
+    "recordKinds": {
+      "salesInvoice": "Client invoices",
+      "supplierInvoice": "Consultant and supplier invoices",
+      "customer": "Clients",
+      "supplier": "Consultants and suppliers"
+    },
+    "status": {
+      "ready": "Ready for the accountant"
+    },
+    "actions": {
+      "handOver": "Hand over to the accountant",
+      "addNote": "Ask the practice manager"
+    },
+    "questionTypes": {
+      "unmatched_receipt": {
+        "label": "Unmatched client payment",
+        "explain": "Money came in and the engine found no client invoice for it."
+      }
+    },
+    "s5": {
+      "title": "Hand over to the external accountant",
+      "openedOn": "Opened by the external accountant on {date} at {time}.",
+      "goes": {
+        "title": "What goes to the accountant"
+      }
+    },
+    "s7": {
+      "notes": {
+        "title": "Notes from the accountant after sign-off",
+        "hint": "The books stay signed. Notes are listed here and in the practice manager's list."
+      }
+    },
+    "s8": {
+      "notHanded": "The practice manager has not handed the books over yet. This page checks again on your next visit.",
+      "noteHint": "It appears in the practice manager's list, marked From advisor, with your name and the time.",
+      "unreviewed": {
+        "hint": "Listed with how sure the engine was. The practice manager did not review these."
+      }
+    },
+    "s9": {
+      "left": {
+        "advisor": "External accountant"
+      },
+      "needs": {
+        "title": "What needs a partner: questions above {amount}"
+      }
+    },
+    "s59": {
+      "col": {
+        "partner": "Client or supplier"
+      }
+    }
+  }
+}

@@ -1,1 +1,301 @@
-{}
+{
+  "s59": {
+    "openSource": "Open source of {label}",
+    "openQuestions": "Open the questions list: {label}",
+    "noAmount": "No amount",
+    "none": "none",
+    "and": "and",
+    "yes": "Yes",
+    "no": "No",
+    "showAll": "Show all {count}",
+    "labelValue": "{label}: {value}",
+    "rows": "{n} rows",
+    "notCheckedHint": "The engine output does not hold these, so this app cannot check them. The advisor is told the same.",
+    "status": {
+      "notFinished": "Not finished",
+      "clear": "Clear",
+      "listed": "Listed"
+    },
+    "col": {
+      "check": "Check",
+      "status": "Status",
+      "found": "What it found",
+      "question": "Question",
+      "was": "Was",
+      "now": "Now",
+      "changedBy": "Changed by",
+      "when": "When",
+      "note": "Note",
+      "partner": "Partner",
+      "amount": "Amount",
+      "currency": "Currency",
+      "invoice": "Invoice",
+      "load": "Load",
+      "kind": "Kind"
+    },
+    "l": {
+      "debits": "debits",
+      "credits": "credits",
+      "difference": "Difference",
+      "unfinishedLoads": "loads not finished",
+      "failedLoad": "the failed load",
+      "bankUnmatched": "bank transactions not matched",
+      "bankUnmatchedIn": "unmatched money in",
+      "bankUnmatchedOut": "unmatched money out",
+      "openQuestions": "open questions",
+      "openAmount": "amount of open questions",
+      "vatQuestions": "questions that can change VAT",
+      "modelBookings": "model bookings not sent for review",
+      "approxMatches": "approximate matches not sent for review",
+      "duplicates": "rows removed as duplicates",
+      "confidence": "confidence of {id}"
+    },
+    "found": {
+      "balance": "Debits {debits}, credits {credits}.",
+      "balanceOff": "Debits {debits}, credits {credits}. The difference is {difference}.",
+      "loadsUnfinished": "{unfinished} of {loads} loads have not finished.",
+      "loadsRedone": "{loads} loads. {failed}",
+      "failedRedone": "One failed and was redone.",
+      "loadsDone": "{loads} loads, all finished.",
+      "bankAll": "{matched} matched. None left over.",
+      "bank": "{matched} matched, {unmatched} not matched. Money in {moneyIn}, money out {moneyOut}.",
+      "questionsDone": "{answered} answered. None open.",
+      "questions": "{answered} answered, {open} open, {amount} still open.",
+      "vatNone": "No open question can change VAT.",
+      "vat": "{n} open questions can change VAT. They are marked for the advisor.",
+      "unreviewed": "Model bookings: {model}. Approximate payment matches: {approximate}. Each is listed with how sure the engine was."
+    },
+    "u": {
+      "none": "Every engine decision at or above the review line was sent for review.",
+      "decidedBy": "Decided by",
+      "record": "Record",
+      "what": "Booked to or matched to",
+      "sure": "How sure",
+      "line": "Review line",
+      "bank": "Partner bank",
+      "sureValue": "{value}, {band}",
+      "atOrAbove": "At or above {line}",
+      "below": "Below {line}"
+    }
+  },
+  "s5": {
+    "title": "Hand over to the tax advisor",
+    "lead": {
+      "open": {
+        "one": "{n} question is still open, {amount}. It goes with the books.",
+        "other": "{n} questions are still open, {amount}. They go with the books."
+      },
+      "none": "Every question is answered.",
+      "checks": {
+        "one": "{n} check below needs a look.",
+        "other": "{n} checks below need a look."
+      },
+      "blocked": "The books cannot be handed over yet.",
+      "free": "Nothing blocks the hand-over."
+    },
+    "signedOn": "Signed on {date} by {name}. This page now shows the signed version.",
+    "openedOn": "Opened by the tax advisor on {date} at {time}.",
+    "handedOverOn": "Handed over on {date} at {time}. Not opened yet.",
+    "blocker": {
+      "booksBalance": "The books do not balance.",
+      "loadsFinished": "A load has not finished."
+    },
+    "openIt": "Open it",
+    "failed": "The books were not handed over. Nothing reached the advisor.",
+    "retry": "Retry",
+    "handingOver": "Handing over...",
+    "handOverAgain": "Hand over again",
+    "changed": {
+      "title": "Changed since hand-over",
+      "hint": {
+        "one": "{count} answer changed after the advisor got the books.",
+        "other": "{count} answers changed after the advisor got the books."
+      }
+    },
+    "unreviewed": {
+      "toggle": {
+        "one": "Show the {count} engine decision the advisor will see",
+        "other": "Show the {count} engine decisions the advisor will see"
+      },
+      "hint": "Listed with how sure the engine was. Nobody reviewed these; the engine judged them sure enough."
+    },
+    "goes": {
+      "title": "What goes to the advisor",
+      "books": "The books and posting totals, read-only.",
+      "trail": "The trail behind every figure.",
+      "questions": "Open questions by amount, with the ones that can change VAT marked.",
+      "engine": "The engine decisions listed above, with how sure each one is."
+    },
+    "reason": {
+      "blocked": "Off until the blocker above is fixed.",
+      "openAllowed": "Handing over with open questions is allowed."
+    },
+    "nextSignOff": "Next: sign off the books"
+  },
+  "s6": {
+    "title": "Sign off the books",
+    "lead": "Signing says the books are complete as far as you know. The tax advisor has had them since {date}.",
+    "notHandedOver": "The books have not been handed over yet. Sign-off comes after the hand-over.",
+    "goHandover": "Go to the hand-over",
+    "alreadySigned": "Signed on {date}.",
+    "changes": {
+      "title": "Changed since hand-over",
+      "none": "No answers changed since hand-over."
+    },
+    "open": {
+      "title": "Still open",
+      "some": {
+        "one": "{n} question, {amount}. It is listed on the signed version.",
+        "other": "{n} questions, {amount}. They are listed on the signed version."
+      },
+      "none": "No questions are open."
+    },
+    "dialog": {
+      "title": "Sign off the books?",
+      "body": "Signing freezes the books. The tax advisor gets them as the signed version, read-only. Answers can no longer change.",
+      "changes": {
+        "one": "{count} answer changed since hand-over, listed on the page behind.",
+        "other": "{count} answers changed since hand-over, listed on the page behind."
+      },
+      "open": {
+        "one": "{n} question is still open, {amount}.",
+        "other": "{n} questions are still open, {amount}."
+      },
+      "unreviewed": "{model} bookings the engine never sent for review, and {approximate} approximate payment matches. {link}",
+      "unreviewedLink": "Open the list the advisor sees",
+      "notChecked": "The checks listed under Not checked here were not done.",
+      "confirm": "I confirm the books are complete as far as I know.",
+      "failed": "The books were not signed. Your tick is still set. Try again or cancel.",
+      "recorded": "Recorded as signed by {name}, {role}.",
+      "tickFirst": "Tick the box to sign.",
+      "signing": "Signing...",
+      "retry": "Try again"
+    },
+    "reason": {
+      "handover": "Off until the books are handed over.",
+      "ready": "Opens a short confirmation."
+    }
+  },
+  "s7": {
+    "noVersion": "There is no version {n}. Only the signed version exists.",
+    "notSigned": "Nothing is signed yet.",
+    "readOnly": "Signed, read-only",
+    "signedOn": "Signed on {date} at {time} by {name}, {role}.",
+    "open": {
+      "title": "Still open when it was signed",
+      "total": {
+        "one": "{n} question open, {amount}.",
+        "other": "{n} questions open, {amount}."
+      }
+    },
+    "books": {
+      "title": "The books as signed"
+    },
+    "notes": {
+      "title": "Notes from the advisor after sign-off",
+      "hint": "The books stay signed. Notes are listed here and in the finance lead's list.",
+      "none": "No notes since sign-off."
+    }
+  },
+  "s8": {
+    "title": "Hand-over",
+    "notHanded": "The finance lead has not handed the books over yet. This page checks again on your next visit.",
+    "lead": "Handed over on {date} at {time}. You can read every figure and attach a note to it. You cannot change anything.",
+    "signed": "Signed on {date}. This hand-over is now the signed version.",
+    "changed": {
+      "title": {
+        "one": "{count} answer changed since hand-over",
+        "other": "{count} answers changed since hand-over"
+      },
+      "hint": "These answers changed after {date}. Read the changes, then trace what you checked."
+    },
+    "books": {
+      "title": "Books",
+      "hint": "Every posting is booked in {base}. Foreign-currency invoices are booked at the rate of the invoice date; their own currency shows in the VAT table."
+    },
+    "vat": {
+      "title": "VAT per invoice",
+      "hint": "The month comes from the invoice date. Amounts are in the invoice's own currency, and currencies are never added together.",
+      "net": "Net",
+      "amount": "VAT amount",
+      "gross": "Gross",
+      "method": "Tax method"
+    },
+    "questions": {
+      "title": "Open questions by amount",
+      "none": "No questions are open.",
+      "noVat": "No open question can change VAT."
+    },
+    "unreviewed": {
+      "hint": "Listed with how sure the engine was. The finance lead did not review these."
+    },
+    "loads": {
+      "title": "Load history",
+      "rows": "Rows",
+      "booked": "What it booked",
+      "bookings": {
+        "one": "{count} booking",
+        "other": "{count} bookings"
+      },
+      "nothing": "Nothing",
+      "errorText": "Error text, verbatim from the engine",
+      "stopped": "The load stopped here. Retried by {retry}."
+    },
+    "journal": {
+      "preparing": "Preparing the file...",
+      "retry": "Try again",
+      "short": "One file with every posting line.",
+      "failed": "The file was not created. Try again.",
+      "holds": "The file holds one row per posting line: posting date, invoice number, account number and name, debit, credit, currency, VAT rate, who decided (rule, model, approximate match) and load. Currencies stay in separate rows. It is a plain CSV, not the DATEV format."
+    },
+    "showField": "Show the full value of {value}",
+    "hide": "Hide",
+    "showFailed": "Could not show it.",
+    "noteOn": "Note on {label}",
+    "noteHint": "It appears in the finance lead's list, marked From advisor, with your name and the time.",
+    "noteFailed": "The note was not sent. Your text is still here.",
+    "noteSent": "Note sent {date}",
+    "addNote": "Add note",
+    "addNoteOn": "Add note on {label}"
+  },
+  "s9": {
+    "openSentence": {
+      "one": "{count} question is open, with {amount} behind it.",
+      "other": "{count} questions are open, with {amount} behind them."
+    },
+    "signedOpen": {
+      "one": "{count} question was still open, {amount}.",
+      "other": "{count} questions were still open, {amount}."
+    },
+    "signedNoneOpen": "No questions were open.",
+    "running": "A load is still running. The figures can change.",
+    "nothingSigned": "Nothing is signed yet.",
+    "left": {
+      "title": "What is left",
+      "questions": "Open questions",
+      "questionsValue": "{n} ({amount})",
+      "advisor": "Tax advisor",
+      "none": "None"
+    },
+    "advisor": {
+      "opened": "Handed over {date}. Opened {opened}.",
+      "handed": "Handed over {date}. Not opened yet.",
+      "notHanded": "Not handed over."
+    },
+    "needs": {
+      "title": "What needs you: questions above {amount}",
+      "none": "No open questions above {amount}.",
+      "type": "Question type",
+      "hint": "Read-only, grouped by type. Names, e-mail addresses and bank details are not shown to this role."
+    },
+    "details": {
+      "title": "Details",
+      "of": "{a} of {b}",
+      "receivables": "Receivables",
+      "payables": "Payables",
+      "neverAdded": "(currencies are never added)",
+      "bank": "Bank matched",
+      "bankValue": "{a} of {b} transactions, {unmatched} not matched"
+    }
+  }
+}
