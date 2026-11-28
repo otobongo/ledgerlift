@@ -122,7 +122,7 @@ Note on interpretation: many provenance opens can mean healthy checking or distr
 | Deliverable | What "done" looks like |
 |---|---|
 | Customer document | One to two pages, press release and FAQ, committed before front-end code. Names the three users, what they see and do, and the questions they will ask (including "why is this number here?", "what happened to the failed load?", "what needs me?") |
-| Working front end | `git clone` then one documented command starts it against `engine-output/`. Covers arrival, decision queue with effects, provenance from any number, hand-off and sign-off, three role views. Tests run with one command and pass; numbers reported in the README |
+| Working front end | `git clone` then one documented command starts it against `engine-output/` [corrected 2026-11-27: the raw data lives outside the repo and is read through `DATA_DIR`; the front end and tests run against `fixtures/`]. Covers arrival, decision queue with effects, provenance from any number, hand-off and sign-off, three role views. Tests run with one command and pass; numbers reported in the README |
 | Design rationale | The journey, key screens and why each is shaped that way; the ranking rule; how failure states look; who sees what; what was tried and rejected; data findings; how a new customer gets their own version, step by step |
 | Agent log | How work was split, the briefs given, transcripts, what agents got wrong and how it was caught, and the decisions the candidate kept for themselves |
 | Screen recording | Five minutes or less, narrated: finance lead's first login, sees the books and the failed load, works the top decisions and sees their effect, opens a number to its source, hands off and signs off |
