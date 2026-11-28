@@ -140,7 +140,7 @@ Project rules (data access, numbers, git, no external calls, config not code, sc
 - **Rejected:** a review step before hand-over.
 
 ### 2026-11-28: Access for advisor and managing director (O7): explore first
-- **Decision:** not decided yet. Otee asked to see all options designed first (own login, shared read-only link, role switch for the demo) and will then choose.
+- **Decision:** not decided at first. Otee asked to see all options designed first (own login, shared read-only link, role switch for the demo) and then chose (next entry).
 
 ### 2026-11-28: Answers file location and versions (O6, rest)
 - **Decision:** the answers JSON lives at a path set in the customer config, by default beside the data outside the repository; the app's local server writes it; it is never committed. Every save appends a version (who, role, time, old and new answer); the latest counts, and undo means going back to the previous version.
@@ -155,9 +155,58 @@ Project rules (data access, numbers, git, no external calls, config not code, sc
 - **Rejected:** settled outside the product.
 - **Follows from it, not yet decided:** with sign-off by the finance lead alone, what an advisor note on a signed version does (reopen, or a list of notes on the signed version).
 
-### 2026-11-28: Design brief review
-- **Decision:** Otee reviews `docs/design-brief.md` before any screen is designed; the brief's assumptions (fonts, light theme only, stone contrast fixes, slide-out provenance panel, sidebar navigation) stay unconfirmed until then.
-- **Options considered:** accept all; change the font only; review first.
+### 2026-11-28: Design brief approved
+- **Decision:** Otee reviewed `docs/design-brief.md` and approved it as written, with no edits, including its assumptions: IBM Plex Sans and Mono, light theme only this round, the three stone contrast fixes, the provenance panel as a slide-out, sidebar navigation.
+- **Options considered:** accept all; change the font only; review first (chosen first, then approved after review).
+- **Why:** not stated.
+
+### 2026-11-28: Wireframes first, build after screen approval
+- **Decision:** low-fi wireframes on the canvas first. Each wireframe shows its states, its connected flow (where it comes from and goes to) and the reasoning behind it. After Otee approves them he picks how to size the rest (lean plan, full plan or another) when asked. No build work (skeleton, data layer) starts before the screens are approved.
+- **Options considered:** lean plan; full plan as briefed; canvas wireframes only. In parallel or after approval: skeleton and data layer now; after screen approval.
+- **Why:** stated in part: about 18 % of the weekly usage was left until after the deadline.
+- **Rejected:** starting the build in parallel.
+
+### 2026-11-28: Access for advisor and managing director (O7)
+- **Decision:** role switch for the demo: pick a named user from the customer config, clearly labelled as a demo; real login goes to `docs/left-out.md` with what production needs.
+- **Options considered:** role switch; own login; shared read-only link (all three drawn on S0 first).
+- **Why:** not stated. (The persona review noted a shared link records a role, not a name.)
+- **Rejected:** own login; shared read-only link.
+
+### 2026-11-28: Wireframe revisions after the persona review
+- **Decision:** add all gaps B1 to B7 from `docs/wireframe-review.md`: money totals per type and currency and open balances per customer and supplier (B1); VAT amount, rate and month on postings, and a "not checked here" list (B2, B3); the sign-off dialog names the unreviewed bookings and approximate matches, and the managing director overview shows what needs them plus receivables, payables and bank match (B4, B5); "what this changes" for every question type, and a CSV journal export for the advisor (B6, B7).
+- **Options considered:** each gap pair could be added or left out.
+- **Why:** not stated.
+- **Rejected:** none.
+
+### 2026-11-28: Failed-load line on the managing director overview
+- **Decision:** removed; the managing director overview shows only whether the move worked and what needs them.
+- **Options considered:** remove; keep.
+- **Why:** not stated. (The managing director persona did not want it.)
+- **Rejected:** keep.
+
+### 2026-11-28: Build cut order
+- **Decision:** if time runs short, cut in this order: S0 to the chosen access option; S2 conflict and bulk-undo states; S1 running-load states (they never occur with this data); S7 version comparison; managing director overview as one card.
+- **Options considered:** adopt the cut order; build every drawn state.
+- **Why:** not stated.
+- **Rejected:** build every state.
+
+### 2026-11-28: The goal as the filter for remaining gaps
+- **Decision:** the goal (the finance lead, from first login to trusting the result; a smaller finished product beats a larger one) decides what is added. Keep: a VAT row in the hand-over check (S5) and a "months covered" line on the arrival screen (S1). Leave out, each with its reason in `docs/left-out.md`: trial balance per account and month, a booking-rules document, posting IDs (not in the data), switching off the old system, reminders (no single overdue reference date in the data).
+- **Options considered:** keep two, leave out the rest; keep more for the advisor (trial balance, booking rules).
+- **Why:** not stated beyond the goal itself.
+- **Rejected:** keep more for the advisor.
+
+### 2026-11-28: Wireframes approved
+- **Decision:** the revised wireframes (canvas version 5) are approved as the spec for the build; the two additions above are made directly in the build, no new canvas round.
+- **Options considered:** approve; personas re-check first.
+- **Why:** not stated.
+- **Rejected:** a persona re-check first.
+
+### 2026-11-28: Build directly, shadcn stone, lean
+- **Decision:** no hi-fi canvas round; the build starts now from the approved wireframes and design brief. Design system stays shadcn/ui stone (Otee's three saved design systems in claude.ai, GInspired, Dropoff and duely, were listed and not chosen). Lean sizing: Opus for the foundation (data layer, local server, config), Sonnet for the screens, cut order applied.
+- **Options considered:** hi-fi screens on the canvas first, or build directly; shadcn stone, shadcn components with one of Otee's design system tokens, or one of Otee's systems in full.
+- **Why:** about 11 % of the weekly usage left until after the deadline; a hi-fi round was estimated at about 3 points.
+- **Rejected:** hi-fi canvas round; Otee's own design systems for this build.
 
 ## Open
 
@@ -175,3 +224,8 @@ Raised while drafting the customer document (2026-11-28), not yet on the `CLAUDE
 
 - How the tax advisor and the managing director get access (their own login, a shared link, or a role switch in the demo)
 - Whether the 123 model bookings at 0.80 or above and the 166 approximate payment matches, which the engine never sent for review, get their own review step
+
+Raised by the wireframes (2026-11-28):
+
+- What an advisor note on an already-signed version does: reopen the books, or listed on the signed version (drawn as OPEN on S7)
+- Which invoice version counts when the booked one is not the latest (O10, drawn neutrally on S4)
