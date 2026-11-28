@@ -1,0 +1,1048 @@
+[
+  {
+    "id": "D0001",
+    "type": "rounding_difference",
+    "status": "open",
+    "title": "ER-L00102-01511: gross in export is off by 0.01 EUR",
+    "question": "The old system's gross amount does not equal net plus VAT. Which figure should the books use?",
+    "options": [
+      {
+        "id": "use_net_plus_vat",
+        "label": "Use net + VAT (as booked now)",
+        "effect": "No change to the books."
+      },
+      {
+        "id": "use_export_gross",
+        "label": "Use the gross from the export",
+        "effect": "Adds a 0.01 EUR rounding posting."
+      }
+    ],
+    "suggested_option": "use_net_plus_vat",
+    "amount_affected": {
+      "amount": "0.01",
+      "currency": "EUR"
+    },
+    "references": [
+      {
+        "invoice": "ER-L00102-01511",
+        "file": "invoices.csv",
+        "row": 677
+      }
+    ],
+    "why_suggested": "Net and VAT agree with the VAT rate; the gross figure does not."
+  },
+  {
+    "id": "D0037",
+    "type": "rounding_difference",
+    "status": "open",
+    "title": "ER-L00122-01303: gross in export is off by 0.01 EUR",
+    "question": "The old system's gross amount does not equal net plus VAT. Which figure should the books use?",
+    "options": [
+      {
+        "id": "use_net_plus_vat",
+        "label": "Use net + VAT (as booked now)",
+        "effect": "No change to the books."
+      },
+      {
+        "id": "use_export_gross",
+        "label": "Use the gross from the export",
+        "effect": "Adds a 0.01 EUR rounding posting."
+      }
+    ],
+    "suggested_option": "use_net_plus_vat",
+    "amount_affected": {
+      "amount": "0.01",
+      "currency": "EUR"
+    },
+    "references": [
+      {
+        "invoice": "ER-L00122-01303",
+        "file": "invoices.csv",
+        "row": 1104
+      }
+    ],
+    "why_suggested": "Net and VAT agree with the VAT rate; the gross figure does not."
+  },
+  {
+    "id": "D0038",
+    "type": "uncertain_classification",
+    "status": "open",
+    "title": "ER-L00122-01303: 'Item 013' could belong to several expense accounts",
+    "question": "Which expense account is right for this supplier invoice?",
+    "options": [
+      {
+        "id": "6300",
+        "label": "6300 Sonstige betriebliche Aufwendungen",
+        "effect": "Books the expense to this account."
+      },
+      {
+        "id": "6825",
+        "label": "6825 Rechts- und Beratungskosten",
+        "effect": "Books the expense to this account."
+      },
+      {
+        "id": "6837",
+        "label": "6837 Aufwendungen für Software-Lizenzen",
+        "effect": "Books the expense to this account."
+      },
+      {
+        "id": "6600",
+        "label": "6600 Werbekosten",
+        "effect": "Books the expense to this account."
+      },
+      {
+        "id": "6640",
+        "label": "6640 Bewirtungskosten",
+        "effect": "Books the expense to this account."
+      }
+    ],
+    "suggested_option": "6837",
+    "amount_affected": {
+      "amount": "21004.97",
+      "currency": "EUR"
+    },
+    "references": [
+      {
+        "invoice": "ER-L00122-01303",
+        "file": "invoices.csv",
+        "row": 1104
+      }
+    ],
+    "confidence": 0.41,
+    "why_suggested": "The description is too general for a rule; the model's best guess is below the review threshold of 0.80."
+  },
+  {
+    "id": "D0041",
+    "type": "uncertain_classification",
+    "status": "open",
+    "title": "ER-L00122-01409: 'Item 013' could belong to several expense accounts",
+    "question": "Which expense account is right for this supplier invoice?",
+    "options": [
+      {
+        "id": "6300",
+        "label": "6300 Sonstige betriebliche Aufwendungen",
+        "effect": "Books the expense to this account."
+      },
+      {
+        "id": "6825",
+        "label": "6825 Rechts- und Beratungskosten",
+        "effect": "Books the expense to this account."
+      },
+      {
+        "id": "6837",
+        "label": "6837 Aufwendungen für Software-Lizenzen",
+        "effect": "Books the expense to this account."
+      },
+      {
+        "id": "6600",
+        "label": "6600 Werbekosten",
+        "effect": "Books the expense to this account."
+      },
+      {
+        "id": "6640",
+        "label": "6640 Bewirtungskosten",
+        "effect": "Books the expense to this account."
+      }
+    ],
+    "suggested_option": "6300",
+    "amount_affected": {
+      "amount": "21855.99",
+      "currency": "EUR"
+    },
+    "references": [
+      {
+        "invoice": "ER-L00122-01409",
+        "file": "invoices.csv",
+        "row": 1460
+      }
+    ],
+    "confidence": 0.57,
+    "why_suggested": "The description is too general for a rule; the model's best guess is below the review threshold of 0.80."
+  },
+  {
+    "id": "D0043",
+    "type": "uncertain_classification",
+    "status": "open",
+    "title": "ER-L00122-01553: 'Item 013' could belong to several expense accounts",
+    "question": "Which expense account is right for this supplier invoice?",
+    "options": [
+      {
+        "id": "6300",
+        "label": "6300 Sonstige betriebliche Aufwendungen",
+        "effect": "Books the expense to this account."
+      },
+      {
+        "id": "6825",
+        "label": "6825 Rechts- und Beratungskosten",
+        "effect": "Books the expense to this account."
+      },
+      {
+        "id": "6837",
+        "label": "6837 Aufwendungen für Software-Lizenzen",
+        "effect": "Books the expense to this account."
+      },
+      {
+        "id": "6600",
+        "label": "6600 Werbekosten",
+        "effect": "Books the expense to this account."
+      },
+      {
+        "id": "6640",
+        "label": "6640 Bewirtungskosten",
+        "effect": "Books the expense to this account."
+      }
+    ],
+    "suggested_option": "6825",
+    "amount_affected": {
+      "amount": "16081.01",
+      "currency": "EUR"
+    },
+    "references": [
+      {
+        "invoice": "ER-L00122-01553",
+        "file": "invoices.csv",
+        "row": 1252
+      }
+    ],
+    "confidence": 0.35,
+    "why_suggested": "The description is too general for a rule; the model's best guess is below the review threshold of 0.80."
+  },
+  {
+    "id": "D0058",
+    "type": "uncertain_classification",
+    "status": "open",
+    "title": "ER-L00130-01570: 'Item 007' could belong to several expense accounts",
+    "question": "Which expense account is right for this supplier invoice?",
+    "options": [
+      {
+        "id": "6300",
+        "label": "6300 Sonstige betriebliche Aufwendungen",
+        "effect": "Books the expense to this account."
+      },
+      {
+        "id": "6825",
+        "label": "6825 Rechts- und Beratungskosten",
+        "effect": "Books the expense to this account."
+      },
+      {
+        "id": "6837",
+        "label": "6837 Aufwendungen für Software-Lizenzen",
+        "effect": "Books the expense to this account."
+      },
+      {
+        "id": "6600",
+        "label": "6600 Werbekosten",
+        "effect": "Books the expense to this account."
+      },
+      {
+        "id": "6640",
+        "label": "6640 Bewirtungskosten",
+        "effect": "Books the expense to this account."
+      }
+    ],
+    "suggested_option": "6837",
+    "amount_affected": {
+      "amount": "10119.13",
+      "currency": "EUR"
+    },
+    "references": [
+      {
+        "invoice": "ER-L00130-01570",
+        "file": "invoices.csv",
+        "row": 373
+      }
+    ],
+    "confidence": 0.63,
+    "why_suggested": "The description is too general for a rule; the model's best guess is below the review threshold of 0.80."
+  },
+  {
+    "id": "D0072",
+    "type": "rounding_difference",
+    "status": "open",
+    "title": "ER-L00136-01340: gross in export is off by 0.01 EUR",
+    "question": "The old system's gross amount does not equal net plus VAT. Which figure should the books use?",
+    "options": [
+      {
+        "id": "use_net_plus_vat",
+        "label": "Use net + VAT (as booked now)",
+        "effect": "No change to the books."
+      },
+      {
+        "id": "use_export_gross",
+        "label": "Use the gross from the export",
+        "effect": "Adds a 0.01 EUR rounding posting."
+      }
+    ],
+    "suggested_option": "use_net_plus_vat",
+    "amount_affected": {
+      "amount": "0.01",
+      "currency": "EUR"
+    },
+    "references": [
+      {
+        "invoice": "ER-L00136-01340",
+        "file": "invoices.csv",
+        "row": 148
+      }
+    ],
+    "why_suggested": "Net and VAT agree with the VAT rate; the gross figure does not."
+  },
+  {
+    "id": "D0073",
+    "type": "uncertain_classification",
+    "status": "open",
+    "title": "ER-L00136-01340: 'Item 012' could belong to several expense accounts",
+    "question": "Which expense account is right for this supplier invoice?",
+    "options": [
+      {
+        "id": "6300",
+        "label": "6300 Sonstige betriebliche Aufwendungen",
+        "effect": "Books the expense to this account."
+      },
+      {
+        "id": "6825",
+        "label": "6825 Rechts- und Beratungskosten",
+        "effect": "Books the expense to this account."
+      },
+      {
+        "id": "6837",
+        "label": "6837 Aufwendungen für Software-Lizenzen",
+        "effect": "Books the expense to this account."
+      },
+      {
+        "id": "6600",
+        "label": "6600 Werbekosten",
+        "effect": "Books the expense to this account."
+      },
+      {
+        "id": "6640",
+        "label": "6640 Bewirtungskosten",
+        "effect": "Books the expense to this account."
+      }
+    ],
+    "suggested_option": "6837",
+    "amount_affected": {
+      "amount": "100.37",
+      "currency": "EUR"
+    },
+    "references": [
+      {
+        "invoice": "ER-L00136-01340",
+        "file": "invoices.csv",
+        "row": 148
+      }
+    ],
+    "confidence": 0.66,
+    "why_suggested": "The description is too general for a rule; the model's best guess is below the review threshold of 0.80."
+  },
+  {
+    "id": "D0101",
+    "type": "rounding_difference",
+    "status": "open",
+    "title": "RE-2026-00408: gross in export is off by 0.01 EUR",
+    "question": "The old system's gross amount does not equal net plus VAT. Which figure should the books use?",
+    "options": [
+      {
+        "id": "use_net_plus_vat",
+        "label": "Use net + VAT (as booked now)",
+        "effect": "No change to the books."
+      },
+      {
+        "id": "use_export_gross",
+        "label": "Use the gross from the export",
+        "effect": "Adds a 0.01 EUR rounding posting."
+      }
+    ],
+    "suggested_option": "use_net_plus_vat",
+    "amount_affected": {
+      "amount": "0.01",
+      "currency": "EUR"
+    },
+    "references": [
+      {
+        "invoice": "RE-2026-00408",
+        "file": "invoices.csv",
+        "row": 775
+      }
+    ],
+    "why_suggested": "Net and VAT agree with the VAT rate; the gross figure does not."
+  },
+  {
+    "id": "D0102",
+    "type": "rounding_difference",
+    "status": "open",
+    "title": "RE-2026-00452: gross in export is off by 0.01 EUR",
+    "question": "The old system's gross amount does not equal net plus VAT. Which figure should the books use?",
+    "options": [
+      {
+        "id": "use_net_plus_vat",
+        "label": "Use net + VAT (as booked now)",
+        "effect": "No change to the books."
+      },
+      {
+        "id": "use_export_gross",
+        "label": "Use the gross from the export",
+        "effect": "Adds a 0.01 EUR rounding posting."
+      }
+    ],
+    "suggested_option": "use_net_plus_vat",
+    "amount_affected": {
+      "amount": "0.01",
+      "currency": "EUR"
+    },
+    "references": [
+      {
+        "invoice": "RE-2026-00452",
+        "file": "invoices.csv",
+        "row": 1500
+      }
+    ],
+    "why_suggested": "Net and VAT agree with the VAT rate; the gross figure does not."
+  },
+  {
+    "id": "D0109",
+    "type": "rounding_difference",
+    "status": "open",
+    "title": "RE-2026-00874: gross in export is off by 0.01 USD",
+    "question": "The old system's gross amount does not equal net plus VAT. Which figure should the books use?",
+    "options": [
+      {
+        "id": "use_net_plus_vat",
+        "label": "Use net + VAT (as booked now)",
+        "effect": "No change to the books."
+      },
+      {
+        "id": "use_export_gross",
+        "label": "Use the gross from the export",
+        "effect": "Adds a 0.01 USD rounding posting."
+      }
+    ],
+    "suggested_option": "use_net_plus_vat",
+    "amount_affected": {
+      "amount": "0.01",
+      "currency": "EUR"
+    },
+    "references": [
+      {
+        "invoice": "RE-2026-00874",
+        "file": "invoices.csv",
+        "row": 113
+      }
+    ],
+    "why_suggested": "Net and VAT agree with the VAT rate; the gross figure does not."
+  },
+  {
+    "id": "D0114",
+    "type": "unexplained_refund",
+    "status": "open",
+    "title": "Refund of 388.84 EUR to Customer 070",
+    "question": "Which credit note does this refund settle?",
+    "options": [
+      {
+        "id": "pick_credit_note",
+        "label": "Choose a credit note",
+        "effect": "Closes that credit note."
+      },
+      {
+        "id": "book_other",
+        "label": "Book as other expense",
+        "effect": "Books to 6300."
+      }
+    ],
+    "suggested_option": "pick_credit_note",
+    "amount_affected": {
+      "amount": "388.84",
+      "currency": "EUR"
+    },
+    "references": [
+      {
+        "transaction": "TX001358"
+      }
+    ]
+  },
+  {
+    "id": "D0117",
+    "type": "unmatched_receipt",
+    "status": "open",
+    "title": "Payment of 423.43 EUR from Customer 036 matches no invoice",
+    "question": "Who paid this, and for what?",
+    "options": [
+      {
+        "id": "assign_invoice",
+        "label": "Assign to an invoice",
+        "effect": "Settles the invoice."
+      },
+      {
+        "id": "new_customer",
+        "label": "Create a customer and an advance payment",
+        "effect": "Kept as a liability until invoiced."
+      },
+      {
+        "id": "leave_open",
+        "label": "Leave open for now",
+        "effect": "Stays in the bank clearing account."
+      }
+    ],
+    "suggested_option": "leave_open",
+    "amount_affected": {
+      "amount": "423.43",
+      "currency": "EUR"
+    },
+    "references": [
+      {
+        "transaction": "TX001335"
+      }
+    ],
+    "why_suggested": "The reference says only 'Transfer 002' and the sender is not a known customer."
+  },
+  {
+    "id": "D0122",
+    "type": "unexplained_refund",
+    "status": "open",
+    "title": "Refund of 373.05 EUR to Customer 029",
+    "question": "Which credit note does this refund settle?",
+    "options": [
+      {
+        "id": "pick_credit_note",
+        "label": "Choose a credit note",
+        "effect": "Closes that credit note."
+      },
+      {
+        "id": "book_other",
+        "label": "Book as other expense",
+        "effect": "Books to 6300."
+      }
+    ],
+    "suggested_option": "pick_credit_note",
+    "amount_affected": {
+      "amount": "373.05",
+      "currency": "EUR"
+    },
+    "references": [
+      {
+        "transaction": "TX001355"
+      }
+    ]
+  },
+  {
+    "id": "D0123",
+    "type": "overpayment",
+    "status": "open",
+    "title": "Customer 018 paid 10.01 USD more than invoice RE-2026-00874",
+    "question": "What should happen with the extra amount?",
+    "options": [
+      {
+        "id": "keep_as_credit",
+        "label": "Keep as credit for the customer's next invoice",
+        "effect": "Stays on the customer's account."
+      },
+      {
+        "id": "refund",
+        "label": "Refund it",
+        "effect": "Creates a payment instruction for the extra amount."
+      },
+      {
+        "id": "write_off",
+        "label": "Book as other income",
+        "effect": "Closes the difference."
+      }
+    ],
+    "suggested_option": "keep_as_credit",
+    "amount_affected": {
+      "amount": "10.01",
+      "currency": "EUR"
+    },
+    "references": [
+      {
+        "transaction": "TX000628"
+      },
+      {
+        "invoice": "RE-2026-00874"
+      }
+    ]
+  },
+  {
+    "id": "D0124",
+    "type": "unmatched_receipt",
+    "status": "open",
+    "title": "Payment of 587.56 EUR from Supplier 039 matches no invoice",
+    "question": "Who paid this, and for what?",
+    "options": [
+      {
+        "id": "assign_invoice",
+        "label": "Assign to an invoice",
+        "effect": "Settles the invoice."
+      },
+      {
+        "id": "new_customer",
+        "label": "Create a customer and an advance payment",
+        "effect": "Kept as a liability until invoiced."
+      },
+      {
+        "id": "leave_open",
+        "label": "Leave open for now",
+        "effect": "Stays in the bank clearing account."
+      }
+    ],
+    "suggested_option": "leave_open",
+    "amount_affected": {
+      "amount": "587.56",
+      "currency": "EUR"
+    },
+    "references": [
+      {
+        "transaction": "TX001352"
+      }
+    ],
+    "why_suggested": "The reference says only 'Transfer 002' and the sender is not a known customer."
+  },
+  {
+    "id": "D0125",
+    "type": "unmatched_receipt",
+    "status": "open",
+    "title": "Payment of 61.68 EUR from Counterparty 001 matches no invoice",
+    "question": "Who paid this, and for what?",
+    "options": [
+      {
+        "id": "assign_invoice",
+        "label": "Assign to an invoice",
+        "effect": "Settles the invoice."
+      },
+      {
+        "id": "new_customer",
+        "label": "Create a customer and an advance payment",
+        "effect": "Kept as a liability until invoiced."
+      },
+      {
+        "id": "leave_open",
+        "label": "Leave open for now",
+        "effect": "Stays in the bank clearing account."
+      }
+    ],
+    "suggested_option": "leave_open",
+    "amount_affected": {
+      "amount": "61.68",
+      "currency": "EUR"
+    },
+    "references": [
+      {
+        "transaction": "TX001330"
+      }
+    ],
+    "why_suggested": "The reference says only 'Transfer 002' and the sender is not a known customer."
+  },
+  {
+    "id": "D0126",
+    "type": "unmatched_receipt",
+    "status": "open",
+    "title": "Payment of 691.01 EUR from Customer 022 matches no invoice",
+    "question": "Who paid this, and for what?",
+    "options": [
+      {
+        "id": "assign_invoice",
+        "label": "Assign to an invoice",
+        "effect": "Settles the invoice."
+      },
+      {
+        "id": "new_customer",
+        "label": "Create a customer and an advance payment",
+        "effect": "Kept as a liability until invoiced."
+      },
+      {
+        "id": "leave_open",
+        "label": "Leave open for now",
+        "effect": "Stays in the bank clearing account."
+      }
+    ],
+    "suggested_option": "leave_open",
+    "amount_affected": {
+      "amount": "691.01",
+      "currency": "EUR"
+    },
+    "references": [
+      {
+        "transaction": "TX001342"
+      }
+    ],
+    "why_suggested": "The reference says only 'Transfer 002' and the sender is not a known customer."
+  },
+  {
+    "id": "D0127",
+    "type": "unexplained_refund",
+    "status": "open",
+    "title": "Refund of 81.50 EUR to Customer 075",
+    "question": "Which credit note does this refund settle?",
+    "options": [
+      {
+        "id": "pick_credit_note",
+        "label": "Choose a credit note",
+        "effect": "Closes that credit note."
+      },
+      {
+        "id": "book_other",
+        "label": "Book as other expense",
+        "effect": "Books to 6300."
+      }
+    ],
+    "suggested_option": "pick_credit_note",
+    "amount_affected": {
+      "amount": "81.50",
+      "currency": "EUR"
+    },
+    "references": [
+      {
+        "transaction": "TX001360"
+      }
+    ]
+  },
+  {
+    "id": "D0134",
+    "type": "overpayment",
+    "status": "open",
+    "title": "Customer 074 paid 10.00 EUR more than invoice RE-2026-00900",
+    "question": "What should happen with the extra amount?",
+    "options": [
+      {
+        "id": "keep_as_credit",
+        "label": "Keep as credit for the customer's next invoice",
+        "effect": "Stays on the customer's account."
+      },
+      {
+        "id": "refund",
+        "label": "Refund it",
+        "effect": "Creates a payment instruction for the extra amount."
+      },
+      {
+        "id": "write_off",
+        "label": "Book as other income",
+        "effect": "Closes the difference."
+      }
+    ],
+    "suggested_option": "keep_as_credit",
+    "amount_affected": {
+      "amount": "10.00",
+      "currency": "EUR"
+    },
+    "references": [
+      {
+        "transaction": "TX000616"
+      },
+      {
+        "invoice": "RE-2026-00900"
+      }
+    ]
+  },
+  {
+    "id": "D0136",
+    "type": "unexplained_refund",
+    "status": "open",
+    "title": "Refund of 454.18 EUR to Customer 068",
+    "question": "Which credit note does this refund settle?",
+    "options": [
+      {
+        "id": "pick_credit_note",
+        "label": "Choose a credit note",
+        "effect": "Closes that credit note."
+      },
+      {
+        "id": "book_other",
+        "label": "Book as other expense",
+        "effect": "Books to 6300."
+      }
+    ],
+    "suggested_option": "pick_credit_note",
+    "amount_affected": {
+      "amount": "454.18",
+      "currency": "EUR"
+    },
+    "references": [
+      {
+        "transaction": "TX001359"
+      }
+    ]
+  },
+  {
+    "id": "D0142",
+    "type": "unexplained_refund",
+    "status": "open",
+    "title": "Refund of 57.16 EUR to Customer 016",
+    "question": "Which credit note does this refund settle?",
+    "options": [
+      {
+        "id": "pick_credit_note",
+        "label": "Choose a credit note",
+        "effect": "Closes that credit note."
+      },
+      {
+        "id": "book_other",
+        "label": "Book as other expense",
+        "effect": "Books to 6300."
+      }
+    ],
+    "suggested_option": "pick_credit_note",
+    "amount_affected": {
+      "amount": "57.16",
+      "currency": "EUR"
+    },
+    "references": [
+      {
+        "transaction": "TX001362"
+      }
+    ]
+  },
+  {
+    "id": "D0144",
+    "type": "unmatched_receipt",
+    "status": "open",
+    "title": "Payment of 181.36 EUR from Customer 032 matches no invoice",
+    "question": "Who paid this, and for what?",
+    "options": [
+      {
+        "id": "assign_invoice",
+        "label": "Assign to an invoice",
+        "effect": "Settles the invoice."
+      },
+      {
+        "id": "new_customer",
+        "label": "Create a customer and an advance payment",
+        "effect": "Kept as a liability until invoiced."
+      },
+      {
+        "id": "leave_open",
+        "label": "Leave open for now",
+        "effect": "Stays in the bank clearing account."
+      }
+    ],
+    "suggested_option": "leave_open",
+    "amount_affected": {
+      "amount": "181.36",
+      "currency": "EUR"
+    },
+    "references": [
+      {
+        "transaction": "TX001345"
+      }
+    ],
+    "why_suggested": "The reference says only 'Transfer 002' and the sender is not a known customer."
+  },
+  {
+    "id": "D0146",
+    "type": "overpayment",
+    "status": "open",
+    "title": "Customer 074 paid 10.00 EUR more than invoice RE-2026-00890",
+    "question": "What should happen with the extra amount?",
+    "options": [
+      {
+        "id": "keep_as_credit",
+        "label": "Keep as credit for the customer's next invoice",
+        "effect": "Stays on the customer's account."
+      },
+      {
+        "id": "refund",
+        "label": "Refund it",
+        "effect": "Creates a payment instruction for the extra amount."
+      },
+      {
+        "id": "write_off",
+        "label": "Book as other income",
+        "effect": "Closes the difference."
+      }
+    ],
+    "suggested_option": "keep_as_credit",
+    "amount_affected": {
+      "amount": "10.00",
+      "currency": "EUR"
+    },
+    "references": [
+      {
+        "transaction": "TX000825"
+      },
+      {
+        "invoice": "RE-2026-00890"
+      }
+    ]
+  },
+  {
+    "id": "D0151",
+    "type": "overpayment",
+    "status": "open",
+    "title": "Customer 067 paid 10.00 EUR more than invoice RE-2026-00091",
+    "question": "What should happen with the extra amount?",
+    "options": [
+      {
+        "id": "keep_as_credit",
+        "label": "Keep as credit for the customer's next invoice",
+        "effect": "Stays on the customer's account."
+      },
+      {
+        "id": "refund",
+        "label": "Refund it",
+        "effect": "Creates a payment instruction for the extra amount."
+      },
+      {
+        "id": "write_off",
+        "label": "Book as other income",
+        "effect": "Closes the difference."
+      }
+    ],
+    "suggested_option": "keep_as_credit",
+    "amount_affected": {
+      "amount": "10.00",
+      "currency": "EUR"
+    },
+    "references": [
+      {
+        "transaction": "TX000310"
+      },
+      {
+        "invoice": "RE-2026-00091"
+      }
+    ]
+  },
+  {
+    "id": "D0159",
+    "type": "overpayment",
+    "status": "open",
+    "title": "Customer 055 paid 10.00 EUR more than invoice RE-2026-00200",
+    "question": "What should happen with the extra amount?",
+    "options": [
+      {
+        "id": "keep_as_credit",
+        "label": "Keep as credit for the customer's next invoice",
+        "effect": "Stays on the customer's account."
+      },
+      {
+        "id": "refund",
+        "label": "Refund it",
+        "effect": "Creates a payment instruction for the extra amount."
+      },
+      {
+        "id": "write_off",
+        "label": "Book as other income",
+        "effect": "Closes the difference."
+      }
+    ],
+    "suggested_option": "keep_as_credit",
+    "amount_affected": {
+      "amount": "10.00",
+      "currency": "EUR"
+    },
+    "references": [
+      {
+        "transaction": "TX000590"
+      },
+      {
+        "invoice": "RE-2026-00200"
+      }
+    ]
+  },
+  {
+    "id": "D0165",
+    "type": "possible_duplicate_partner",
+    "status": "open",
+    "title": "K00004 and K00161 look like the same customer",
+    "question": "Are these the same company? Merging moves all invoices and payments to one customer.",
+    "options": [
+      {
+        "id": "merge",
+        "label": "Merge into K00004",
+        "effect": "K00161 is retired; its history is kept."
+      },
+      {
+        "id": "keep_both",
+        "label": "Keep both",
+        "effect": "No change."
+      }
+    ],
+    "suggested_option": "merge",
+    "amount_affected": null,
+    "references": [
+      {
+        "partner": "K00004"
+      },
+      {
+        "partner": "K00161"
+      }
+    ],
+    "confidence": 0.93,
+    "why_suggested": "Same name, VAT id, IBAN and e-mail address; the old system created the second record later."
+  },
+  {
+    "id": "D0166",
+    "type": "missing_country",
+    "status": "open",
+    "title": "Customer 018 has no country",
+    "question": "Which country is this customer in? It decides the VAT treatment of their invoices.",
+    "options": [
+      {
+        "id": "DE",
+        "label": "Germany",
+        "effect": "Invoices stay at German VAT."
+      },
+      {
+        "id": "other",
+        "label": "Another country",
+        "effect": "Invoices may need re-booking."
+      }
+    ],
+    "suggested_option": null,
+    "amount_affected": null,
+    "references": [
+      {
+        "partner": "K00018"
+      }
+    ]
+  },
+  {
+    "id": "D0167",
+    "type": "malformed_vat_id",
+    "status": "open",
+    "title": "Customer 043: VAT id 'DE00043' is not valid",
+    "question": "What is the correct VAT id? Zero-rated EU invoices need a valid one.",
+    "options": [
+      {
+        "id": "enter",
+        "label": "Enter the correct VAT id",
+        "effect": "Validated against the EU VIES redacted."
+      },
+      {
+        "id": "ask_customer",
+        "label": "Ask the customer",
+        "effect": "Sends a request; the decision stays open."
+      }
+    ],
+    "suggested_option": null,
+    "amount_affected": null,
+    "references": [
+      {
+        "partner": "K00043"
+      }
+    ]
+  },
+  {
+    "id": "D0168",
+    "type": "malformed_vat_id",
+    "status": "open",
+    "title": "Customer 057: VAT id 'x/x' is not valid",
+    "question": "What is the correct VAT id? Zero-rated EU invoices need a valid one.",
+    "options": [
+      {
+        "id": "enter",
+        "label": "Enter the correct VAT id",
+        "effect": "Validated against the EU VIES redacted."
+      },
+      {
+        "id": "ask_customer",
+        "label": "Ask the customer",
+        "effect": "Sends a request; the decision stays open."
+      }
+    ],
+    "suggested_option": null,
+    "amount_affected": null,
+    "references": [
+      {
+        "partner": "K00059"
+      }
+    ]
+  }
+]

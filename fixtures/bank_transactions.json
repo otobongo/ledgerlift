@@ -1,0 +1,939 @@
+[
+  {
+    "id": "TX001358",
+    "booking_date": "2026-07-31",
+    "value_date": "2026-07-31",
+    "amount": {
+      "amount": "-388.84",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Customer 070",
+    "counterparty_iban": "",
+    "reference": "Transfer 001",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX001358",
+      "load": "load-04"
+    },
+    "match": null,
+    "decision_ids": [
+      "D0114"
+    ]
+  },
+  {
+    "id": "TX000914",
+    "booking_date": "2026-04-04",
+    "value_date": "2026-04-04",
+    "amount": {
+      "amount": "24526.14",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Customer 072",
+    "counterparty_iban": "DE48000000000000000075",
+    "reference": "RE-2026-00533 + RE-2026-00791",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX000914",
+      "load": "load-04"
+    },
+    "match": {
+      "invoices": [
+        "RE-2026-00533",
+        "RE-2026-00791"
+      ],
+      "kind": "combined",
+      "decided_by": "fuzzy_reference",
+      "confidence": 0.96
+    }
+  },
+  {
+    "id": "TX001013",
+    "booking_date": "2026-09-01",
+    "value_date": "2026-09-02",
+    "amount": {
+      "amount": "-12041.76",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Customer 009",
+    "counterparty_iban": "DE18000000000000000130",
+    "reference": "ER-L00130-01570",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX001013",
+      "load": "load-04"
+    },
+    "match": {
+      "invoices": [
+        "ER-L00130-01570"
+      ],
+      "kind": "full",
+      "decided_by": "rule",
+      "confidence": 1.0
+    }
+  },
+  {
+    "id": "TX001335",
+    "booking_date": "2026-08-28",
+    "value_date": "2026-08-29",
+    "amount": {
+      "amount": "423.43",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Customer 036",
+    "counterparty_iban": "DE16000000000000000166",
+    "reference": "Transfer 002",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX001335",
+      "load": "load-04"
+    },
+    "match": null,
+    "decision_ids": [
+      "D0117"
+    ]
+  },
+  {
+    "id": "TX000195",
+    "booking_date": "2026-06-12",
+    "value_date": "2026-06-14",
+    "amount": {
+      "amount": "12425.66",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Customer 038",
+    "counterparty_iban": "DE77000000000000000038",
+    "reference": "RE-2026-00194",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX000195",
+      "load": "load-04"
+    },
+    "match": {
+      "invoices": [
+        "RE-2026-00194"
+      ],
+      "kind": "full",
+      "decided_by": "rule",
+      "confidence": 1.0
+    }
+  },
+  {
+    "id": "TX000505",
+    "booking_date": "2026-06-18",
+    "value_date": "2026-06-18",
+    "amount": {
+      "amount": "9216.18",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Customer 050",
+    "counterparty_iban": "DE17000000000000000051",
+    "reference": "RE-2026-00798",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX000505",
+      "load": "load-04"
+    },
+    "match": {
+      "invoices": [
+        "RE-2026-00798"
+      ],
+      "kind": "full",
+      "decided_by": "rule",
+      "confidence": 1.0
+    }
+  },
+  {
+    "id": "TX000183",
+    "booking_date": "2026-09-10",
+    "value_date": "2026-09-12",
+    "amount": {
+      "amount": "11094.44",
+      "currency": "USD"
+    },
+    "currency": "USD",
+    "counterparty_name": "Customer 029",
+    "counterparty_iban": "DE29000000000000000029",
+    "reference": "RE-2026-00232",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX000183",
+      "load": "load-04"
+    },
+    "match": {
+      "invoices": [
+        "RE-2026-00232"
+      ],
+      "kind": "partial",
+      "decided_by": "rule",
+      "confidence": 1.0
+    }
+  },
+  {
+    "id": "TX001355",
+    "booking_date": "2026-07-04",
+    "value_date": "2026-07-04",
+    "amount": {
+      "amount": "-373.05",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Customer 029",
+    "counterparty_iban": "",
+    "reference": "Transfer 001",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX001355",
+      "load": "load-04"
+    },
+    "match": null,
+    "decision_ids": [
+      "D0122"
+    ]
+  },
+  {
+    "id": "TX000628",
+    "booking_date": "2026-03-22",
+    "value_date": "2026-03-22",
+    "amount": {
+      "amount": "13383.19",
+      "currency": "USD"
+    },
+    "currency": "USD",
+    "counterparty_name": "Customer 018",
+    "counterparty_iban": "DE35000000000000000018",
+    "reference": "Transfer 019",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX000628",
+      "load": "load-04"
+    },
+    "match": {
+      "invoices": [
+        "RE-2026-00874"
+      ],
+      "kind": "overpayment",
+      "decided_by": "fuzzy_reference",
+      "confidence": 0.91
+    },
+    "decision_ids": [
+      "D0123"
+    ]
+  },
+  {
+    "id": "TX001298",
+    "booking_date": "2026-09-08",
+    "value_date": "2026-09-08",
+    "amount": {
+      "amount": "-26008.63",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Supplier 018",
+    "counterparty_iban": "DE40000000000000000122",
+    "reference": "ER-L00122-01409",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX001298",
+      "load": "load-04"
+    },
+    "match": {
+      "invoices": [
+        "ER-L00122-01409"
+      ],
+      "kind": "full",
+      "decided_by": "rule",
+      "confidence": 1.0
+    }
+  },
+  {
+    "id": "TX001352",
+    "booking_date": "2026-02-04",
+    "value_date": "2026-02-04",
+    "amount": {
+      "amount": "587.56",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Supplier 039",
+    "counterparty_iban": "DE42000000000000000183",
+    "reference": "Transfer 002",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX001352",
+      "load": "load-04"
+    },
+    "match": null,
+    "decision_ids": [
+      "D0124"
+    ]
+  },
+  {
+    "id": "TX001330",
+    "booking_date": "2026-09-23",
+    "value_date": "2026-09-25",
+    "amount": {
+      "amount": "61.68",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Counterparty 001",
+    "counterparty_iban": "DE54000000000000000161",
+    "reference": "Transfer 002",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX001330",
+      "load": "load-04"
+    },
+    "match": null,
+    "decision_ids": [
+      "D0125"
+    ]
+  },
+  {
+    "id": "TX001342",
+    "booking_date": "2026-04-15",
+    "value_date": "2026-04-15",
+    "amount": {
+      "amount": "691.01",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Customer 022",
+    "counterparty_iban": "DE21000000000000000173",
+    "reference": "Transfer 002",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX001342",
+      "load": "load-04"
+    },
+    "match": null,
+    "decision_ids": [
+      "D0126"
+    ]
+  },
+  {
+    "id": "TX001360",
+    "booking_date": "2026-01-05",
+    "value_date": "2026-01-05",
+    "amount": {
+      "amount": "-81.50",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Customer 075",
+    "counterparty_iban": "",
+    "reference": "Transfer 001",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX001360",
+      "load": "load-04"
+    },
+    "match": null,
+    "decision_ids": [
+      "D0127"
+    ]
+  },
+  {
+    "id": "TX000716",
+    "booking_date": "2026-02-17",
+    "value_date": "2026-02-18",
+    "amount": {
+      "amount": "14804.46",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Customer 018",
+    "counterparty_iban": "DE35000000000000000018",
+    "reference": "RE-2026-00964",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX000716",
+      "load": "load-04"
+    },
+    "match": {
+      "invoices": [
+        "RE-2026-00964"
+      ],
+      "kind": "full",
+      "decided_by": "rule",
+      "confidence": 1.0
+    }
+  },
+  {
+    "id": "TX000170",
+    "booking_date": "2026-04-13",
+    "value_date": "2026-04-13",
+    "amount": {
+      "amount": "21332.14",
+      "currency": "USD"
+    },
+    "currency": "USD",
+    "counterparty_name": "Customer 020",
+    "counterparty_iban": "DE78000000000000000020",
+    "reference": "RE-2026-01180",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX000170",
+      "load": "load-04"
+    },
+    "match": {
+      "invoices": [
+        "RE-2026-01180"
+      ],
+      "kind": "full",
+      "decided_by": "rule",
+      "confidence": 1.0
+    }
+  },
+  {
+    "id": "TX000898",
+    "booking_date": "2026-05-06",
+    "value_date": "2026-05-07",
+    "amount": {
+      "amount": "16185.95",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Customer 047",
+    "counterparty_iban": "DE28000000000000000047",
+    "reference": "RE-2026-00452",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX000898",
+      "load": "load-04"
+    },
+    "match": {
+      "invoices": [
+        "RE-2026-00452"
+      ],
+      "kind": "full",
+      "decided_by": "rule",
+      "confidence": 1.0
+    }
+  },
+  {
+    "id": "TX000950",
+    "booking_date": "2026-10-06",
+    "value_date": "2026-10-08",
+    "amount": {
+      "amount": "-119.45",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Supplier 029",
+    "counterparty_iban": "DE50000000000000000136",
+    "reference": "ER-L00136-01340",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX000950",
+      "load": "load-04"
+    },
+    "match": {
+      "invoices": [
+        "ER-L00136-01340"
+      ],
+      "kind": "full",
+      "decided_by": "rule",
+      "confidence": 1.0
+    }
+  },
+  {
+    "id": "TX000761",
+    "booking_date": "2026-10-02",
+    "value_date": "2026-10-03",
+    "amount": {
+      "amount": "7209.84",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Customer 075",
+    "counterparty_iban": "DE64000000000000000078",
+    "reference": "Payment RE-2026-00598 ref",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX000761",
+      "load": "load-04"
+    },
+    "match": {
+      "invoices": [
+        "RE-2026-00598"
+      ],
+      "kind": "full",
+      "decided_by": "fuzzy_reference",
+      "confidence": 0.91
+    }
+  },
+  {
+    "id": "TX000347",
+    "booking_date": "2026-11-03",
+    "value_date": "2026-11-03",
+    "amount": {
+      "amount": "14752.26",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Customer 005",
+    "counterparty_iban": "DE95000000000000000005",
+    "reference": "RE-2026-00408",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX000347",
+      "load": "load-04"
+    },
+    "match": {
+      "invoices": [
+        "RE-2026-00408"
+      ],
+      "kind": "full",
+      "decided_by": "rule",
+      "confidence": 1.0
+    }
+  },
+  {
+    "id": "TX000616",
+    "booking_date": "2026-05-09",
+    "value_date": "2026-05-09",
+    "amount": {
+      "amount": "17716.44",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Customer 074",
+    "counterparty_iban": "DE36000000000000000097",
+    "reference": "RE-2026-00900",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX000616",
+      "load": "load-04"
+    },
+    "match": {
+      "invoices": [
+        "RE-2026-00900"
+      ],
+      "kind": "overpayment",
+      "decided_by": "rule",
+      "confidence": 1.0
+    },
+    "decision_ids": [
+      "D0134"
+    ]
+  },
+  {
+    "id": "TX001359",
+    "booking_date": "2026-01-13",
+    "value_date": "2026-01-13",
+    "amount": {
+      "amount": "-454.18",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Customer 068",
+    "counterparty_iban": "",
+    "reference": "Transfer 001",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX001359",
+      "load": "load-04"
+    },
+    "match": null,
+    "decision_ids": [
+      "D0136"
+    ]
+  },
+  {
+    "id": "TX001089",
+    "booking_date": "2026-10-02",
+    "value_date": "2026-10-02",
+    "amount": {
+      "amount": "-24354.65",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Supplier 002",
+    "counterparty_iban": "DE95000000000000000102",
+    "reference": "ER-L00102-01511",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX001089",
+      "load": "load-04"
+    },
+    "match": {
+      "invoices": [
+        "ER-L00102-01511"
+      ],
+      "kind": "full",
+      "decided_by": "rule",
+      "confidence": 1.0
+    }
+  },
+  {
+    "id": "TX001362",
+    "booking_date": "2026-09-19",
+    "value_date": "2026-09-21",
+    "amount": {
+      "amount": "-57.16",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Customer 016",
+    "counterparty_iban": "",
+    "reference": "Transfer 001",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX001362",
+      "load": "load-04"
+    },
+    "match": null,
+    "decision_ids": [
+      "D0142"
+    ]
+  },
+  {
+    "id": "TX001345",
+    "booking_date": "2026-09-01",
+    "value_date": "2026-09-01",
+    "amount": {
+      "amount": "181.36",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Customer 032",
+    "counterparty_iban": "DE37000000000000000176",
+    "reference": "Transfer 002",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX001345",
+      "load": "load-04"
+    },
+    "match": null,
+    "decision_ids": [
+      "D0144"
+    ]
+  },
+  {
+    "id": "TX000094",
+    "booking_date": "2026-06-09",
+    "value_date": "2026-06-09",
+    "amount": {
+      "amount": "12178.42",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Customer 028",
+    "counterparty_iban": "DE56000000000000000028",
+    "reference": "Transfer 044",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX000094",
+      "load": "load-04"
+    },
+    "match": {
+      "invoices": [
+        "RE-2026-00833"
+      ],
+      "kind": "full",
+      "decided_by": "fuzzy_reference",
+      "confidence": 0.92
+    }
+  },
+  {
+    "id": "TX000825",
+    "booking_date": "2026-04-13",
+    "value_date": "2026-04-13",
+    "amount": {
+      "amount": "1619.13",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Customer 074",
+    "counterparty_iban": "DE91000000000000000077",
+    "reference": "RE-2026-00890",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX000825",
+      "load": "load-04"
+    },
+    "match": {
+      "invoices": [
+        "RE-2026-00890"
+      ],
+      "kind": "overpayment",
+      "decided_by": "rule",
+      "confidence": 1.0
+    },
+    "decision_ids": [
+      "D0146"
+    ]
+  },
+  {
+    "id": "TX000114",
+    "booking_date": "2026-10-06",
+    "value_date": "2026-10-07",
+    "amount": {
+      "amount": "10757.06",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Customer 046",
+    "counterparty_iban": "DE55000000000000000046",
+    "reference": "RE-2026-00244",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX000114",
+      "load": "load-04"
+    },
+    "match": {
+      "invoices": [
+        "RE-2026-00244"
+      ],
+      "kind": "partial",
+      "decided_by": "rule",
+      "confidence": 1.0
+    }
+  },
+  {
+    "id": "TX000160",
+    "booking_date": "2026-05-01",
+    "value_date": "2026-05-02",
+    "amount": {
+      "amount": "9333.35",
+      "currency": "USD"
+    },
+    "currency": "USD",
+    "counterparty_name": "Customer 058",
+    "counterparty_iban": "DE65000000000000000060",
+    "reference": "RE-2026-00281",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX000160",
+      "load": "load-04"
+    },
+    "match": {
+      "invoices": [
+        "RE-2026-00281"
+      ],
+      "kind": "full",
+      "decided_by": "rule",
+      "confidence": 1.0
+    }
+  },
+  {
+    "id": "TX001327",
+    "booking_date": "2026-07-19",
+    "value_date": "2026-07-21",
+    "amount": {
+      "amount": "-3.33",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Bank 01",
+    "counterparty_iban": "",
+    "reference": "Transfer 008",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX001327",
+      "load": "load-04"
+    },
+    "match": {
+      "invoices": [],
+      "kind": "bank_fee",
+      "decided_by": "rule",
+      "confidence": 1.0,
+      "account": "6855"
+    }
+  },
+  {
+    "id": "TX000310",
+    "booking_date": "2026-05-15",
+    "value_date": "2026-05-15",
+    "amount": {
+      "amount": "4928.06",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Customer 067",
+    "counterparty_iban": "DE86000000000000000070",
+    "reference": "Transfer 047",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX000310",
+      "load": "load-04"
+    },
+    "match": {
+      "invoices": [
+        "RE-2026-00091"
+      ],
+      "kind": "overpayment",
+      "decided_by": "fuzzy_reference",
+      "confidence": 0.85
+    },
+    "decision_ids": [
+      "D0151"
+    ]
+  },
+  {
+    "id": "TX001208",
+    "booking_date": "2026-05-14",
+    "value_date": "2026-05-16",
+    "amount": {
+      "amount": "-24995.92",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Supplier 018",
+    "counterparty_iban": "DE40000000000000000122",
+    "reference": "ER-L00122-01303",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX001208",
+      "load": "load-04"
+    },
+    "match": {
+      "invoices": [
+        "ER-L00122-01303"
+      ],
+      "kind": "full",
+      "decided_by": "rule",
+      "confidence": 1.0
+    }
+  },
+  {
+    "id": "TX000248",
+    "booking_date": "2026-09-17",
+    "value_date": "2026-09-17",
+    "amount": {
+      "amount": "5997.69",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Customer 071",
+    "counterparty_iban": "DE75000000000000000074",
+    "reference": "Payment RE-2026-00441 ref",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX000248",
+      "load": "load-04"
+    },
+    "match": {
+      "invoices": [
+        "RE-2026-00441"
+      ],
+      "kind": "partial",
+      "decided_by": "fuzzy_reference",
+      "confidence": 0.87
+    }
+  },
+  {
+    "id": "TX000818",
+    "booking_date": "2026-09-17",
+    "value_date": "2026-09-18",
+    "amount": {
+      "amount": "14712.78",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Customer 051",
+    "counterparty_iban": "DE87000000000000000052",
+    "reference": "RE-2026-00579",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX000818",
+      "load": "load-04"
+    },
+    "match": {
+      "invoices": [
+        "RE-2026-00579"
+      ],
+      "kind": "partial",
+      "decided_by": "rule",
+      "confidence": 1.0
+    }
+  },
+  {
+    "id": "TX001246",
+    "booking_date": "2026-08-16",
+    "value_date": "2026-08-16",
+    "amount": {
+      "amount": "-19136.40",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Supplier 018",
+    "counterparty_iban": "DE40000000000000000122",
+    "reference": "ER-L00122-01553",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX001246",
+      "load": "load-04"
+    },
+    "match": {
+      "invoices": [
+        "ER-L00122-01553"
+      ],
+      "kind": "full",
+      "decided_by": "rule",
+      "confidence": 1.0
+    }
+  },
+  {
+    "id": "TX000590",
+    "booking_date": "2026-02-25",
+    "value_date": "2026-02-27",
+    "amount": {
+      "amount": "17812.83",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Customer 055",
+    "counterparty_iban": "DE49000000000000000057",
+    "reference": "RE-2026-00200",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX000590",
+      "load": "load-04"
+    },
+    "match": {
+      "invoices": [
+        "RE-2026-00200"
+      ],
+      "kind": "overpayment",
+      "decided_by": "rule",
+      "confidence": 1.0
+    },
+    "decision_ids": [
+      "D0159"
+    ]
+  },
+  {
+    "id": "TX001171",
+    "booking_date": "2026-06-05",
+    "value_date": "2026-06-05",
+    "amount": {
+      "amount": "-16024.74",
+      "currency": "EUR"
+    },
+    "currency": "EUR",
+    "counterparty_name": "Supplier 049",
+    "counterparty_iban": "DE38000000000000000158",
+    "reference": "ER-L00158-01355",
+    "source": {
+      "file": "bank_transactions.json",
+      "id": "TX001171",
+      "load": "load-04"
+    },
+    "match": {
+      "invoices": [
+        "ER-L00158-01355"
+      ],
+      "kind": "full",
+      "decided_by": "rule",
+      "confidence": 1.0
+    }
+  }
+]

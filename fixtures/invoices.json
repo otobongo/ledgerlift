@@ -1,0 +1,3356 @@
+[
+  {
+    "id": "ER-L00102-01511",
+    "direction": "payable",
+    "type": "invoice",
+    "partner_id": "L00102",
+    "partner_name": "Supplier 002",
+    "date": "2026-09-18",
+    "due_date": "2026-10-02",
+    "description": "Kfz-Versicherungen: item 002",
+    "original": {
+      "net": {
+        "amount": "20466.08",
+        "currency": "EUR"
+      },
+      "vat_rate_percent": 19,
+      "vat": {
+        "amount": "3888.56",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "24354.64",
+        "currency": "EUR"
+      }
+    },
+    "flags": [
+      "gross_differs_from_net_plus_vat"
+    ],
+    "decision_ids": [
+      "D0001"
+    ],
+    "source": {
+      "file": "invoices.csv",
+      "row": 677,
+      "load": "load-01"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 677,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "24354.65",
+          "currency": "EUR"
+        }
+      }
+    ],
+    "booked": {
+      "net": {
+        "amount": "20466.08",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "3888.56",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "24354.64",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "6520",
+      "account_name": "Kfz-Versicherungen",
+      "decided_by": "rule",
+      "rule": "Description matches 'Kfz-Versicherungen: item 002'",
+      "confidence": 1.0
+    },
+    "postings": [
+      {
+        "account": "6520",
+        "debit": "20466.08",
+        "credit": "0.00"
+      },
+      {
+        "account": "1406",
+        "debit": "3888.56",
+        "credit": "0.00"
+      },
+      {
+        "account": "3300",
+        "debit": "0.00",
+        "credit": "24354.64"
+      }
+    ],
+    "payment": {
+      "status": "paid",
+      "paid": {
+        "amount": "24354.65",
+        "currency": "EUR"
+      },
+      "open": {
+        "amount": "0.00",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "ER-L00115-01558",
+    "direction": "payable",
+    "type": "invoice",
+    "partner_id": "L00115",
+    "partner_name": "Supplier 011",
+    "date": "2026-08-26",
+    "due_date": "2026-09-09",
+    "description": "Item 001",
+    "original": {
+      "net": {
+        "amount": "19286.02",
+        "currency": "EUR"
+      },
+      "vat_rate_percent": 19,
+      "vat": {
+        "amount": "3664.34",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "22950.36",
+        "currency": "EUR"
+      }
+    },
+    "flags": [],
+    "decision_ids": [],
+    "source": {
+      "file": "invoices.csv",
+      "row": 1521,
+      "load": "load-01"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 1521,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "22950.36",
+          "currency": "EUR"
+        }
+      }
+    ],
+    "booked": {
+      "net": {
+        "amount": "19286.02",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "3664.34",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "22950.36",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "6640",
+      "account_name": "Bewirtungskosten",
+      "decided_by": "model",
+      "confidence": 0.96,
+      "model_input": "description and supplier category only; no names, IBANs or amounts"
+    },
+    "postings": [
+      {
+        "account": "6640",
+        "debit": "19286.02",
+        "credit": "0.00"
+      },
+      {
+        "account": "1406",
+        "debit": "3664.34",
+        "credit": "0.00"
+      },
+      {
+        "account": "3300",
+        "debit": "0.00",
+        "credit": "22950.36"
+      }
+    ],
+    "payment": {
+      "status": "overdue",
+      "paid": {
+        "amount": "0.00",
+        "currency": "EUR"
+      },
+      "open": {
+        "amount": "22950.36",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "ER-L00122-01303",
+    "direction": "payable",
+    "type": "invoice",
+    "partner_id": "L00122",
+    "partner_name": "Supplier 018",
+    "date": "2026-03-30",
+    "due_date": "2026-05-14",
+    "description": "Item 013",
+    "original": {
+      "net": {
+        "amount": "21004.97",
+        "currency": "EUR"
+      },
+      "vat_rate_percent": 19,
+      "vat": {
+        "amount": "3990.94",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "24995.91",
+        "currency": "EUR"
+      }
+    },
+    "flags": [
+      "gross_differs_from_net_plus_vat"
+    ],
+    "decision_ids": [
+      "D0037",
+      "D0038"
+    ],
+    "source": {
+      "file": "invoices.csv",
+      "row": 1104,
+      "load": "load-01"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 1104,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "24995.92",
+          "currency": "EUR"
+        }
+      }
+    ],
+    "booked": {
+      "net": {
+        "amount": "21004.97",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "3990.94",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "24995.91",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "6837",
+      "account_name": "Aufwendungen für Software-Lizenzen",
+      "decided_by": "model",
+      "confidence": 0.41,
+      "needs_review": true,
+      "model_input": "description and supplier category only; no names, IBANs or amounts"
+    },
+    "postings": [
+      {
+        "account": "6837",
+        "debit": "21004.97",
+        "credit": "0.00"
+      },
+      {
+        "account": "1406",
+        "debit": "3990.94",
+        "credit": "0.00"
+      },
+      {
+        "account": "3300",
+        "debit": "0.00",
+        "credit": "24995.91"
+      }
+    ],
+    "payment": {
+      "status": "paid",
+      "paid": {
+        "amount": "24995.92",
+        "currency": "EUR"
+      },
+      "open": {
+        "amount": "0.00",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "ER-L00122-01409",
+    "direction": "payable",
+    "type": "invoice",
+    "partner_id": "L00122",
+    "partner_name": "Supplier 018",
+    "date": "2026-08-25",
+    "due_date": "2026-09-08",
+    "description": "Item 013",
+    "original": {
+      "net": {
+        "amount": "21855.99",
+        "currency": "EUR"
+      },
+      "vat_rate_percent": 19,
+      "vat": {
+        "amount": "4152.64",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "26008.63",
+        "currency": "EUR"
+      }
+    },
+    "flags": [],
+    "decision_ids": [
+      "D0041"
+    ],
+    "source": {
+      "file": "invoices.csv",
+      "row": 1460,
+      "load": "load-01"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 1460,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "26008.63",
+          "currency": "EUR"
+        }
+      }
+    ],
+    "booked": {
+      "net": {
+        "amount": "21855.99",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "4152.64",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "26008.63",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "6300",
+      "account_name": "Sonstige betriebliche Aufwendungen",
+      "decided_by": "model",
+      "confidence": 0.57,
+      "needs_review": true,
+      "model_input": "description and supplier category only; no names, IBANs or amounts"
+    },
+    "postings": [
+      {
+        "account": "6300",
+        "debit": "21855.99",
+        "credit": "0.00"
+      },
+      {
+        "account": "1406",
+        "debit": "4152.64",
+        "credit": "0.00"
+      },
+      {
+        "account": "3300",
+        "debit": "0.00",
+        "credit": "26008.63"
+      }
+    ],
+    "payment": {
+      "status": "paid",
+      "paid": {
+        "amount": "26008.63",
+        "currency": "EUR"
+      },
+      "open": {
+        "amount": "0.00",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "ER-L00122-01553",
+    "direction": "payable",
+    "type": "invoice",
+    "partner_id": "L00122",
+    "partner_name": "Supplier 018",
+    "date": "2026-07-17",
+    "due_date": "2026-08-16",
+    "description": "Item 013",
+    "original": {
+      "net": {
+        "amount": "16081.01",
+        "currency": "EUR"
+      },
+      "vat_rate_percent": 19,
+      "vat": {
+        "amount": "3055.39",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "19136.40",
+        "currency": "EUR"
+      }
+    },
+    "flags": [],
+    "decision_ids": [
+      "D0043"
+    ],
+    "source": {
+      "file": "invoices.csv",
+      "row": 1252,
+      "load": "load-01"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 1252,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "19136.40",
+          "currency": "EUR"
+        }
+      }
+    ],
+    "booked": {
+      "net": {
+        "amount": "16081.01",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "3055.39",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "19136.40",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "6825",
+      "account_name": "Rechts- und Beratungskosten",
+      "decided_by": "model",
+      "confidence": 0.35,
+      "needs_review": true,
+      "model_input": "description and supplier category only; no names, IBANs or amounts"
+    },
+    "postings": [
+      {
+        "account": "6825",
+        "debit": "16081.01",
+        "credit": "0.00"
+      },
+      {
+        "account": "1406",
+        "debit": "3055.39",
+        "credit": "0.00"
+      },
+      {
+        "account": "3300",
+        "debit": "0.00",
+        "credit": "19136.40"
+      }
+    ],
+    "payment": {
+      "status": "paid",
+      "paid": {
+        "amount": "19136.40",
+        "currency": "EUR"
+      },
+      "open": {
+        "amount": "0.00",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "ER-L00130-01570",
+    "direction": "payable",
+    "type": "invoice",
+    "partner_id": "L00130",
+    "partner_name": "Customer 009",
+    "date": "2026-08-18",
+    "due_date": "2026-09-01",
+    "description": "Item 007",
+    "original": {
+      "net": {
+        "amount": "10119.13",
+        "currency": "EUR"
+      },
+      "vat_rate_percent": 19,
+      "vat": {
+        "amount": "1922.63",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "12041.76",
+        "currency": "EUR"
+      }
+    },
+    "flags": [],
+    "decision_ids": [
+      "D0058"
+    ],
+    "source": {
+      "file": "invoices.csv",
+      "row": 373,
+      "load": "load-01"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 373,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "12041.76",
+          "currency": "EUR"
+        }
+      }
+    ],
+    "booked": {
+      "net": {
+        "amount": "10119.13",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "1922.63",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "12041.76",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "6837",
+      "account_name": "Aufwendungen für Software-Lizenzen",
+      "decided_by": "model",
+      "confidence": 0.63,
+      "needs_review": true,
+      "model_input": "description and supplier category only; no names, IBANs or amounts"
+    },
+    "postings": [
+      {
+        "account": "6837",
+        "debit": "10119.13",
+        "credit": "0.00"
+      },
+      {
+        "account": "1406",
+        "debit": "1922.63",
+        "credit": "0.00"
+      },
+      {
+        "account": "3300",
+        "debit": "0.00",
+        "credit": "12041.76"
+      }
+    ],
+    "payment": {
+      "status": "paid",
+      "paid": {
+        "amount": "12041.76",
+        "currency": "EUR"
+      },
+      "open": {
+        "amount": "0.00",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "ER-L00131-01305",
+    "direction": "payable",
+    "type": "invoice",
+    "partner_id": "L00131",
+    "partner_name": "Customer 030",
+    "date": "2026-01-09",
+    "due_date": "2026-01-23",
+    "description": "Bürobedarf: item 010",
+    "original": {
+      "net": {
+        "amount": "7606.71",
+        "currency": "EUR"
+      },
+      "vat_rate_percent": 19,
+      "vat": {
+        "amount": "1445.27",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "9051.98",
+        "currency": "EUR"
+      }
+    },
+    "flags": [],
+    "decision_ids": [],
+    "source": {
+      "file": "invoices_delta_2026-10-31.csv",
+      "row": 82,
+      "load": "load-02"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 1663,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "9051.98",
+          "currency": "EUR"
+        }
+      },
+      {
+        "load": "load-02",
+        "file": "invoices_delta_2026-10-31.csv",
+        "row": 82,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "9051.98",
+          "currency": "EUR"
+        }
+      }
+    ],
+    "booked": {
+      "net": {
+        "amount": "7606.71",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "1445.27",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "9051.98",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "6815",
+      "account_name": "Bürobedarf",
+      "decided_by": "rule",
+      "rule": "Description matches 'Bürobedarf: item 010'",
+      "confidence": 1.0
+    },
+    "postings": [
+      {
+        "account": "6815",
+        "debit": "7606.71",
+        "credit": "0.00"
+      },
+      {
+        "account": "1406",
+        "debit": "1445.27",
+        "credit": "0.00"
+      },
+      {
+        "account": "3300",
+        "debit": "0.00",
+        "credit": "9051.98"
+      }
+    ],
+    "payment": {
+      "status": "overdue",
+      "paid": {
+        "amount": "0.00",
+        "currency": "EUR"
+      },
+      "open": {
+        "amount": "9051.98",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "ER-L00136-01340",
+    "direction": "payable",
+    "type": "invoice",
+    "partner_id": "L00136",
+    "partner_name": "Supplier 029",
+    "date": "2026-08-22",
+    "due_date": "2026-10-06",
+    "description": "Item 012",
+    "original": {
+      "net": {
+        "amount": "100.37",
+        "currency": "EUR"
+      },
+      "vat_rate_percent": 19,
+      "vat": {
+        "amount": "19.07",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "119.44",
+        "currency": "EUR"
+      }
+    },
+    "flags": [
+      "gross_differs_from_net_plus_vat"
+    ],
+    "decision_ids": [
+      "D0072",
+      "D0073"
+    ],
+    "source": {
+      "file": "invoices.csv",
+      "row": 148,
+      "load": "load-01"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 148,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "119.45",
+          "currency": "EUR"
+        }
+      }
+    ],
+    "booked": {
+      "net": {
+        "amount": "100.37",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "19.07",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "119.44",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "6837",
+      "account_name": "Aufwendungen für Software-Lizenzen",
+      "decided_by": "model",
+      "confidence": 0.66,
+      "needs_review": true,
+      "model_input": "description and supplier category only; no names, IBANs or amounts"
+    },
+    "postings": [
+      {
+        "account": "6837",
+        "debit": "100.37",
+        "credit": "0.00"
+      },
+      {
+        "account": "1406",
+        "debit": "19.07",
+        "credit": "0.00"
+      },
+      {
+        "account": "3300",
+        "debit": "0.00",
+        "credit": "119.44"
+      }
+    ],
+    "payment": {
+      "status": "paid",
+      "paid": {
+        "amount": "119.45",
+        "currency": "EUR"
+      },
+      "open": {
+        "amount": "0.00",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "ER-L00158-01355",
+    "direction": "payable",
+    "type": "invoice",
+    "partner_id": "L00158",
+    "partner_name": "Supplier 049",
+    "date": "2026-04-21",
+    "due_date": "2026-06-05",
+    "description": "Item 001",
+    "original": {
+      "net": {
+        "amount": "13466.17",
+        "currency": "EUR"
+      },
+      "vat_rate_percent": 19,
+      "vat": {
+        "amount": "2558.57",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "16024.74",
+        "currency": "EUR"
+      }
+    },
+    "flags": [],
+    "decision_ids": [],
+    "source": {
+      "file": "invoices.csv",
+      "row": 967,
+      "load": "load-01"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 967,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "16024.74",
+          "currency": "EUR"
+        }
+      }
+    ],
+    "booked": {
+      "net": {
+        "amount": "13466.17",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "2558.57",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "16024.74",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "6640",
+      "account_name": "Bewirtungskosten",
+      "decided_by": "model",
+      "confidence": 0.88,
+      "model_input": "description and supplier category only; no names, IBANs or amounts"
+    },
+    "postings": [
+      {
+        "account": "6640",
+        "debit": "13466.17",
+        "credit": "0.00"
+      },
+      {
+        "account": "1406",
+        "debit": "2558.57",
+        "credit": "0.00"
+      },
+      {
+        "account": "3300",
+        "debit": "0.00",
+        "credit": "16024.74"
+      }
+    ],
+    "payment": {
+      "status": "paid",
+      "paid": {
+        "amount": "16024.74",
+        "currency": "EUR"
+      },
+      "open": {
+        "amount": "0.00",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "RE-2026-00091",
+    "direction": "receivable",
+    "type": "invoice",
+    "partner_id": "K00070",
+    "partner_name": "Customer 067",
+    "date": "2026-05-05",
+    "due_date": "2026-05-19",
+    "description": "Item 020",
+    "original": {
+      "net": {
+        "amount": "4596.32",
+        "currency": "EUR"
+      },
+      "vat_rate_percent": 7,
+      "vat": {
+        "amount": "321.74",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "4918.06",
+        "currency": "EUR"
+      }
+    },
+    "flags": [],
+    "decision_ids": [],
+    "source": {
+      "file": "invoices.csv",
+      "row": 873,
+      "load": "load-01"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 873,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "4918.06",
+          "currency": "EUR"
+        }
+      }
+    ],
+    "booked": {
+      "net": {
+        "amount": "4596.32",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "321.74",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "4918.06",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "4300",
+      "account_name": "Erlöse 7 % USt",
+      "decided_by": "rule",
+      "rule": "German customer, 7 % VAT",
+      "confidence": 1.0
+    },
+    "postings": [
+      {
+        "account": "1200",
+        "debit": "4918.06",
+        "credit": "0.00"
+      },
+      {
+        "account": "4300",
+        "debit": "0.00",
+        "credit": "4596.32"
+      },
+      {
+        "account": "3801",
+        "debit": "0.00",
+        "credit": "321.74"
+      }
+    ],
+    "payment": {
+      "status": "overpaid",
+      "paid": {
+        "amount": "4928.06",
+        "currency": "EUR"
+      },
+      "open": {
+        "amount": "0.00",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "RE-2026-00154",
+    "direction": "receivable",
+    "type": "invoice",
+    "partner_id": "K00004",
+    "partner_name": "Customer 004",
+    "date": "2026-06-15",
+    "due_date": "2026-07-15",
+    "description": "Item 021",
+    "original": {
+      "net": {
+        "amount": "22401.75",
+        "currency": "EUR"
+      },
+      "vat_rate_percent": 7,
+      "vat": {
+        "amount": "1568.12",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "23969.87",
+        "currency": "EUR"
+      }
+    },
+    "flags": [
+      "corrected_in_later_export"
+    ],
+    "decision_ids": [],
+    "source": {
+      "file": "invoices.csv",
+      "row": 54,
+      "load": "load-01"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 54,
+        "status_in_export": "corrected",
+        "gross_in_export": {
+          "amount": "23969.87",
+          "currency": "EUR"
+        }
+      },
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 692,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "22828.45",
+          "currency": "EUR"
+        }
+      }
+    ],
+    "booked": {
+      "net": {
+        "amount": "22401.75",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "1568.12",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "23969.87",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "4300",
+      "account_name": "Erlöse 7 % USt",
+      "decided_by": "rule",
+      "rule": "German customer, 7 % VAT",
+      "confidence": 1.0
+    },
+    "postings": [
+      {
+        "account": "1200",
+        "debit": "23969.87",
+        "credit": "0.00"
+      },
+      {
+        "account": "4300",
+        "debit": "0.00",
+        "credit": "22401.75"
+      },
+      {
+        "account": "3801",
+        "debit": "0.00",
+        "credit": "1568.12"
+      }
+    ],
+    "payment": {
+      "status": "overdue",
+      "paid": {
+        "amount": "0.00",
+        "currency": "EUR"
+      },
+      "open": {
+        "amount": "23969.87",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "RE-2026-00194",
+    "direction": "receivable",
+    "type": "invoice",
+    "partner_id": "K00038",
+    "partner_name": "Customer 038",
+    "date": "2026-04-15",
+    "due_date": "2026-05-30",
+    "description": "Item 019",
+    "original": {
+      "net": {
+        "amount": "11183.09",
+        "currency": "EUR"
+      },
+      "vat_rate_percent": 0,
+      "vat": {
+        "amount": "0.00",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "11183.09",
+        "currency": "EUR"
+      }
+    },
+    "flags": [
+      "corrected_in_later_export"
+    ],
+    "decision_ids": [],
+    "source": {
+      "file": "invoices_delta_2026-10-31.csv",
+      "row": 17,
+      "load": "load-02"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 1107,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "12425.66",
+          "currency": "EUR"
+        }
+      },
+      {
+        "load": "load-02",
+        "file": "invoices_delta_2026-10-31.csv",
+        "row": 17,
+        "status_in_export": "corrected",
+        "gross_in_export": {
+          "amount": "11183.09",
+          "currency": "EUR"
+        }
+      }
+    ],
+    "booked": {
+      "net": {
+        "amount": "11183.09",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "0.00",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "11183.09",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "4125",
+      "account_name": "Steuerfreie innergemeinschaftliche Lieferungen",
+      "decided_by": "rule",
+      "rule": "EU customer with VAT id, zero rate: intra-community supply",
+      "confidence": 1.0
+    },
+    "postings": [
+      {
+        "account": "1200",
+        "debit": "11183.09",
+        "credit": "0.00"
+      },
+      {
+        "account": "4125",
+        "debit": "0.00",
+        "credit": "11183.09"
+      }
+    ],
+    "payment": {
+      "status": "overpaid",
+      "paid": {
+        "amount": "12425.66",
+        "currency": "EUR"
+      },
+      "open": {
+        "amount": "0.00",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "RE-2026-00200",
+    "direction": "receivable",
+    "type": "invoice",
+    "partner_id": "K00057",
+    "partner_name": "Customer 055",
+    "date": "2026-01-08",
+    "due_date": "2026-02-07",
+    "description": "Item 022",
+    "original": {
+      "net": {
+        "amount": "16638.16",
+        "currency": "EUR"
+      },
+      "vat_rate_percent": 7,
+      "vat": {
+        "amount": "1164.67",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "17802.83",
+        "currency": "EUR"
+      }
+    },
+    "flags": [],
+    "decision_ids": [],
+    "source": {
+      "file": "invoices.csv",
+      "row": 213,
+      "load": "load-01"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 213,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "17802.83",
+          "currency": "EUR"
+        }
+      }
+    ],
+    "booked": {
+      "net": {
+        "amount": "16638.16",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "1164.67",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "17802.83",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "4300",
+      "account_name": "Erlöse 7 % USt",
+      "decided_by": "rule",
+      "rule": "German customer, 7 % VAT",
+      "confidence": 1.0
+    },
+    "postings": [
+      {
+        "account": "1200",
+        "debit": "17802.83",
+        "credit": "0.00"
+      },
+      {
+        "account": "4300",
+        "debit": "0.00",
+        "credit": "16638.16"
+      },
+      {
+        "account": "3801",
+        "debit": "0.00",
+        "credit": "1164.67"
+      }
+    ],
+    "payment": {
+      "status": "overpaid",
+      "paid": {
+        "amount": "17812.83",
+        "currency": "EUR"
+      },
+      "open": {
+        "amount": "0.00",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "RE-2026-00232",
+    "direction": "receivable",
+    "type": "invoice",
+    "partner_id": "K00029",
+    "partner_name": "Customer 029",
+    "date": "2026-08-21",
+    "due_date": "2026-09-04",
+    "description": "Item 019",
+    "original": {
+      "net": {
+        "amount": "22188.88",
+        "currency": "USD"
+      },
+      "vat_rate_percent": 0,
+      "vat": {
+        "amount": "0.00",
+        "currency": "USD"
+      },
+      "gross": {
+        "amount": "22188.88",
+        "currency": "USD"
+      }
+    },
+    "flags": [],
+    "decision_ids": [],
+    "source": {
+      "file": "invoices.csv",
+      "row": 906,
+      "load": "load-01"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 906,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "22188.88",
+          "currency": "USD"
+        }
+      }
+    ],
+    "fx": {
+      "rate_usd_per_eur": "1.1271",
+      "rate_date": "2026-08-21",
+      "rule": "ECB-style reference rate of the invoice date; previous business day when none was published"
+    },
+    "booked": {
+      "net": {
+        "amount": "19686.70",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "0.00",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "19686.70",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "4125",
+      "account_name": "Steuerfreie innergemeinschaftliche Lieferungen",
+      "decided_by": "rule",
+      "rule": "EU customer with VAT id, zero rate: intra-community supply",
+      "confidence": 1.0
+    },
+    "postings": [
+      {
+        "account": "1200",
+        "debit": "19686.70",
+        "credit": "0.00"
+      },
+      {
+        "account": "4125",
+        "debit": "0.00",
+        "credit": "19686.70"
+      }
+    ],
+    "payment": {
+      "status": "partially_paid",
+      "paid": {
+        "amount": "11094.44",
+        "currency": "USD"
+      },
+      "open": {
+        "amount": "11094.44",
+        "currency": "USD"
+      }
+    }
+  },
+  {
+    "id": "RE-2026-00244",
+    "direction": "receivable",
+    "type": "invoice",
+    "partner_id": "K00046",
+    "partner_name": "Customer 046",
+    "date": "2026-09-03",
+    "due_date": "2026-09-17",
+    "description": "Item 022",
+    "original": {
+      "net": {
+        "amount": "18079.09",
+        "currency": "EUR"
+      },
+      "vat_rate_percent": 19,
+      "vat": {
+        "amount": "3435.03",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "21514.12",
+        "currency": "EUR"
+      }
+    },
+    "flags": [],
+    "decision_ids": [],
+    "source": {
+      "file": "invoices.csv",
+      "row": 497,
+      "load": "load-01"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 497,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "21514.12",
+          "currency": "EUR"
+        }
+      }
+    ],
+    "booked": {
+      "net": {
+        "amount": "18079.09",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "3435.03",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "21514.12",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "4400",
+      "account_name": "Erlöse 19 % USt",
+      "decided_by": "rule",
+      "rule": "German customer, 19 % VAT",
+      "confidence": 1.0
+    },
+    "postings": [
+      {
+        "account": "1200",
+        "debit": "21514.12",
+        "credit": "0.00"
+      },
+      {
+        "account": "4400",
+        "debit": "0.00",
+        "credit": "18079.09"
+      },
+      {
+        "account": "3806",
+        "debit": "0.00",
+        "credit": "3435.03"
+      }
+    ],
+    "payment": {
+      "status": "partially_paid",
+      "paid": {
+        "amount": "10757.06",
+        "currency": "EUR"
+      },
+      "open": {
+        "amount": "10757.06",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "RE-2026-00281",
+    "direction": "receivable",
+    "type": "invoice",
+    "partner_id": "K00060",
+    "partner_name": "Customer 058",
+    "date": "2026-03-21",
+    "due_date": "2026-04-20",
+    "description": "Item 020",
+    "original": {
+      "net": {
+        "amount": "9333.35",
+        "currency": "USD"
+      },
+      "vat_rate_percent": 0,
+      "vat": {
+        "amount": "0.00",
+        "currency": "USD"
+      },
+      "gross": {
+        "amount": "9333.35",
+        "currency": "USD"
+      }
+    },
+    "flags": [
+      "fx_rate_from_previous_business_day"
+    ],
+    "decision_ids": [],
+    "source": {
+      "file": "invoices.csv",
+      "row": 416,
+      "load": "load-01"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 416,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "9333.35",
+          "currency": "USD"
+        }
+      }
+    ],
+    "fx": {
+      "rate_usd_per_eur": "1.1040",
+      "rate_date": "2026-03-20",
+      "rule": "ECB-style reference rate of the invoice date; previous business day when none was published"
+    },
+    "booked": {
+      "net": {
+        "amount": "8454.12",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "0.00",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "8454.12",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "4125",
+      "account_name": "Steuerfreie innergemeinschaftliche Lieferungen",
+      "decided_by": "rule",
+      "rule": "EU customer with VAT id, zero rate: intra-community supply",
+      "confidence": 1.0
+    },
+    "postings": [
+      {
+        "account": "1200",
+        "debit": "8454.12",
+        "credit": "0.00"
+      },
+      {
+        "account": "4125",
+        "debit": "0.00",
+        "credit": "8454.12"
+      }
+    ],
+    "payment": {
+      "status": "paid",
+      "paid": {
+        "amount": "9333.35",
+        "currency": "USD"
+      },
+      "open": {
+        "amount": "0.00",
+        "currency": "USD"
+      }
+    }
+  },
+  {
+    "id": "RE-2026-00368",
+    "direction": "receivable",
+    "type": "invoice",
+    "partner_id": "K00060",
+    "partner_name": "Customer 058",
+    "date": "2026-04-08",
+    "due_date": "2026-05-23",
+    "description": "Item 020",
+    "original": {
+      "net": {
+        "amount": "19851.04",
+        "currency": "USD"
+      },
+      "vat_rate_percent": 0,
+      "vat": {
+        "amount": "0.00",
+        "currency": "USD"
+      },
+      "gross": {
+        "amount": "19851.04",
+        "currency": "USD"
+      }
+    },
+    "flags": [],
+    "decision_ids": [],
+    "source": {
+      "file": "invoices.csv",
+      "row": 1142,
+      "load": "load-01"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 1142,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "19851.04",
+          "currency": "USD"
+        }
+      }
+    ],
+    "fx": {
+      "rate_usd_per_eur": "1.1165",
+      "rate_date": "2026-04-08",
+      "rule": "ECB-style reference rate of the invoice date; previous business day when none was published"
+    },
+    "booked": {
+      "net": {
+        "amount": "17779.70",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "0.00",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "17779.70",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "4125",
+      "account_name": "Steuerfreie innergemeinschaftliche Lieferungen",
+      "decided_by": "rule",
+      "rule": "EU customer with VAT id, zero rate: intra-community supply",
+      "confidence": 1.0
+    },
+    "postings": [
+      {
+        "account": "1200",
+        "debit": "17779.70",
+        "credit": "0.00"
+      },
+      {
+        "account": "4125",
+        "debit": "0.00",
+        "credit": "17779.70"
+      }
+    ],
+    "payment": {
+      "status": "overdue",
+      "paid": {
+        "amount": "0.00",
+        "currency": "USD"
+      },
+      "open": {
+        "amount": "19851.04",
+        "currency": "USD"
+      }
+    }
+  },
+  {
+    "id": "RE-2026-00408",
+    "direction": "receivable",
+    "type": "invoice",
+    "partner_id": "K00005",
+    "partner_name": "Customer 005",
+    "date": "2026-09-03",
+    "due_date": "2026-10-18",
+    "description": "Item 021",
+    "original": {
+      "net": {
+        "amount": "12396.85",
+        "currency": "EUR"
+      },
+      "vat_rate_percent": 19,
+      "vat": {
+        "amount": "2355.40",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "14752.25",
+        "currency": "EUR"
+      }
+    },
+    "flags": [
+      "gross_differs_from_net_plus_vat"
+    ],
+    "decision_ids": [
+      "D0101"
+    ],
+    "source": {
+      "file": "invoices.csv",
+      "row": 775,
+      "load": "load-01"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 775,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "14752.26",
+          "currency": "EUR"
+        }
+      }
+    ],
+    "booked": {
+      "net": {
+        "amount": "12396.85",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "2355.40",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "14752.25",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "4400",
+      "account_name": "Erlöse 19 % USt",
+      "decided_by": "rule",
+      "rule": "German customer, 19 % VAT",
+      "confidence": 1.0
+    },
+    "postings": [
+      {
+        "account": "1200",
+        "debit": "14752.25",
+        "credit": "0.00"
+      },
+      {
+        "account": "4400",
+        "debit": "0.00",
+        "credit": "12396.85"
+      },
+      {
+        "account": "3806",
+        "debit": "0.00",
+        "credit": "2355.40"
+      }
+    ],
+    "payment": {
+      "status": "paid",
+      "paid": {
+        "amount": "14752.26",
+        "currency": "EUR"
+      },
+      "open": {
+        "amount": "0.00",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "RE-2026-00441",
+    "direction": "receivable",
+    "type": "invoice",
+    "partner_id": "K00074",
+    "partner_name": "Customer 071",
+    "date": "2026-08-24",
+    "due_date": "2026-09-23",
+    "description": "Item 021",
+    "original": {
+      "net": {
+        "amount": "10080.15",
+        "currency": "EUR"
+      },
+      "vat_rate_percent": 19,
+      "vat": {
+        "amount": "1915.23",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "11995.38",
+        "currency": "EUR"
+      }
+    },
+    "flags": [],
+    "decision_ids": [],
+    "source": {
+      "file": "invoices.csv",
+      "row": 940,
+      "load": "load-01"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 940,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "11995.38",
+          "currency": "EUR"
+        }
+      }
+    ],
+    "booked": {
+      "net": {
+        "amount": "10080.15",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "1915.23",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "11995.38",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "4400",
+      "account_name": "Erlöse 19 % USt",
+      "decided_by": "rule",
+      "rule": "German customer, 19 % VAT",
+      "confidence": 1.0
+    },
+    "postings": [
+      {
+        "account": "1200",
+        "debit": "11995.38",
+        "credit": "0.00"
+      },
+      {
+        "account": "4400",
+        "debit": "0.00",
+        "credit": "10080.15"
+      },
+      {
+        "account": "3806",
+        "debit": "0.00",
+        "credit": "1915.23"
+      }
+    ],
+    "payment": {
+      "status": "partially_paid",
+      "paid": {
+        "amount": "5997.69",
+        "currency": "EUR"
+      },
+      "open": {
+        "amount": "5997.69",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "RE-2026-00452",
+    "direction": "receivable",
+    "type": "invoice",
+    "partner_id": "K00047",
+    "partner_name": "Customer 047",
+    "date": "2026-03-18",
+    "due_date": "2026-04-17",
+    "description": "Item 022",
+    "original": {
+      "net": {
+        "amount": "13601.63",
+        "currency": "EUR"
+      },
+      "vat_rate_percent": 19,
+      "vat": {
+        "amount": "2584.31",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "16185.94",
+        "currency": "EUR"
+      }
+    },
+    "flags": [
+      "gross_differs_from_net_plus_vat"
+    ],
+    "decision_ids": [
+      "D0102"
+    ],
+    "source": {
+      "file": "invoices.csv",
+      "row": 1500,
+      "load": "load-01"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 1500,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "16185.95",
+          "currency": "EUR"
+        }
+      }
+    ],
+    "booked": {
+      "net": {
+        "amount": "13601.63",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "2584.31",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "16185.94",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "4400",
+      "account_name": "Erlöse 19 % USt",
+      "decided_by": "rule",
+      "rule": "German customer, 19 % VAT",
+      "confidence": 1.0
+    },
+    "postings": [
+      {
+        "account": "1200",
+        "debit": "16185.94",
+        "credit": "0.00"
+      },
+      {
+        "account": "4400",
+        "debit": "0.00",
+        "credit": "13601.63"
+      },
+      {
+        "account": "3806",
+        "debit": "0.00",
+        "credit": "2584.31"
+      }
+    ],
+    "payment": {
+      "status": "paid",
+      "paid": {
+        "amount": "16185.95",
+        "currency": "EUR"
+      },
+      "open": {
+        "amount": "0.00",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "RE-2026-00533",
+    "direction": "receivable",
+    "type": "invoice",
+    "partner_id": "K00075",
+    "partner_name": "Customer 072",
+    "date": "2026-03-05",
+    "due_date": "2026-04-19",
+    "description": "Item 020",
+    "original": {
+      "net": {
+        "amount": "1891.66",
+        "currency": "EUR"
+      },
+      "vat_rate_percent": 19,
+      "vat": {
+        "amount": "359.42",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "2251.08",
+        "currency": "EUR"
+      }
+    },
+    "flags": [],
+    "decision_ids": [],
+    "source": {
+      "file": "invoices.csv",
+      "row": 1653,
+      "load": "load-01"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 1653,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "2251.08",
+          "currency": "EUR"
+        }
+      }
+    ],
+    "booked": {
+      "net": {
+        "amount": "1891.66",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "359.42",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "2251.08",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "4400",
+      "account_name": "Erlöse 19 % USt",
+      "decided_by": "rule",
+      "rule": "German customer, 19 % VAT",
+      "confidence": 1.0
+    },
+    "postings": [
+      {
+        "account": "1200",
+        "debit": "2251.08",
+        "credit": "0.00"
+      },
+      {
+        "account": "4400",
+        "debit": "0.00",
+        "credit": "1891.66"
+      },
+      {
+        "account": "3806",
+        "debit": "0.00",
+        "credit": "359.42"
+      }
+    ],
+    "payment": {
+      "status": "paid",
+      "paid": {
+        "amount": "2251.08",
+        "currency": "EUR"
+      },
+      "open": {
+        "amount": "0.00",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "RE-2026-00579",
+    "direction": "receivable",
+    "type": "invoice",
+    "partner_id": "K00052",
+    "partner_name": "Customer 051",
+    "date": "2026-08-20",
+    "due_date": "2026-09-19",
+    "description": "Item 022",
+    "original": {
+      "net": {
+        "amount": "24727.36",
+        "currency": "EUR"
+      },
+      "vat_rate_percent": 19,
+      "vat": {
+        "amount": "4698.20",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "29425.56",
+        "currency": "EUR"
+      }
+    },
+    "flags": [],
+    "decision_ids": [],
+    "source": {
+      "file": "invoices.csv",
+      "row": 420,
+      "load": "load-01"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 420,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "29425.56",
+          "currency": "EUR"
+        }
+      }
+    ],
+    "booked": {
+      "net": {
+        "amount": "24727.36",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "4698.20",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "29425.56",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "4400",
+      "account_name": "Erlöse 19 % USt",
+      "decided_by": "rule",
+      "rule": "German customer, 19 % VAT",
+      "confidence": 1.0
+    },
+    "postings": [
+      {
+        "account": "1200",
+        "debit": "29425.56",
+        "credit": "0.00"
+      },
+      {
+        "account": "4400",
+        "debit": "0.00",
+        "credit": "24727.36"
+      },
+      {
+        "account": "3806",
+        "debit": "0.00",
+        "credit": "4698.20"
+      }
+    ],
+    "payment": {
+      "status": "partially_paid",
+      "paid": {
+        "amount": "14712.78",
+        "currency": "EUR"
+      },
+      "open": {
+        "amount": "14712.78",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "RE-2026-00598",
+    "direction": "receivable",
+    "type": "invoice",
+    "partner_id": "K00078",
+    "partner_name": "Customer 075",
+    "date": "2026-08-30",
+    "due_date": "2026-09-13",
+    "description": "Item 021",
+    "original": {
+      "net": {
+        "amount": "5452.82",
+        "currency": "EUR"
+      },
+      "vat_rate_percent": 19,
+      "vat": {
+        "amount": "1036.04",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "6488.86",
+        "currency": "EUR"
+      }
+    },
+    "flags": [
+      "corrected_in_later_export"
+    ],
+    "decision_ids": [],
+    "source": {
+      "file": "invoices_delta_2026-10-31.csv",
+      "row": 21,
+      "load": "load-02"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 1422,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "7209.84",
+          "currency": "EUR"
+        }
+      },
+      {
+        "load": "load-02",
+        "file": "invoices_delta_2026-10-31.csv",
+        "row": 21,
+        "status_in_export": "corrected",
+        "gross_in_export": {
+          "amount": "6488.86",
+          "currency": "EUR"
+        }
+      }
+    ],
+    "booked": {
+      "net": {
+        "amount": "5452.82",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "1036.04",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "6488.86",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "4400",
+      "account_name": "Erlöse 19 % USt",
+      "decided_by": "rule",
+      "rule": "German customer, 19 % VAT",
+      "confidence": 1.0
+    },
+    "postings": [
+      {
+        "account": "1200",
+        "debit": "6488.86",
+        "credit": "0.00"
+      },
+      {
+        "account": "4400",
+        "debit": "0.00",
+        "credit": "5452.82"
+      },
+      {
+        "account": "3806",
+        "debit": "0.00",
+        "credit": "1036.04"
+      }
+    ],
+    "payment": {
+      "status": "overpaid",
+      "paid": {
+        "amount": "7209.84",
+        "currency": "EUR"
+      },
+      "open": {
+        "amount": "0.00",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "RE-2026-00616",
+    "direction": "receivable",
+    "type": "invoice",
+    "partner_id": "K00045",
+    "partner_name": "Customer 045",
+    "date": "2026-08-18",
+    "due_date": "2026-09-17",
+    "description": "Item 021",
+    "original": {
+      "net": {
+        "amount": "3134.99",
+        "currency": "EUR"
+      },
+      "vat_rate_percent": 19,
+      "vat": {
+        "amount": "595.65",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "3730.64",
+        "currency": "EUR"
+      }
+    },
+    "flags": [],
+    "decision_ids": [],
+    "source": {
+      "file": "invoices.csv",
+      "row": 1337,
+      "load": "load-01"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 1337,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "3730.64",
+          "currency": "EUR"
+        }
+      }
+    ],
+    "booked": {
+      "net": {
+        "amount": "3134.99",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "595.65",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "3730.64",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "4400",
+      "account_name": "Erlöse 19 % USt",
+      "decided_by": "rule",
+      "rule": "German customer, 19 % VAT",
+      "confidence": 1.0
+    },
+    "postings": [
+      {
+        "account": "1200",
+        "debit": "3730.64",
+        "credit": "0.00"
+      },
+      {
+        "account": "4400",
+        "debit": "0.00",
+        "credit": "3134.99"
+      },
+      {
+        "account": "3806",
+        "debit": "0.00",
+        "credit": "595.65"
+      }
+    ],
+    "payment": {
+      "status": "overdue",
+      "paid": {
+        "amount": "0.00",
+        "currency": "EUR"
+      },
+      "open": {
+        "amount": "3730.64",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "RE-2026-00791",
+    "direction": "receivable",
+    "type": "invoice",
+    "partner_id": "K00075",
+    "partner_name": "Customer 072",
+    "date": "2026-03-21",
+    "due_date": "2026-04-04",
+    "description": "Item 019",
+    "original": {
+      "net": {
+        "amount": "18718.54",
+        "currency": "EUR"
+      },
+      "vat_rate_percent": 19,
+      "vat": {
+        "amount": "3556.52",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "22275.06",
+        "currency": "EUR"
+      }
+    },
+    "flags": [],
+    "decision_ids": [],
+    "source": {
+      "file": "invoices.csv",
+      "row": 1655,
+      "load": "load-01"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 1655,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "22275.06",
+          "currency": "EUR"
+        }
+      }
+    ],
+    "booked": {
+      "net": {
+        "amount": "18718.54",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "3556.52",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "22275.06",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "4400",
+      "account_name": "Erlöse 19 % USt",
+      "decided_by": "rule",
+      "rule": "German customer, 19 % VAT",
+      "confidence": 1.0
+    },
+    "postings": [
+      {
+        "account": "1200",
+        "debit": "22275.06",
+        "credit": "0.00"
+      },
+      {
+        "account": "4400",
+        "debit": "0.00",
+        "credit": "18718.54"
+      },
+      {
+        "account": "3806",
+        "debit": "0.00",
+        "credit": "3556.52"
+      }
+    ],
+    "payment": {
+      "status": "paid",
+      "paid": {
+        "amount": "22275.06",
+        "currency": "EUR"
+      },
+      "open": {
+        "amount": "0.00",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "RE-2026-00798",
+    "direction": "receivable",
+    "type": "invoice",
+    "partner_id": "K00051",
+    "partner_name": "Customer 050",
+    "date": "2026-05-08",
+    "due_date": "2026-06-07",
+    "description": "Item 020",
+    "original": {
+      "net": {
+        "amount": "8294.56",
+        "currency": "EUR"
+      },
+      "vat_rate_percent": 0,
+      "vat": {
+        "amount": "0.00",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "8294.56",
+        "currency": "EUR"
+      }
+    },
+    "flags": [
+      "corrected_in_later_export"
+    ],
+    "decision_ids": [],
+    "source": {
+      "file": "invoices_delta_2026-10-31.csv",
+      "row": 35,
+      "load": "load-02"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 724,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "9216.18",
+          "currency": "EUR"
+        }
+      },
+      {
+        "load": "load-02",
+        "file": "invoices_delta_2026-10-31.csv",
+        "row": 35,
+        "status_in_export": "corrected",
+        "gross_in_export": {
+          "amount": "8294.56",
+          "currency": "EUR"
+        }
+      }
+    ],
+    "booked": {
+      "net": {
+        "amount": "8294.56",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "0.00",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "8294.56",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "4125",
+      "account_name": "Steuerfreie innergemeinschaftliche Lieferungen",
+      "decided_by": "rule",
+      "rule": "EU customer with VAT id, zero rate: intra-community supply",
+      "confidence": 1.0
+    },
+    "postings": [
+      {
+        "account": "1200",
+        "debit": "8294.56",
+        "credit": "0.00"
+      },
+      {
+        "account": "4125",
+        "debit": "0.00",
+        "credit": "8294.56"
+      }
+    ],
+    "payment": {
+      "status": "overpaid",
+      "paid": {
+        "amount": "9216.18",
+        "currency": "EUR"
+      },
+      "open": {
+        "amount": "0.00",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "RE-2026-00833",
+    "direction": "receivable",
+    "type": "invoice",
+    "partner_id": "K00028",
+    "partner_name": "Customer 028",
+    "date": "2026-05-16",
+    "due_date": "2026-06-15",
+    "description": "Item 022",
+    "original": {
+      "net": {
+        "amount": "10233.97",
+        "currency": "EUR"
+      },
+      "vat_rate_percent": 19,
+      "vat": {
+        "amount": "1944.45",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "12178.42",
+        "currency": "EUR"
+      }
+    },
+    "flags": [],
+    "decision_ids": [],
+    "source": {
+      "file": "invoices.csv",
+      "row": 1300,
+      "load": "load-01"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 1300,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "12178.42",
+          "currency": "EUR"
+        }
+      }
+    ],
+    "booked": {
+      "net": {
+        "amount": "10233.97",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "1944.45",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "12178.42",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "4400",
+      "account_name": "Erlöse 19 % USt",
+      "decided_by": "rule",
+      "rule": "German customer, 19 % VAT",
+      "confidence": 1.0
+    },
+    "postings": [
+      {
+        "account": "1200",
+        "debit": "12178.42",
+        "credit": "0.00"
+      },
+      {
+        "account": "4400",
+        "debit": "0.00",
+        "credit": "10233.97"
+      },
+      {
+        "account": "3806",
+        "debit": "0.00",
+        "credit": "1944.45"
+      }
+    ],
+    "payment": {
+      "status": "paid",
+      "paid": {
+        "amount": "12178.42",
+        "currency": "EUR"
+      },
+      "open": {
+        "amount": "0.00",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "RE-2026-00874",
+    "direction": "receivable",
+    "type": "invoice",
+    "partner_id": "K00018",
+    "partner_name": "Customer 018",
+    "date": "2026-01-28",
+    "due_date": "2026-03-14",
+    "description": "Item 021",
+    "original": {
+      "net": {
+        "amount": "11237.97",
+        "currency": "USD"
+      },
+      "vat_rate_percent": 19,
+      "vat": {
+        "amount": "2135.21",
+        "currency": "USD"
+      },
+      "gross": {
+        "amount": "13373.18",
+        "currency": "USD"
+      }
+    },
+    "flags": [
+      "gross_differs_from_net_plus_vat"
+    ],
+    "decision_ids": [
+      "D0109"
+    ],
+    "source": {
+      "file": "invoices.csv",
+      "row": 113,
+      "load": "load-01"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 113,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "13373.19",
+          "currency": "USD"
+        }
+      }
+    ],
+    "fx": {
+      "rate_usd_per_eur": "1.0947",
+      "rate_date": "2026-01-28",
+      "rule": "ECB-style reference rate of the invoice date; previous business day when none was published"
+    },
+    "booked": {
+      "net": {
+        "amount": "10265.80",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "1950.50",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "12216.30",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "4400",
+      "account_name": "Erlöse 19 % USt",
+      "decided_by": "rule",
+      "rule": "German customer, 19 % VAT",
+      "confidence": 1.0
+    },
+    "postings": [
+      {
+        "account": "1200",
+        "debit": "12216.30",
+        "credit": "0.00"
+      },
+      {
+        "account": "4400",
+        "debit": "0.00",
+        "credit": "10265.80"
+      },
+      {
+        "account": "3806",
+        "debit": "0.00",
+        "credit": "1950.50"
+      }
+    ],
+    "payment": {
+      "status": "overpaid",
+      "paid": {
+        "amount": "13383.19",
+        "currency": "USD"
+      },
+      "open": {
+        "amount": "0.00",
+        "currency": "USD"
+      }
+    }
+  },
+  {
+    "id": "RE-2026-00890",
+    "direction": "receivable",
+    "type": "invoice",
+    "partner_id": "K00077",
+    "partner_name": "Customer 074",
+    "date": "2026-03-08",
+    "due_date": "2026-04-22",
+    "description": "Item 020",
+    "original": {
+      "net": {
+        "amount": "1503.86",
+        "currency": "EUR"
+      },
+      "vat_rate_percent": 7,
+      "vat": {
+        "amount": "105.27",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "1609.13",
+        "currency": "EUR"
+      }
+    },
+    "flags": [],
+    "decision_ids": [],
+    "source": {
+      "file": "invoices.csv",
+      "row": 1032,
+      "load": "load-01"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 1032,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "1609.13",
+          "currency": "EUR"
+        }
+      }
+    ],
+    "booked": {
+      "net": {
+        "amount": "1503.86",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "105.27",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "1609.13",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "4300",
+      "account_name": "Erlöse 7 % USt",
+      "decided_by": "rule",
+      "rule": "German customer, 7 % VAT",
+      "confidence": 1.0
+    },
+    "postings": [
+      {
+        "account": "1200",
+        "debit": "1609.13",
+        "credit": "0.00"
+      },
+      {
+        "account": "4300",
+        "debit": "0.00",
+        "credit": "1503.86"
+      },
+      {
+        "account": "3801",
+        "debit": "0.00",
+        "credit": "105.27"
+      }
+    ],
+    "payment": {
+      "status": "overpaid",
+      "paid": {
+        "amount": "1619.13",
+        "currency": "EUR"
+      },
+      "open": {
+        "amount": "0.00",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "RE-2026-00900",
+    "direction": "receivable",
+    "type": "invoice",
+    "partner_id": "K00097",
+    "partner_name": "Customer 074",
+    "date": "2026-04-06",
+    "due_date": "2026-05-06",
+    "description": "Item 020",
+    "original": {
+      "net": {
+        "amount": "17706.44",
+        "currency": "EUR"
+      },
+      "vat_rate_percent": 0,
+      "vat": {
+        "amount": "0.00",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "17706.44",
+        "currency": "EUR"
+      }
+    },
+    "flags": [],
+    "decision_ids": [],
+    "source": {
+      "file": "invoices.csv",
+      "row": 979,
+      "load": "load-01"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 979,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "17706.44",
+          "currency": "EUR"
+        }
+      }
+    ],
+    "booked": {
+      "net": {
+        "amount": "17706.44",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "0.00",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "17706.44",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "4125",
+      "account_name": "Steuerfreie innergemeinschaftliche Lieferungen",
+      "decided_by": "rule",
+      "rule": "EU customer with VAT id, zero rate: intra-community supply",
+      "confidence": 1.0
+    },
+    "postings": [
+      {
+        "account": "1200",
+        "debit": "17706.44",
+        "credit": "0.00"
+      },
+      {
+        "account": "4125",
+        "debit": "0.00",
+        "credit": "17706.44"
+      }
+    ],
+    "payment": {
+      "status": "overpaid",
+      "paid": {
+        "amount": "17716.44",
+        "currency": "EUR"
+      },
+      "open": {
+        "amount": "0.00",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "RE-2026-00964",
+    "direction": "receivable",
+    "type": "invoice",
+    "partner_id": "K00018",
+    "partner_name": "Customer 018",
+    "date": "2026-01-24",
+    "due_date": "2026-02-07",
+    "description": "Item 020",
+    "original": {
+      "net": {
+        "amount": "11196.65",
+        "currency": "EUR"
+      },
+      "vat_rate_percent": 19,
+      "vat": {
+        "amount": "2127.36",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "13324.01",
+        "currency": "EUR"
+      }
+    },
+    "flags": [
+      "corrected_in_later_export"
+    ],
+    "decision_ids": [],
+    "source": {
+      "file": "invoices_delta_2026-10-31.csv",
+      "row": 127,
+      "load": "load-02"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 1440,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "14804.46",
+          "currency": "EUR"
+        }
+      },
+      {
+        "load": "load-02",
+        "file": "invoices_delta_2026-10-31.csv",
+        "row": 127,
+        "status_in_export": "corrected",
+        "gross_in_export": {
+          "amount": "13324.01",
+          "currency": "EUR"
+        }
+      }
+    ],
+    "booked": {
+      "net": {
+        "amount": "11196.65",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "2127.36",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "13324.01",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "4400",
+      "account_name": "Erlöse 19 % USt",
+      "decided_by": "rule",
+      "rule": "German customer, 19 % VAT",
+      "confidence": 1.0
+    },
+    "postings": [
+      {
+        "account": "1200",
+        "debit": "13324.01",
+        "credit": "0.00"
+      },
+      {
+        "account": "4400",
+        "debit": "0.00",
+        "credit": "11196.65"
+      },
+      {
+        "account": "3806",
+        "debit": "0.00",
+        "credit": "2127.36"
+      }
+    ],
+    "payment": {
+      "status": "overpaid",
+      "paid": {
+        "amount": "14804.46",
+        "currency": "EUR"
+      },
+      "open": {
+        "amount": "0.00",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "RE-2026-01180",
+    "direction": "receivable",
+    "type": "invoice",
+    "partner_id": "K00020",
+    "partner_name": "Customer 020",
+    "date": "2026-03-06",
+    "due_date": "2026-04-20",
+    "description": "Item 021",
+    "original": {
+      "net": {
+        "amount": "21332.14",
+        "currency": "USD"
+      },
+      "vat_rate_percent": 0,
+      "vat": {
+        "amount": "0.00",
+        "currency": "USD"
+      },
+      "gross": {
+        "amount": "21332.14",
+        "currency": "USD"
+      }
+    },
+    "flags": [],
+    "decision_ids": [],
+    "source": {
+      "file": "invoices.csv",
+      "row": 574,
+      "load": "load-01"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 574,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "21332.14",
+          "currency": "USD"
+        }
+      }
+    ],
+    "fx": {
+      "rate_usd_per_eur": "1.0952",
+      "rate_date": "2026-03-06",
+      "rule": "ECB-style reference rate of the invoice date; previous business day when none was published"
+    },
+    "booked": {
+      "net": {
+        "amount": "19477.85",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "0.00",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "19477.85",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "4125",
+      "account_name": "Steuerfreie innergemeinschaftliche Lieferungen",
+      "decided_by": "rule",
+      "rule": "EU customer with VAT id, zero rate: intra-community supply",
+      "confidence": 1.0
+    },
+    "postings": [
+      {
+        "account": "1200",
+        "debit": "19477.85",
+        "credit": "0.00"
+      },
+      {
+        "account": "4125",
+        "debit": "0.00",
+        "credit": "19477.85"
+      }
+    ],
+    "payment": {
+      "status": "paid",
+      "paid": {
+        "amount": "21332.14",
+        "currency": "USD"
+      },
+      "open": {
+        "amount": "0.00",
+        "currency": "USD"
+      }
+    }
+  },
+  {
+    "id": "RE-2026-01652",
+    "direction": "receivable",
+    "type": "credit_note",
+    "partner_id": "K00068",
+    "partner_name": "Customer 065",
+    "date": "2026-07-08",
+    "due_date": "2026-08-07",
+    "description": "Item 020",
+    "original": {
+      "net": {
+        "amount": "-21025.43",
+        "currency": "EUR"
+      },
+      "vat_rate_percent": 7,
+      "vat": {
+        "amount": "-1471.78",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "-22497.21",
+        "currency": "EUR"
+      }
+    },
+    "flags": [],
+    "decision_ids": [],
+    "source": {
+      "file": "invoices.csv",
+      "row": 1001,
+      "load": "load-01"
+    },
+    "history": [
+      {
+        "load": "load-01",
+        "file": "invoices.csv",
+        "row": 1001,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "-22497.21",
+          "currency": "EUR"
+        }
+      }
+    ],
+    "booked": {
+      "net": {
+        "amount": "-21025.43",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "-1471.78",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "-22497.21",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "4300",
+      "account_name": "Erlöse 7 % USt",
+      "decided_by": "rule",
+      "rule": "German customer, 7 % VAT",
+      "confidence": 1.0
+    },
+    "postings": [
+      {
+        "account": "1200",
+        "debit": "-22497.21",
+        "credit": "0.00"
+      },
+      {
+        "account": "4300",
+        "debit": "0.00",
+        "credit": "-21025.43"
+      },
+      {
+        "account": "3801",
+        "debit": "0.00",
+        "credit": "-1471.78"
+      }
+    ],
+    "payment": {
+      "status": "open_credit",
+      "paid": {
+        "amount": "0.00",
+        "currency": "EUR"
+      },
+      "open": {
+        "amount": "22497.21",
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "RE-2026-01693",
+    "direction": "receivable",
+    "type": "invoice",
+    "partner_id": "K00038",
+    "partner_name": "Customer 038",
+    "date": "2026-10-08",
+    "due_date": "2026-11-07",
+    "description": "Item 021",
+    "original": {
+      "net": {
+        "amount": "22232.51",
+        "currency": "USD"
+      },
+      "vat_rate_percent": 0,
+      "vat": {
+        "amount": "0.00",
+        "currency": "USD"
+      },
+      "gross": {
+        "amount": "22232.51",
+        "currency": "USD"
+      }
+    },
+    "flags": [],
+    "decision_ids": [],
+    "source": {
+      "file": "invoices_delta_2026-10-31.csv",
+      "row": 135,
+      "load": "load-02"
+    },
+    "history": [
+      {
+        "load": "load-02",
+        "file": "invoices_delta_2026-10-31.csv",
+        "row": 135,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "22232.51",
+          "currency": "USD"
+        }
+      }
+    ],
+    "fx": {
+      "rate_usd_per_eur": "1.1301",
+      "rate_date": "2026-10-08",
+      "rule": "ECB-style reference rate of the invoice date; previous business day when none was published"
+    },
+    "booked": {
+      "net": {
+        "amount": "19673.05",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "0.00",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "19673.05",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "4125",
+      "account_name": "Steuerfreie innergemeinschaftliche Lieferungen",
+      "decided_by": "rule",
+      "rule": "EU customer with VAT id, zero rate: intra-community supply",
+      "confidence": 1.0
+    },
+    "postings": [
+      {
+        "account": "1200",
+        "debit": "19673.05",
+        "credit": "0.00"
+      },
+      {
+        "account": "4125",
+        "debit": "0.00",
+        "credit": "19673.05"
+      }
+    ],
+    "payment": {
+      "status": "open",
+      "paid": {
+        "amount": "0.00",
+        "currency": "USD"
+      },
+      "open": {
+        "amount": "22232.51",
+        "currency": "USD"
+      }
+    }
+  },
+  {
+    "id": "RE-2026-01743",
+    "direction": "receivable",
+    "type": "invoice",
+    "partner_id": "K00016",
+    "partner_name": "Customer 016",
+    "date": "2026-10-06",
+    "due_date": "2026-11-20",
+    "description": "Item 022",
+    "original": {
+      "net": {
+        "amount": "24839.88",
+        "currency": "EUR"
+      },
+      "vat_rate_percent": 7,
+      "vat": {
+        "amount": "1738.79",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "26578.67",
+        "currency": "EUR"
+      }
+    },
+    "flags": [],
+    "decision_ids": [],
+    "source": {
+      "file": "invoices_delta_2026-10-31.csv",
+      "row": 97,
+      "load": "load-02"
+    },
+    "history": [
+      {
+        "load": "load-02",
+        "file": "invoices_delta_2026-10-31.csv",
+        "row": 97,
+        "status_in_export": "open",
+        "gross_in_export": {
+          "amount": "26578.67",
+          "currency": "EUR"
+        }
+      }
+    ],
+    "booked": {
+      "net": {
+        "amount": "24839.88",
+        "currency": "EUR"
+      },
+      "vat": {
+        "amount": "1738.79",
+        "currency": "EUR"
+      },
+      "gross": {
+        "amount": "26578.67",
+        "currency": "EUR"
+      }
+    },
+    "classification": {
+      "account": "4300",
+      "account_name": "Erlöse 7 % USt",
+      "decided_by": "rule",
+      "rule": "German customer, 7 % VAT",
+      "confidence": 1.0
+    },
+    "postings": [
+      {
+        "account": "1200",
+        "debit": "26578.67",
+        "credit": "0.00"
+      },
+      {
+        "account": "4300",
+        "debit": "0.00",
+        "credit": "24839.88"
+      },
+      {
+        "account": "3801",
+        "debit": "0.00",
+        "credit": "1738.79"
+      }
+    ],
+    "payment": {
+      "status": "open",
+      "paid": {
+        "amount": "0.00",
+        "currency": "EUR"
+      },
+      "open": {
+        "amount": "26578.67",
+        "currency": "EUR"
+      }
+    }
+  }
+]

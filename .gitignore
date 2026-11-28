@@ -3,5 +3,20 @@ node_modules/
 dist/
 .env
 .env.*
+*.env
 !.env.example
 .claude/settings.local.json
+
+# Raw agent transcripts (contain private operator instructions) and local deny list
+docs/transcripts/raw/
+scripts/.transcript-denylist
+
+# Raw engine output data: never committed
+engine-output/
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Temp folders the fixtures tests create and remove
+.tmp-test-make-fixtures-*/
