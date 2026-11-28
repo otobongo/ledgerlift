@@ -1,0 +1,67 @@
+{
+  "$schema": "../config.schema.json",
+  "id": "nordlicht",
+  "company": { "name": "Nordlicht Werkzeuge GmbH", "shortName": "Nordlicht" },
+  "locale": { "language": "en", "numberLocale": "en-GB", "dateLocale": "en-GB", "timeZone": "Europe/Berlin" },
+  "currencies": {
+    "base": "EUR",
+    "display": [
+      { "code": "EUR", "label": "Euro" },
+      { "code": "USD", "label": "US dollar" }
+    ]
+  },
+  "users": [
+    { "id": "finance-lead", "name": "Finance Lead (sample)", "role": "finance_lead", "landing": "arrived" },
+    { "id": "tax-advisor", "name": "Tax Advisor (sample)", "role": "tax_advisor", "landing": "advisor" },
+    { "id": "owner", "name": "Owner (sample)", "role": "owner", "landing": "overview" }
+  ],
+  "roles": {
+    "finance_lead": {
+      "label": "Finance lead",
+      "landing": "arrived",
+      "screens": ["arrived", "questions", "question", "handover", "signOff", "signed"],
+      "capabilities": ["answer", "bulkAccept", "undo", "handOver", "signOff", "seeQuestions", "seeTrace", "exportJournal"],
+      "defaultDepth": "plain",
+      "fields": { "partnerName": "show", "contactPerson": "mask", "email": "mask", "iban": "mask", "vatId": "show", "counterpartyName": "show" }
+    },
+    "tax_advisor": {
+      "label": "Tax advisor",
+      "landing": "advisor",
+      "screens": ["advisor", "arrived", "question", "signed"],
+      "capabilities": ["note", "markOpened", "seeQuestions", "seeTrace", "exportJournal"],
+      "defaultDepth": "accounting",
+      "fields": { "partnerName": "show", "contactPerson": "mask", "email": "mask", "iban": "mask", "vatId": "show", "counterpartyName": "show" }
+    },
+    "owner": {
+      "label": "Managing director",
+      "landing": "overview",
+      "screens": ["overview", "signed"],
+      "capabilities": ["seeTrace"],
+      "defaultDepth": "plain",
+      "fields": { "partnerName": "show", "contactPerson": "hide", "email": "hide", "iban": "hide", "vatId": "hide", "counterpartyName": "show" }
+    }
+  },
+  "thresholds": {
+    "reviewLine": 0.8,
+    "bulkAcceptLimit": { "amount": "1000.00", "currency": "EUR" },
+    "directorListAmount": { "amount": "10000.00", "currency": "EUR" },
+    "confidenceBands": [
+      { "min": 0.95, "word": "verySure" },
+      { "min": 0.8, "word": "fairlySure" },
+      { "min": 0.5, "word": "unsure" },
+      { "min": 0, "word": "veryUnsure" }
+    ]
+  },
+  "rules": {
+    "changesVat": ["rounding_difference", "missing_country"],
+    "vatAccounts": ["1406", "3801", "3806"]
+  },
+  "ranking": {
+    "default": "partner-money",
+    "typeOrder": ["uncertain_classification", "unmatched_receipt", "unexplained_refund", "overpayment", "possible_duplicate_partner", "missing_country", "malformed_vat_id", "rounding_difference"]
+  },
+  "brand": { "primary": "#1c1917" },
+  "data": { "path": "fixtures" },
+  "answers": { "path": ".local/answers-nordlicht.json" },
+  "words": {}
+}

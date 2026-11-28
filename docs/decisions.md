@@ -208,6 +208,29 @@ Project rules (data access, numbers, git, no external calls, config not code, sc
 - **Why:** about 11 % of the weekly usage left until after the deadline; a hi-fi round was estimated at about 3 points.
 - **Rejected:** hi-fi canvas round; Otee's own design systems for this build.
 
+### 2026-11-28: Config defaults for undecided business values
+- **Decision:** keep the values the foundation agent filled in as config defaults, editable per customer, and label them in the rationale as placeholder business rules the customer sets: bulk-accept limit EUR 1,000; managing director list from EUR 10,000; confidence words very sure at 0.95 or above, fairly sure at 0.80, unsure at 0.50, guessing below; VAT accounts 1406, 3801, 3806; brand color stone-900.
+- **Options considered:** keep as defaults; Otee sets the values.
+- **Why:** not stated.
+
+### 2026-11-28: Who-sees-what enforced on the server
+- **Decision:** the local server masks or drops personal fields per role of the selected demo user before sending; the managing director never receives them. Still no real authentication (the role switch is a demo).
+- **Options considered:** filter on the server; screens only, with a note in left-out.
+- **Why:** not stated.
+- **Rejected:** screens only.
+
+### 2026-11-28: Advisor note on a signed version
+- **Decision:** the note is listed on the signed version and in the finance lead's list; the books stay signed and frozen.
+- **Options considered:** listed on the signed version; reopens the books.
+- **Why:** not stated.
+- **Rejected:** reopening the books.
+
+### 2026-11-28: Hand over before sign-off
+- **Decision:** sign-off is only possible after hand-over, as in the approved flow.
+- **Options considered:** hand over first; either order.
+- **Why:** not stated.
+- **Rejected:** either order.
+
 ## Open
 
 Copied from `CLAUDE.md`, "Open decisions (Otee's to make)", with the ones decided above removed:
@@ -227,5 +250,4 @@ Raised while drafting the customer document (2026-11-28), not yet on the `CLAUDE
 
 Raised by the wireframes (2026-11-28):
 
-- What an advisor note on an already-signed version does: reopen the books, or listed on the signed version (drawn as OPEN on S7)
 - Which invoice version counts when the booked one is not the latest (O10, drawn neutrally on S4)

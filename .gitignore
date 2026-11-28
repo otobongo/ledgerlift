@@ -20,3 +20,6 @@ __pycache__/
 
 # Temp folders the fixtures tests create and remove
 .tmp-test-make-fixtures-*/
+
+# Local answers files from fixture runs (never committed)
+.local/

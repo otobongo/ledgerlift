@@ -1,2 +1,15 @@
 # Build progress (one line per step: HH:MM CET, agent, what)
 15:42 foundation: started, reading docs
+15:43 foundation: docs read, scaffolding
+15:45 foundation: scaffold and shadcn components done; writing config
+15:50 foundation: config, money, answers, rules, arrival, queue, effects written; next provenance, handover, visibility, csv
+15:52 foundation: domain modules typecheck; writing server
+15:56 foundation: server, data layer, shell typecheck; starting tests
+15:59 foundation: 75 domain tests pass; writing answers, server, config, words and UI tests
+16:01 foundation: 116 domain+server tests pass; writing rules tests and UI smoke test
+16:02 foundation: 128 tests pass, app runs on 127.0.0.1, no external requests; writing READMEs
+16:02 foundation: done; 128 tests pass, npm audit 0 vulnerabilities
+21:05 foundation-fix: started (server masking, sign-off after hand-over, notes after sign-off, split words files)
+21:08 foundation-fix: done; 143 tests pass, typecheck clean
+21:13 screens-2: read done, writing shared components
+21:13 screens-1: started, read README, brief, wireframes, domain; writing shared helpers
