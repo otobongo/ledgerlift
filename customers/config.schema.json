@@ -1,0 +1,201 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "customer-config",
+  "title": "Customer config",
+  "description": "One file per customer: customers/<id>/config.json. Everything customer-specific lives here; the code reads it at start-up.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "company", "locale", "currencies", "users", "roles", "thresholds", "rules", "ranking", "brand", "data", "answers"],
+  "definitions": {
+    "money": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["amount", "currency"],
+      "properties": {
+        "amount": { "type": "string", "pattern": "^-?\\d+(\\.\\d{1,2})?$" },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" }
+      }
+    },
+    "screen": {
+      "type": "string",
+      "enum": ["signIn", "arrived", "questions", "question", "handover", "signOff", "signed", "advisor", "overview"]
+    },
+    "fieldAccess": { "type": "string", "enum": ["show", "mask", "hide"] },
+    "capability": {
+      "type": "string",
+      "enum": ["answer", "bulkAccept", "undo", "handOver", "signOff", "note", "markOpened", "exportJournal", "seeQuestions", "seeTrace"]
+    }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,40}$", "description": "Must equal the folder name." },
+    "company": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "shortName": { "type": "string", "minLength": 1, "maxLength": 40 }
+      }
+    },
+    "locale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["language", "numberLocale", "dateLocale"],
+      "properties": {
+        "language": { "type": "string", "pattern": "^[a-z]{2}$", "description": "Picks customers/_base/words.<language>.json" },
+        "numberLocale": { "type": "string", "minLength": 2, "description": "BCP 47 tag for grouping and decimal marks, e.g. en-GB, de-DE" },
+        "dateLocale": { "type": "string", "minLength": 2 },
+        "timeZone": { "type": "string", "minLength": 1 }
+      }
+    },
+    "currencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["base", "display"],
+      "properties": {
+        "base": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "display": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["code", "label"],
+            "properties": {
+              "code": { "type": "string", "pattern": "^[A-Z]{3}$" },
+              "label": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "users": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "role"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,40}$" },
+          "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "role": { "type": "string", "minLength": 1, "description": "A key of roles" },
+          "landing": { "$ref": "#/definitions/screen" }
+        }
+      }
+    },
+    "roles": {
+      "type": "object",
+      "minProperties": 1,
+      "description": "Keyed by the role id used in the data (summary.customer.users[].role).",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "landing", "screens", "capabilities", "defaultDepth", "fields"],
+        "properties": {
+          "label": { "type": "string", "minLength": 1 },
+          "landing": { "$ref": "#/definitions/screen" },
+          "screens": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/screen" }, "uniqueItems": true },
+          "capabilities": { "type": "array", "items": { "$ref": "#/definitions/capability" }, "uniqueItems": true },
+          "defaultDepth": { "type": "string", "enum": ["plain", "accounting"] },
+          "fields": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["partnerName", "contactPerson", "email", "iban", "vatId", "counterpartyName"],
+            "properties": {
+              "partnerName": { "$ref": "#/definitions/fieldAccess" },
+              "contactPerson": { "$ref": "#/definitions/fieldAccess" },
+              "email": { "$ref": "#/definitions/fieldAccess" },
+              "iban": { "$ref": "#/definitions/fieldAccess" },
+              "vatId": { "$ref": "#/definitions/fieldAccess" },
+              "counterpartyName": { "$ref": "#/definitions/fieldAccess" }
+            }
+          },
+          "questionsAbove": { "$ref": "#/definitions/money", "description": "Overview roles: list questions at or above this amount" },
+          "nav": {
+            "type": "array",
+            "description": "Sidebar groups, in order. Each group's label is the word nav.group.<group>; a group without one has no label. Screens not in /screens are left out.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["screens"],
+              "properties": {
+                "group": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9]*$" },
+                "screens": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/screen" }, "uniqueItems": true }
+              }
+            }
+          }
+        }
+      }
+    },
+    "thresholds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reviewLine", "bulkAcceptLimit", "directorListAmount", "confidenceBands"],
+      "properties": {
+        "reviewLine": { "type": "number", "minimum": 0, "maximum": 1, "description": "The engine asks for review below this confidence" },
+        "bulkAcceptLimit": { "$ref": "#/definitions/money" },
+        "directorListAmount": { "$ref": "#/definitions/money" },
+        "confidenceBands": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Highest first. The first band whose min is at or below the confidence gives the word key.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["min", "word"],
+            "properties": {
+              "min": { "type": "number", "minimum": 0, "maximum": 1 },
+              "word": { "type": "string", "minLength": 1, "description": "Key under words.confidenceBands" }
+            }
+          }
+        }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["changesVat", "vatAccounts"],
+      "properties": {
+        "changesVat": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true, "description": "Question types whose answer can change a VAT amount or VAT treatment" },
+        "vatAccounts": { "type": "array", "items": { "type": "string", "pattern": "^\\d{3,8}$" }, "uniqueItems": true, "description": "Accounts that hold VAT, marked on posting lines" }
+      }
+    },
+    "ranking": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["default"],
+      "properties": {
+        "default": { "type": "string", "enum": ["partner-money", "money", "type"] },
+        "typeOrder": { "type": "array", "items": { "type": "string" }, "description": "For the by-type order: types in this order, others after" }
+      }
+    },
+    "brand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary"],
+      "properties": {
+        "primary": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "logo": { "type": "string", "pattern": "^[A-Za-z0-9._/-]+\\.(svg|png|webp)$", "description": "Path inside the customer folder" }
+      }
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1, "description": "Engine output folder, relative to the project root or absolute. DATA_DIR overrides it." }
+      }
+    },
+    "answers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1, "pattern": "\\.json$", "description": "Answers file. Relative to the project root or absolute. {dataDir} is replaced by the data folder in use." }
+      }
+    },
+    "words": { "type": "object", "description": "Overrides merged over customers/_base/words.<language>.json" }
+  }
+}

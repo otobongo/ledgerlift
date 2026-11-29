@@ -1,0 +1,219 @@
+/* Layer order: GInspired's vendored stylesheet sits below Tailwind; ginspired.custom.css (layer "custom") sits above
+   the utilities, so a project override beats a utility class without touching a screen. */
+@layer ginspired, theme, base, components, utilities, custom;
+
+@import "../vendor/ginspired/bundle.css" layer(ginspired);
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/google-sans-flex/wght.css";
+@import "@fontsource-variable/google-sans-code/wght.css";
+@import "./ginspired.custom.css";
+
+/* Light only: dark: utilities never apply (no element gets .dark). */
+@custom-variant dark (&:is(.dark *));
+
+/* GInspired light theme (design brief section 4, "Moved to GInspired on 2026-11-29").
+   The shadcn variables below are set from GInspired's colour roles; every value is a var() of a --gi-* token from
+   vendor/ginspired/bundle.css, so a new GInspired version flows through. --primary is set at runtime from the
+   customer config (src/app/theme.ts); GInspired's primary is the default. */
+:root {
+  --radius: var(--gi-shape-lg);
+  --background: var(--gi-color-surface);
+  --foreground: var(--gi-color-on-surface);
+  --card: var(--gi-color-surface);
+  --card-foreground: var(--gi-color-on-surface);
+  --popover: var(--gi-color-surface-container);
+  --popover-foreground: var(--gi-color-on-surface);
+  --primary: var(--gi-color-primary);
+  --primary-foreground: var(--gi-color-on-primary);
+  /* GInspired keeps one accent: Material's secondary slots take the primary-container pair. */
+  --secondary: var(--gi-color-primary-container);
+  --secondary-foreground: var(--gi-color-on-primary-container);
+  --muted: var(--gi-color-surface-container);
+  --muted-foreground: var(--gi-color-on-surface-variant);
+  --accent: var(--gi-color-surface-container-high);
+  --accent-foreground: var(--gi-color-on-surface);
+  --destructive: var(--gi-color-error);
+  --border: var(--gi-color-outline-variant);
+  --input: var(--gi-color-outline);
+  --ring: var(--primary);
+  --sidebar: var(--gi-color-surface-container);
+  --sidebar-foreground: var(--gi-color-on-surface);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--gi-color-primary-container);
+  --sidebar-accent-foreground: var(--gi-color-on-primary-container);
+  --sidebar-border: var(--gi-color-outline-variant);
+  --sidebar-ring: var(--ring);
+
+  /* State roles: text / surface / edge / icon. Edges equal the surface: GInspired separates by tone, not by line. */
+  --failed: var(--gi-color-on-error-container); --failed-surface: var(--gi-color-error-container); --failed-edge: var(--gi-color-error-container); --failed-icon: var(--gi-color-error);
+  --attention: var(--gi-color-warning); --attention-surface: var(--gi-color-warning-container); --attention-edge: var(--gi-color-warning-container); --attention-icon: var(--gi-color-warning);
+  --verified: var(--gi-color-success); --verified-surface: var(--gi-color-success-container); --verified-edge: var(--gi-color-success-container); --verified-icon: var(--gi-color-success);
+  --changed: var(--gi-color-on-info-container); --changed-surface: var(--gi-color-info-container); --changed-edge: var(--gi-color-info-container); --changed-icon: var(--gi-color-info);
+  --not-final: var(--gi-color-on-surface-variant); --not-final-edge: var(--gi-color-outline);
+}
+
+@theme inline {
+  --font-sans: "Google Sans Flex Variable", "Google Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: "Google Sans Code Variable", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* GInspired web type roles: caption 12, small and label 14, body 16, lead 18, subtitle 22 (title 36 is too large for a work pane). */
+  --text-xs: var(--gi-text-caption-size);
+  --text-xs--line-height: var(--gi-text-caption-line-height);
+  --text-sm: var(--gi-text-small-size);
+  --text-sm--line-height: var(--gi-text-small-line-height);
+  --text-base: var(--gi-text-body-size);
+  --text-base--line-height: var(--gi-text-body-line-height);
+  --text-lg: var(--gi-text-lead-size);
+  --text-lg--line-height: var(--gi-text-lead-line-height);
+  --text-2xl: var(--gi-text-subtitle-size);
+  --text-2xl--line-height: var(--gi-text-subtitle-line-height);
+  /* GInspired weights are 400 and 500 (700 only for a wordmark): "semibold" resolves to 500. */
+  --font-weight-medium: var(--gi-font-weight-medium);
+  --font-weight-semibold: var(--gi-font-weight-medium);
+
+  /* GInspired has no shadows: containers stand apart by tone or hairline. */
+  --shadow-2xs: 0 0 #0000;
+  --shadow-xs: 0 0 #0000;
+  --shadow-sm: 0 0 #0000;
+  --shadow-md: 0 0 #0000;
+  --shadow-lg: 0 0 #0000;
+  --shadow-xl: 0 0 #0000;
+  --shadow-2xl: 0 0 #0000;
+
+  /* GInspired corner scale: sm 8, md 12, lg 16, xl 28. */
+  --radius-sm: var(--gi-shape-sm);
+  --radius-md: var(--gi-shape-md);
+  --radius-lg: var(--gi-shape-lg);
+  --radius-xl: var(--gi-shape-xl);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-failed: var(--failed);
+  --color-failed-surface: var(--failed-surface);
+  --color-failed-edge: var(--failed-edge);
+  --color-failed-icon: var(--failed-icon);
+  --color-attention: var(--attention);
+  --color-attention-surface: var(--attention-surface);
+  --color-attention-edge: var(--attention-edge);
+  --color-attention-icon: var(--attention-icon);
+  --color-verified: var(--verified);
+  --color-verified-surface: var(--verified-surface);
+  --color-verified-edge: var(--verified-edge);
+  --color-verified-icon: var(--verified-icon);
+  --color-changed: var(--changed);
+  --color-changed-surface: var(--changed-surface);
+  --color-changed-edge: var(--changed-edge);
+  --color-changed-icon: var(--changed-icon);
+  --color-not-final: var(--not-final);
+  --color-not-final-edge: var(--not-final-edge);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    color-scheme: light;
+  }
+  /* Body text is GInspired's "small" role (14 px): the work panes are dense. Running text uses text-base (16 px). */
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: var(--gi-text-small-size);
+    line-height: var(--gi-text-small-line-height);
+    font-weight: var(--gi-text-small-weight);
+  }
+  /* Focus ring: GInspired's focus ring (2 px, 2 px outside), on every interactive element. */
+  :focus-visible {
+    outline: var(--gi-focus-width) solid var(--ring);
+    outline-offset: var(--gi-focus-offset);
+  }
+  /* Every figure uses tabular numbers. */
+  .figure,
+  table,
+  [data-figure] {
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 150ms !important;
+      transition-duration: 150ms !important;
+    }
+  }
+}
+
+
+/* Below 768 px a data table stacks: each row becomes a block, each cell shows its column name above its value
+   (data-label on the cell). The header row stays for screen readers. Unlayered on purpose: it must beat the
+   utility classes on the cells. */
+@media (max-width: 767px) {
+  .stack-table,
+  .stack-table tbody,
+  .stack-table tr,
+  .stack-table td {
+    display: block;
+    width: 100%;
+  }
+  .stack-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .stack-table tr {
+    height: auto;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .stack-table td {
+    height: auto;
+    max-width: none;
+    padding: 0.25rem 0;
+    overflow: visible;
+    text-align: start;
+    text-overflow: clip;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .stack-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+  }
+  .stack-table td:empty {
+    display: none;
+  }
+  .stack-table td > * {
+    justify-content: flex-start;
+  }
+}

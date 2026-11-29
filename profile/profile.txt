@@ -1,0 +1,211 @@
+== ../agent-f-data/engine-output/accounts.json
+$  |  array x1  |  25 items
+$[]  |  object x25
+$[].account  |  str x25  |  present 25/25  |  len 4-4  |  shapes: '9999' (25)  |  range 1200..6855  |  many distinct values
+$[].name  |  str x25  |  present 25/25  |  len 4-48  |  shapes: 'Aa' (6), 'Aa a Aa' (5), 'Aa a Aa a Aa' (2), 'Aa 99 % Aa' (2) +9 more  |  many distinct values
+$[].type  |  str x25  |  present 25/25  |  len 5-9  |  shapes: 'a' (25)  |  values: asset (3), expense (15), liability (3), revenue (4)
+
+== ../agent-f-data/engine-output/bank_transactions.json
+$  |  array x1  |  1362 items
+$[]  |  object x1362
+$[].amount  |  object x1362  |  present 1362/1362
+$[].amount.amount  |  str x1362  |  present 1362/1362  |  len 5-9  |  shapes: '99999.99' (608), '9999.99' (294), '-99999.99' (253), '-9999.99' (118) +5 more  |  range -29671.94..45669.19  |  many distinct values
+$[].amount.currency  |  str x1362  |  present 1362/1362  |  len 3-3  |  shapes: 'A' (1362)  |  values: EUR (1324), USD (38)
+$[].booking_date  |  str x1362  |  present 1362/1362  |  len 10-10  |  shapes: '9999-99-99' (1362)  |  many distinct values
+$[].counterparty_iban  |  str x1362  |  present 1362/1362  |  len 0-22  |  shapes: 'A99999999999999999999' (1324), '' (38)  |  many distinct values
+$[].counterparty_name  |  str x1362  |  present 1362/1362  |  len 8-31  |  shapes: 'Aa Aa A' (426), 'Aa Aa a.A.' (340), 'Aa Aa AaA' (274), 'Aa Aa AaA & Aa. A' (267) +1 more  |  many distinct values
+$[].currency  |  str x1362  |  present 1362/1362  |  len 3-3  |  shapes: 'A' (1362)  |  values: EUR (1324), USD (38)
+$[].decision_ids  |  array x51  |  present 51/1362  |  51 items
+$[].decision_ids[]  |  str x51  |  len 5-5  |  shapes: 'A9999' (51)  |  many distinct values
+$[].id  |  str x1362  |  present 1362/1362  |  len 8-8  |  shapes: 'A999999' (1362)  |  many distinct values
+$[].match  |  null x33, object x1329  |  present 1362/1362
+$[].match.account  |  str x30  |  present 30/1329  |  len 4-4  |  shapes: '9999' (30)  |  range 6855..6855  |  values: 6855 (30)
+$[].match.confidence  |  float x1329  |  present 1329/1329  |  range 0.82..1.0
+$[].match.decided_by  |  str x1329  |  present 1329/1329  |  len 4-15  |  shapes: 'a' (1163), 'a_a' (166)  |  values: fuzzy_reference (166), rule (1163)
+$[].match.invoices  |  array x1329  |  present 1329/1329  |  1318 items
+$[].match.invoices[]  |  str x1318  |  len 13-15  |  shapes: 'A-9999-99999' (938), 'A-A99999-99999' (380)  |  many distinct values
+$[].match.kind  |  str x1329  |  present 1329/1329  |  len 4-11  |  shapes: 'a' (1299), 'a_a' (30)  |  values: bank_fee (30), combined (19), full (1206), overpayment (18), partial (56)
+$[].reference  |  str x1362  |  present 1362/1362  |  len 8-29  |  shapes: 'A-9999-99999' (753), 'A-A99999-99999' (380), 'Aa A-9999-99999 a' (90), 'Aa' (55) +4 more  |  many distinct values
+$[].source  |  object x1362  |  present 1362/1362
+$[].source.file  |  str x1362  |  present 1362/1362  |  len 22-22  |  shapes: 'a_a.a' (1362)  |  values: bank_transactions.json (1362)
+$[].source.id  |  str x1362  |  present 1362/1362  |  len 8-8  |  shapes: 'A999999' (1362)  |  many distinct values
+$[].source.load  |  str x1362  |  present 1362/1362  |  len 7-7  |  shapes: 'a-99' (1362)  |  values: load-04 (1362)
+$[].value_date  |  str x1362  |  present 1362/1362  |  len 10-10  |  shapes: '9999-99-99' (1362)  |  many distinct values
+
+== ../agent-f-data/engine-output/decisions.json
+$  |  array x1  |  168 items
+$[]  |  object x168
+$[].amount_affected  |  null x4, object x164  |  present 168/168
+$[].amount_affected.amount  |  str x164  |  present 164/164  |  len 4-8  |  shapes: '99999.99' (54), '999.99' (33), '9999.99' (32), '9.99' (24) +1 more  |  range 0.01..24908.64  |  many distinct values
+$[].amount_affected.currency  |  str x164  |  present 164/164  |  len 3-3  |  shapes: 'A' (164)  |  values: EUR (164)
+$[].confidence  |  float x90  |  present 90/168  |  range 0.34..0.93
+$[].id  |  str x168  |  present 168/168  |  len 5-5  |  shapes: 'A9999' (168)  |  many distinct values
+$[].options  |  array x168  |  present 168/168  |  646 items
+$[].options[]  |  object x646
+$[].options[].effect  |  str x646  |  present 646/646  |  len 10-51  |  shapes: 'Aa a a a a a.' (495), 'Aa a a.' (43), 'Aa a a a a.' (24), 'Aa a 9.99 A a a.' (24) +10 more  |  many distinct values
+$[].options[].id  |  str x646  |  present 646/646  |  len 2-16  |  shapes: '9999' (445), 'a_a' (104), 'a_a_a' (50), 'a_a_a_a' (24) +2 more  |  range 6300..6837  |  many distinct values
+$[].options[].label  |  str x646  |  present 646/646  |  len 7-46  |  shapes: '9999 Aa' (178), '9999 Aa a Aa' (89), '9999 Aa- a Aa' (89), '9999 Aa a Aa-Aa' (89) +10 more  |  many distinct values
+$[].question  |  str x168  |  present 168/168  |  len 28-93  |  shapes: 'Aa a a a a a a a a?' (89), 'Aa a a a a a a?' (26), 'Aa a a, a a a?' (25), "Aa a a'a a a a a a a a A. Aa a a..." (24) +3 more  |  8 distinct values, hidden
+$[].references  |  array x168  |  present 168/168  |  187 items
+$[].references[]  |  object x187
+$[].references[].file  |  str x113  |  present 113/187  |  len 12-29  |  shapes: 'a.a' (111), 'a_a_9999-99-99.a' (2)  |  values: invoices.csv (111) [+1 hidden]
+$[].references[].invoice  |  str x131  |  present 131/187  |  len 13-15  |  shapes: 'A-A99999-99999' (97), 'A-9999-99999' (34)  |  many distinct values
+$[].references[].partner  |  str x5  |  present 5/187  |  len 6-6  |  shapes: 'A99999' (5)  |  5 distinct values, hidden
+$[].references[].row  |  int x113  |  present 113/187  |  range 12..1676
+$[].references[].transaction  |  str x51  |  present 51/187  |  len 8-8  |  shapes: 'A999999' (51)  |  many distinct values
+$[].status  |  str x168  |  present 168/168  |  len 4-4  |  shapes: 'a' (168)  |  values: open (168)
+$[].suggested_option  |  null x3, str x165  |  present 168/168  |  len 4-16  |  shapes: '9999' (89), 'a_a_a' (26), 'a_a' (25), 'a_a_a_a' (24) +1 more  |  range 6300..6837  |  values: 6300 (19), 6600 (18), 6825 (19), 6837 (33), keep_as_credit (18), leave_open (25), pick_credit_note (8), use_net_plus_vat (24) [+1 hidden]
+$[].title  |  str x168  |  present 168/168  |  len 33-84  |  shapes: "A-A99999-99999: 'Aa Aa' a a a a ..." (37), "A-A99999-99999: 'Aa + Aa' a a a ..." (27), "A-A99999-99999: 'Aa a Aa Aa' a a..." (25), 'Aa a 999.99 A a Aa Aa a a a' (24) +17 more  |  many distinct values
+$[].type  |  str x168  |  present 168/168  |  len 11-26  |  shapes: 'a_a' (147), 'a' (18), 'a_a_a' (3)  |  values: malformed_vat_id (2), missing_country (1), overpayment (18), rounding_difference (24), uncertain_classification (89), unexplained_refund (8), unmatched_receipt (25) [+1 hidden]
+$[].why_suggested  |  str x139  |  present 139/168  |  len 63-104  |  shapes: "Aa a a a a a a a; a a'a a a a a ..." (89), "Aa a a a 'Aa' a a a a a a a a." (25), 'Aa a A a a a A a; a a a a a.' (24), 'Aa a, A a, A a a-a a; a a a a a ...' (1)  |  4 distinct values, hidden
+
+== ../agent-f-data/engine-output/invoices.json
+$  |  array x1  |  1770 items
+$[]  |  object x1770
+$[].booked  |  object x1770  |  present 1770/1770
+$[].booked.gross  |  object x1770  |  present 1770/1770
+$[].booked.gross.amount  |  str x1770  |  present 1770/1770  |  len 5-9  |  shapes: '99999.99' (1146), '9999.99' (538), '999.99' (45), '-99999.99' (25) +3 more  |  range -29700.20..30541.14  |  many distinct values
+$[].booked.gross.currency  |  str x1770  |  present 1770/1770  |  len 3-3  |  shapes: 'A' (1770)  |  values: EUR (1770)
+$[].booked.net  |  object x1770  |  present 1770/1770
+$[].booked.net.amount  |  str x1770  |  present 1770/1770  |  len 5-9  |  shapes: '99999.99' (1065), '9999.99' (606), '999.99' (58), '-99999.99' (21) +3 more  |  range -24958.15..25664.82  |  many distinct values
+$[].booked.net.currency  |  str x1770  |  present 1770/1770  |  len 3-3  |  shapes: 'A' (1770)  |  values: EUR (1770)
+$[].booked.vat  |  object x1770  |  present 1770/1770
+$[].booked.vat.amount  |  str x1770  |  present 1770/1770  |  len 4-8  |  shapes: '9999.99' (1169), '999.99' (349), '9.99' (182), '99.99' (30) +4 more  |  range -4742.05..4876.32  |  many distinct values
+$[].booked.vat.currency  |  str x1770  |  present 1770/1770  |  len 3-3  |  shapes: 'A' (1770)  |  values: EUR (1770)
+$[].classification  |  object x1770  |  present 1770/1770
+$[].classification.account  |  str x1770  |  present 1770/1770  |  len 4-4  |  shapes: '9999' (1770)  |  range 4125..6837  |  many distinct values
+$[].classification.account_name  |  str x1770  |  present 1770/1770  |  len 5-46  |  shapes: 'Aa 99 % Aa' (919), 'Aa a Aa' (272), 'Aa 9 % Aa' (260), 'Aa' (198) +4 more  |  many distinct values
+$[].classification.confidence  |  float x1770  |  present 1770/1770  |  range 0.34..1.0
+$[].classification.decided_by  |  str x1770  |  present 1770/1770  |  len 4-5  |  shapes: 'a' (1770)  |  values: model (212), rule (1558)
+$[].classification.model_input  |  str x212  |  present 212/1770  |  len 66-66  |  shapes: 'a a a a a; a a, Aa a a' (212)  |  1 distinct values, hidden
+$[].classification.needs_review  |  bool x89  |  present 89/1770  |  values: true (89)
+$[].classification.rule  |  str x1558  |  present 1558/1770  |  len 24-58  |  shapes: 'Aa a, 99 % A' (873), 'Aa a, 9 % A' (260), 'A a a A a, a a: a-a a' (187), "Aa a 'Aa Aa'" (94) +4 more  |  many distinct values
+$[].date  |  str x1770  |  present 1770/1770  |  len 10-10  |  shapes: '9999-99-99' (1770)  |  many distinct values
+$[].decision_ids  |  array x1770  |  present 1770/1770  |  113 items
+$[].decision_ids[]  |  str x113  |  len 5-5  |  shapes: 'A9999' (113)  |  many distinct values
+$[].description  |  str x1770  |  present 1770/1770  |  len 15-30  |  shapes: 'Aa Aa' (892), 'Aa A' (333), 'Aa' (325), 'Aa a Aa' (68) +5 more  |  many distinct values
+$[].direction  |  str x1770  |  present 1770/1770  |  len 7-10  |  shapes: 'a' (1770)  |  values: payable (450), receivable (1320)
+$[].due_date  |  str x1770  |  present 1770/1770  |  len 10-10  |  shapes: '9999-99-99' (1770)  |  many distinct values
+$[].flags  |  array x1770  |  present 1770/1770  |  50 items
+$[].flags[]  |  str x50  |  len 25-34  |  shapes: 'a_a_a_a_a_a' (33), 'a_a_a_a' (17)  |  3 distinct values, hidden
+$[].fx  |  object x55  |  present 55/1770
+$[].fx.rate_date  |  str x55  |  present 55/55  |  len 10-10  |  shapes: '9999-99-99' (55)  |  many distinct values
+$[].fx.rate_usd_per_eur  |  str x55  |  present 55/55  |  len 6-6  |  shapes: '9.9999' (55)  |  range 1.0820..1.1408  |  many distinct values
+$[].fx.rule  |  str x55  |  present 55/55  |  len 91-91  |  shapes: 'A-a a a a a a a; a a a a a a a' (55)  |  1 distinct values, hidden
+$[].history  |  array x1770  |  present 1770/1770  |  1805 items
+$[].history[]  |  object x1805
+$[].history[].file  |  str x1805  |  present 1805/1805  |  len 12-29  |  shapes: 'a.a' (1708), 'a_a_9999-99-99.a' (97)  |  values: invoices.csv (1708) [+1 hidden]
+$[].history[].gross_in_export  |  object x1805  |  present 1805/1805
+$[].history[].gross_in_export.amount  |  str x1805  |  present 1805/1805  |  len 5-9  |  shapes: '99999.99' (1165), '9999.99' (553), '999.99' (44), '-99999.99' (26) +3 more  |  range -29700.20..30541.14  |  many distinct values
+$[].history[].gross_in_export.currency  |  str x1805  |  present 1805/1805  |  len 3-3  |  shapes: 'A' (1805)  |  values: EUR (1750), USD (55)
+$[].history[].load  |  str x1805  |  present 1805/1805  |  len 7-7  |  shapes: 'a-99' (1805)  |  values: load-01 (1708), load-02 (97)
+$[].history[].row  |  int x1805  |  present 1805/1805  |  range 2..1733
+$[].history[].status_in_export  |  str x1805  |  present 1805/1805  |  len 4-9  |  shapes: 'a' (1805)  |  values: corrected (17), open (1788)
+$[].id  |  str x1770  |  present 1770/1770  |  len 13-15  |  shapes: 'A-9999-99999' (1320), 'A-A99999-99999' (450)  |  many distinct values
+$[].original  |  object x1770  |  present 1770/1770
+$[].original.gross  |  object x1770  |  present 1770/1770
+$[].original.gross.amount  |  str x1770  |  present 1770/1770  |  len 5-9  |  shapes: '99999.99' (1147), '9999.99' (539), '999.99' (43), '-99999.99' (25) +3 more  |  range -29700.20..30541.14  |  many distinct values
+$[].original.gross.currency  |  str x1770  |  present 1770/1770  |  len 3-3  |  shapes: 'A' (1770)  |  values: EUR (1715), USD (55)
+$[].original.net  |  object x1770  |  present 1770/1770
+$[].original.net.amount  |  str x1770  |  present 1770/1770  |  len 5-9  |  shapes: '99999.99' (1066), '9999.99' (607), '999.99' (56), '-99999.99' (21) +3 more  |  range -24958.15..25664.82  |  many distinct values
+$[].original.net.currency  |  str x1770  |  present 1770/1770  |  len 3-3  |  shapes: 'A' (1770)  |  values: EUR (1715), USD (55)
+$[].original.vat  |  object x1770  |  present 1770/1770
+$[].original.vat.amount  |  str x1770  |  present 1770/1770  |  len 4-8  |  shapes: '9999.99' (1170), '999.99' (348), '9.99' (182), '99.99' (30) +4 more  |  range -4742.05..4876.32  |  many distinct values
+$[].original.vat.currency  |  str x1770  |  present 1770/1770  |  len 3-3  |  shapes: 'A' (1770)  |  values: EUR (1715), USD (55)
+$[].original.vat_rate_percent  |  int x1770  |  present 1770/1770  |  range 0..19
+$[].partner_id  |  str x1770  |  present 1770/1770  |  len 6-6  |  shapes: 'A99999' (1770)  |  many distinct values
+$[].partner_name  |  str x1770  |  present 1770/1770  |  len 14-31  |  shapes: 'Aa Aa A' (583), 'Aa Aa a.A.' (456), 'Aa Aa AaA' (372), 'Aa Aa AaA & Aa. A' (359)  |  many distinct values
+$[].payment  |  object x1770  |  present 1770/1770
+$[].payment.open  |  object x1770  |  present 1770/1770
+$[].payment.open.amount  |  str x1770  |  present 1770/1770  |  len 4-8  |  shapes: '9.99' (1262), '99999.99' (312), '9999.99' (177), '999.99' (19)  |  range 0.00..29732.86  |  many distinct values
+$[].payment.open.currency  |  str x1770  |  present 1770/1770  |  len 3-3  |  shapes: 'A' (1770)  |  values: EUR (1715), USD (55)
+$[].payment.paid  |  object x1770  |  present 1770/1770
+$[].payment.paid.amount  |  str x1770  |  present 1770/1770  |  len 4-8  |  shapes: '99999.99' (867), '9.99' (452), '9999.99' (425), '999.99' (25) +1 more  |  range 0.00..30541.14  |  many distinct values
+$[].payment.paid.currency  |  str x1770  |  present 1770/1770  |  len 3-3  |  shapes: 'A' (1770)  |  values: EUR (1715), USD (55)
+$[].payment.status  |  str x1770  |  present 1770/1770  |  len 4-14  |  shapes: 'a' (1674), 'a_a' (96)  |  values: open (64), open_credit (40), overdue (348), overpaid (22), paid (1240), partially_paid (56)
+$[].postings  |  array x1770  |  present 1770/1770  |  5123 items
+$[].postings[]  |  object x5123
+$[].postings[].account  |  str x5123  |  present 5123/5123  |  len 4-4  |  shapes: '9999' (5123)  |  range 1200..6837  |  many distinct values
+$[].postings[].credit  |  str x5123  |  present 5123/5123  |  len 4-9  |  shapes: '9.99' (2221), '9999.99' (1395), '99999.99' (1089), '999.99' (323) +5 more  |  range -24958.15..29732.86  |  many distinct values
+$[].postings[].debit  |  str x5123  |  present 5123/5123  |  len 4-9  |  shapes: '9.99' (2903), '99999.99' (1122), '9999.99' (918), '999.99' (129) +4 more  |  range -29700.20..30541.14  |  many distinct values
+$[].source  |  object x1770  |  present 1770/1770
+$[].source.file  |  str x1770  |  present 1770/1770  |  len 12-29  |  shapes: 'a.a' (1673), 'a_a_9999-99-99.a' (97)  |  values: invoices.csv (1673) [+1 hidden]
+$[].source.load  |  str x1770  |  present 1770/1770  |  len 7-7  |  shapes: 'a-99' (1770)  |  values: load-01 (1673), load-02 (97)
+$[].source.row  |  int x1770  |  present 1770/1770  |  range 2..1733
+$[].type  |  str x1770  |  present 1770/1770  |  len 7-11  |  shapes: 'a' (1730), 'a_a' (40)  |  values: credit_note (40), invoice (1730)
+
+== ../agent-f-data/engine-output/partners.json
+$  |  array x1  |  161 items
+$[]  |  object x161
+$[].city  |  null x16, str x145  |  present 161/161  |  len 3-8  |  shapes: 'Aa' (145)  |  10 distinct values, hidden
+$[].contact_person  |  str x161  |  present 161/161  |  len 8-15  |  shapes: 'Aa Aa' (161)  |  many distinct values
+$[].country  |  null x1, str x160  |  present 161/161  |  len 2-2  |  shapes: 'A' (160)  |  values: AT (7), DE (144), FR (4) [+3 hidden]
+$[].email  |  str x161  |  present 161/161  |  len 26-33  |  shapes: 'a@a-99.a' (90), 'a@a-999.a' (61), 'a@a-9.a' (10)  |  many distinct values
+$[].flags  |  array x161  |  present 161/161  |  5 items
+$[].flags[]  |  str x5  |  len 15-18  |  shapes: 'a_a' (3), 'a_a_a' (2)  |  values: malformed_vat_id (2), missing_country (1), possible_duplicate (2)
+$[].iban  |  str x161  |  present 161/161  |  len 22-22  |  shapes: 'A99999999999999999999' (161)  |  many distinct values
+$[].id  |  str x161  |  present 161/161  |  len 6-6  |  shapes: 'A99999' (161)  |  many distinct values
+$[].name  |  str x161  |  present 161/161  |  len 14-31  |  shapes: 'Aa Aa A' (51), 'Aa Aa a.A.' (40), 'Aa Aa AaA' (36), 'Aa Aa AaA & Aa. A' (34)  |  many distinct values
+$[].source  |  object x161  |  present 161/161
+$[].source.file  |  str x161  |  present 161/161  |  len 12-12  |  shapes: 'a.a' (161)  |  values: partners.csv (161)
+$[].source.load  |  str x161  |  present 161/161  |  len 7-7  |  shapes: 'a-99' (161)  |  values: load-01 (161)
+$[].source.row  |  int x161  |  present 161/161  |  range 2..162
+$[].type  |  str x161  |  present 161/161  |  len 8-8  |  shapes: 'a' (161)  |  values: customer (101), supplier (60)
+$[].vat_id  |  str x161  |  present 161/161  |  len 3-12  |  shapes: 'A999999999' (159), 'A99999' (1), 'a/a' (1)  |  many distinct values
+
+== ../agent-f-data/engine-output/summary.json
+$  |  object x1
+$.balance_check  |  object x1  |  present 1/1
+$.balance_check.balanced  |  bool x1  |  present 1/1  |  values: true (1)
+$.balance_check.credits_eur  |  str x1  |  present 1/1  |  len 11-11  |  shapes: '99999999.99' (1)  |  range 24929183.08..24929183.08  |  1 distinct values, hidden
+$.balance_check.debits_eur  |  str x1  |  present 1/1  |  len 11-11  |  shapes: '99999999.99' (1)  |  range 24929183.08..24929183.08  |  1 distinct values, hidden
+$.counts  |  object x1  |  present 1/1
+$.counts.bank_transactions_loaded  |  int x1  |  present 1/1
+$.counts.bank_transactions_matched  |  int x1  |  present 1/1
+$.counts.duplicate_rows_removed  |  int x1  |  present 1/1  |  range 72..72
+$.counts.invoice_rows_read  |  int x1  |  present 1/1  |  range 1877..1877
+$.counts.invoices_corrected_in_later_export  |  int x1  |  present 1/1  |  range 17..17
+$.counts.invoices_loaded  |  int x1  |  present 1/1  |  range 1770..1770
+$.counts.open_decisions  |  int x1  |  present 1/1  |  range 168..168
+$.counts.open_decisions_by_type  |  object x1  |  present 1/1
+$.counts.open_decisions_by_type.malformed_vat_id  |  int x1  |  present 1/1
+$.counts.open_decisions_by_type.missing_country  |  int x1  |  present 1/1  |  range 1..1
+$.counts.open_decisions_by_type.overpayment  |  int x1  |  present 1/1  |  range 18..18
+$.counts.open_decisions_by_type.possible_duplicate_partner  |  int x1  |  present 1/1  |  range 1..1
+$.counts.open_decisions_by_type.rounding_difference  |  int x1  |  present 1/1  |  range 24..24
+$.counts.open_decisions_by_type.uncertain_classification  |  int x1  |  present 1/1  |  range 89..89
+$.counts.open_decisions_by_type.unexplained_refund  |  int x1  |  present 1/1  |  range 8..8
+$.counts.open_decisions_by_type.unmatched_receipt  |  int x1  |  present 1/1  |  range 25..25
+$.counts.partners_loaded  |  int x1  |  present 1/1  |  range 161..161
+$.counts.rows_rejected  |  int x1  |  present 1/1  |  range 0..0
+$.customer  |  object x1  |  present 1/1
+$.customer.base_currency  |  str x1  |  present 1/1  |  len 3-3  |  shapes: 'A' (1)  |  values: EUR (1)
+$.customer.chart_of_accounts  |  str x1  |  present 1/1  |  len 5-5  |  shapes: 'A99' (1)  |  1 distinct values, hidden
+$.customer.migration_started  |  str x1  |  present 1/1  |  len 10-10  |  shapes: '9999-99-99' (1)  |  1 distinct values, hidden
+$.customer.name  |  str x1  |  present 1/1  |  len 24-24  |  shapes: 'Aa Aa AaA' (1)  |  1 distinct values, hidden
+$.customer.users  |  array x1  |  present 1/1  |  3 items
+$.customer.users[]  |  object x3
+$.customer.users[].can_see  |  str x3  |  present 3/3  |  len 8-28  |  shapes: 'a' (2), 'a a a; a-a' (1)  |  3 distinct values, hidden
+$.customer.users[].name  |  str x3  |  present 3/3  |  len 12-22  |  shapes: 'Aa a' (2), 'Aa a (a)' (1)  |  3 distinct values, hidden
+$.customer.users[].role  |  str x3  |  present 3/3  |  len 5-12  |  shapes: 'a_a' (2), 'a' (1)  |  values: finance_lead (1), owner (1), tax_advisor (1)
+$.loads  |  array x1  |  present 1/1  |  4 items
+$.loads[]  |  object x4
+$.loads[].error  |  str x1  |  present 1/4  |  len 98-98  |  shapes: 'Aa a a 999 a a a a. Aa a a; a a ...' (1)  |  1 distinct values, hidden
+$.loads[].failed_step  |  str x1  |  present 1/4  |  len 9-9  |  shapes: 'a' (1)  |  1 distinct values, hidden
+$.loads[].file  |  str x4  |  present 4/4  |  len 12-29  |  shapes: 'a_a.a' (2), 'a.a' (1), 'a_a_9999-99-99.a' (1)  |  3 distinct values, hidden
+$.loads[].finished_at  |  str x4  |  present 4/4  |  len 25-25  |  shapes: '9999-99-99A99:99:99+99:99' (4)  |  4 distinct values, hidden
+$.loads[].id  |  str x4  |  present 4/4  |  len 7-7  |  shapes: 'a-99' (4)  |  4 distinct values, hidden
+$.loads[].kind  |  str x4  |  present 4/4  |  len 12-14  |  shapes: 'a_a' (4)  |  values: bank_statement (2), delta_export (1), initial_export (1)
+$.loads[].retry_of  |  str x1  |  present 1/4  |  len 7-7  |  shapes: 'a-99' (1)  |  1 distinct values, hidden
+$.loads[].rows_processed_before_failure  |  int x1  |  present 1/4  |  range 811..811
+$.loads[].started_at  |  str x4  |  present 4/4  |  len 25-25  |  shapes: '9999-99-99A99:99:99+99:99' (4)  |  4 distinct values, hidden
+$.loads[].status  |  str x4  |  present 4/4  |  len 6-9  |  shapes: 'a' (4)  |  values: failed (1), succeeded (3)
+$.open_items_eur_only  |  object x1  |  present 1/1
+$.open_items_eur_only.note  |  str x1  |  present 1/1  |  len 75-75  |  shapes: 'A a a a a a a.a a a a a a.' (1)  |  1 distinct values, hidden
+$.open_items_eur_only.payables  |  str x1  |  present 1/1  |  len 9-9  |  shapes: '999999.99' (1)  |  range 999978.99..999978.99  |  1 distinct values, hidden
+$.open_items_eur_only.receivables  |  str x1  |  present 1/1  |  len 10-10  |  shapes: '9999999.99' (1)  |  range 5216558.36..5216558.36  |  1 distinct values, hidden
+$.totals_by_currency_original  |  object x1  |  present 1/1
+$.totals_by_currency_original.payable:invoice:EUR  |  str x1  |  present 1/1  |  len 10-10  |  shapes: '9999999.99' (1)  |  range 6680512.28..6680512.28  |  1 distinct values, hidden
+$.totals_by_currency_original.receivable:credit_note:EUR  |  str x1  |  present 1/1  |  len 10-10  |  shapes: '-999999.99' (1)  |  1 distinct values, hidden
+$.totals_by_currency_original.receivable:invoice:EUR  |  str x1  |  present 1/1  |  len 11-11  |  shapes: '99999999.99' (1)  |  range 18175010.30..18175010.30  |  1 distinct values, hidden
+$.totals_by_currency_original.receivable:invoice:USD  |  str x1  |  present 1/1  |  len 9-9  |  shapes: '999999.99' (1)  |  range 702576.69..702576.69  |  1 distinct values, hidden

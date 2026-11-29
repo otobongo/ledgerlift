@@ -1,0 +1,590 @@
+[
+  {
+    "id": "K00004",
+    "type": "customer",
+    "name": "Customer 004",
+    "country": "DE",
+    "vat_id": "DE000000004",
+    "iban": "DE25000000000000000004",
+    "email": "customer-004@example.com",
+    "contact_person": "Contact 004",
+    "city": "City 03",
+    "flags": [
+      "possible_duplicate"
+    ],
+    "source": {
+      "file": "partners.csv",
+      "row": 5,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "K00005",
+    "type": "customer",
+    "name": "Customer 005",
+    "country": "DE",
+    "vat_id": "DE000000005",
+    "iban": "DE95000000000000000005",
+    "email": "customer-005@example.com",
+    "contact_person": "Contact 005",
+    "city": "City 04",
+    "flags": [],
+    "source": {
+      "file": "partners.csv",
+      "row": 6,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "K00016",
+    "type": "customer",
+    "name": "Customer 016",
+    "country": "DE",
+    "vat_id": "DE000000016",
+    "iban": "DE89000000000000000016",
+    "email": "customer-016@example.com",
+    "contact_person": "Contact 015",
+    "city": "City 06",
+    "flags": [],
+    "source": {
+      "file": "partners.csv",
+      "row": 17,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "K00018",
+    "type": "customer",
+    "name": "Customer 018",
+    "country": null,
+    "vat_id": "DE000000018",
+    "iban": "DE35000000000000000018",
+    "email": "customer-018@example.com",
+    "contact_person": "Contact 017",
+    "city": "City 05",
+    "flags": [
+      "missing_country"
+    ],
+    "source": {
+      "file": "partners.csv",
+      "row": 19,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "K00020",
+    "type": "customer",
+    "name": "Customer 020",
+    "country": "AT",
+    "vat_id": "ATU000000020",
+    "iban": "DE78000000000000000020",
+    "email": "customer-020@example.com",
+    "contact_person": "Contact 019",
+    "city": null,
+    "flags": [],
+    "source": {
+      "file": "partners.csv",
+      "row": 21,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "K00028",
+    "type": "customer",
+    "name": "Customer 028",
+    "country": "DE",
+    "vat_id": "DE000000028",
+    "iban": "DE56000000000000000028",
+    "email": "customer-028@example.com",
+    "contact_person": "Contact 025",
+    "city": "City 08",
+    "flags": [],
+    "source": {
+      "file": "partners.csv",
+      "row": 29,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "K00029",
+    "type": "customer",
+    "name": "Customer 029",
+    "country": "AT",
+    "vat_id": "ATU000000029",
+    "iban": "DE29000000000000000029",
+    "email": "customer-029@example.com",
+    "contact_person": "Contact 026",
+    "city": null,
+    "flags": [],
+    "source": {
+      "file": "partners.csv",
+      "row": 30,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "K00038",
+    "type": "customer",
+    "name": "Customer 038",
+    "country": "DK",
+    "vat_id": "DK000000038",
+    "iban": "DE77000000000000000038",
+    "email": "customer-038@example.com",
+    "contact_person": "Contact 034",
+    "city": null,
+    "flags": [],
+    "source": {
+      "file": "partners.csv",
+      "row": 39,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "K00043",
+    "type": "customer",
+    "name": "Customer 043",
+    "country": "DE",
+    "vat_id": "DE00043",
+    "iban": "DE39000000000000000043",
+    "email": "customer-043@example.com",
+    "contact_person": "Contact 039",
+    "city": "City 04",
+    "flags": [
+      "malformed_vat_id"
+    ],
+    "source": {
+      "file": "partners.csv",
+      "row": 44,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "K00045",
+    "type": "customer",
+    "name": "Customer 045",
+    "country": "DE",
+    "vat_id": "DE000000045",
+    "iban": "DE82000000000000000045",
+    "email": "customer-045@example.com",
+    "contact_person": "Contact 041",
+    "city": "City 04",
+    "flags": [],
+    "source": {
+      "file": "partners.csv",
+      "row": 46,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "K00046",
+    "type": "customer",
+    "name": "Customer 046",
+    "country": "DE",
+    "vat_id": "DE000000046",
+    "iban": "DE55000000000000000046",
+    "email": "customer-046@example.com",
+    "contact_person": "Contact 042",
+    "city": "City 07",
+    "flags": [],
+    "source": {
+      "file": "partners.csv",
+      "row": 47,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "K00047",
+    "type": "customer",
+    "name": "Customer 047",
+    "country": "DE",
+    "vat_id": "DE000000047",
+    "iban": "DE28000000000000000047",
+    "email": "customer-047@example.com",
+    "contact_person": "Contact 003",
+    "city": "City 09",
+    "flags": [],
+    "source": {
+      "file": "partners.csv",
+      "row": 48,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "K00051",
+    "type": "customer",
+    "name": "Customer 050",
+    "country": "AT",
+    "vat_id": "ATU000000051",
+    "iban": "DE17000000000000000051",
+    "email": "customer-050@example.com",
+    "contact_person": "Contact 043",
+    "city": null,
+    "flags": [],
+    "source": {
+      "file": "partners.csv",
+      "row": 52,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "K00052",
+    "type": "customer",
+    "name": "Customer 051",
+    "country": "DE",
+    "vat_id": "DE000000052",
+    "iban": "DE87000000000000000052",
+    "email": "customer-051@example.com",
+    "contact_person": "Contact 044",
+    "city": "City 10",
+    "flags": [],
+    "source": {
+      "file": "partners.csv",
+      "row": 53,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "K00054",
+    "type": "customer",
+    "name": "Customer 010",
+    "country": "NL",
+    "vat_id": "NL000000054",
+    "iban": "DE33000000000000000054",
+    "email": "customer-010-2@example.com",
+    "contact_person": "Contact 002",
+    "city": null,
+    "flags": [],
+    "source": {
+      "file": "partners.csv",
+      "row": 55,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "K00057",
+    "type": "customer",
+    "name": "Customer 055",
+    "country": "DE",
+    "vat_id": "DE000000057",
+    "iban": "DE49000000000000000057",
+    "email": "customer-055@example.com",
+    "contact_person": "Contact 048",
+    "city": "City 05",
+    "flags": [],
+    "source": {
+      "file": "partners.csv",
+      "row": 58,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "K00059",
+    "type": "customer",
+    "name": "Customer 057",
+    "country": "FR",
+    "vat_id": "x/x",
+    "iban": "DE92000000000000000059",
+    "email": "customer-057@example.com",
+    "contact_person": "Contact 049",
+    "city": null,
+    "flags": [
+      "malformed_vat_id"
+    ],
+    "source": {
+      "file": "partners.csv",
+      "row": 60,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "K00060",
+    "type": "customer",
+    "name": "Customer 058",
+    "country": "PL",
+    "vat_id": "PL000000060",
+    "iban": "DE65000000000000000060",
+    "email": "customer-058@example.com",
+    "contact_person": "Contact 050",
+    "city": null,
+    "flags": [],
+    "source": {
+      "file": "partners.csv",
+      "row": 61,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "K00068",
+    "type": "customer",
+    "name": "Customer 065",
+    "country": "DE",
+    "vat_id": "DE000000068",
+    "iban": "DE43000000000000000068",
+    "email": "customer-065@example.com",
+    "contact_person": "Contact 055",
+    "city": "City 08",
+    "flags": [],
+    "source": {
+      "file": "partners.csv",
+      "row": 69,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "K00070",
+    "type": "customer",
+    "name": "Customer 067",
+    "country": "DE",
+    "vat_id": "DE000000070",
+    "iban": "DE86000000000000000070",
+    "email": "customer-067@example.com",
+    "contact_person": "Contact 057",
+    "city": "City 03",
+    "flags": [],
+    "source": {
+      "file": "partners.csv",
+      "row": 71,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "K00074",
+    "type": "customer",
+    "name": "Customer 071",
+    "country": "DE",
+    "vat_id": "DE000000074",
+    "iban": "DE75000000000000000074",
+    "email": "customer-071@example.com",
+    "contact_person": "Contact 055",
+    "city": "City 08",
+    "flags": [],
+    "source": {
+      "file": "partners.csv",
+      "row": 75,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "K00075",
+    "type": "customer",
+    "name": "Customer 072",
+    "country": "DE",
+    "vat_id": "DE000000075",
+    "iban": "DE48000000000000000075",
+    "email": "customer-072@example.com",
+    "contact_person": "Contact 060",
+    "city": "City 01",
+    "flags": [],
+    "source": {
+      "file": "partners.csv",
+      "row": 76,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "K00077",
+    "type": "customer",
+    "name": "Customer 074",
+    "country": "DE",
+    "vat_id": "DE000000077",
+    "iban": "DE91000000000000000077",
+    "email": "customer-074@example.com",
+    "contact_person": "Contact 021",
+    "city": "City 08",
+    "flags": [],
+    "source": {
+      "file": "partners.csv",
+      "row": 78,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "K00078",
+    "type": "customer",
+    "name": "Customer 075",
+    "country": "DE",
+    "vat_id": "DE000000078",
+    "iban": "DE64000000000000000078",
+    "email": "customer-075@example.com",
+    "contact_person": "Contact 061",
+    "city": "City 05",
+    "flags": [],
+    "source": {
+      "file": "partners.csv",
+      "row": 79,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "K00095",
+    "type": "customer",
+    "name": "Customer 090",
+    "country": "PL",
+    "vat_id": "PL000000095",
+    "iban": "DE90000000000000000095",
+    "email": "customer-090@example.com",
+    "contact_person": "Contact 069",
+    "city": null,
+    "flags": [],
+    "source": {
+      "file": "partners.csv",
+      "row": 96,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "K00097",
+    "type": "customer",
+    "name": "Customer 074",
+    "country": "AT",
+    "vat_id": "ATU000000097",
+    "iban": "DE36000000000000000097",
+    "email": "customer-074-2@example.com",
+    "contact_person": "Contact 071",
+    "city": null,
+    "flags": [],
+    "source": {
+      "file": "partners.csv",
+      "row": 98,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "K00161",
+    "type": "customer",
+    "name": "Customer 004",
+    "country": "DE",
+    "vat_id": "DE000000004",
+    "iban": "DE25000000000000000004",
+    "email": "customer-004@example.com",
+    "contact_person": "Contact 004",
+    "city": "City 03",
+    "flags": [
+      "possible_duplicate"
+    ],
+    "source": {
+      "file": "partners.csv",
+      "row": 162,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "L00102",
+    "type": "supplier",
+    "name": "Supplier 002",
+    "country": "DE",
+    "vat_id": "DE000000102",
+    "iban": "DE95000000000000000102",
+    "email": "supplier-002@example.org",
+    "contact_person": "Contact 063",
+    "city": "City 03",
+    "flags": [],
+    "source": {
+      "file": "partners.csv",
+      "row": 103,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "L00115",
+    "type": "supplier",
+    "name": "Supplier 011",
+    "country": "DE",
+    "vat_id": "DE000000115",
+    "iban": "DE35000000000000000115",
+    "email": "supplier-011@example.org",
+    "contact_person": "Contact 071",
+    "city": "City 09",
+    "flags": [],
+    "source": {
+      "file": "partners.csv",
+      "row": 116,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "L00122",
+    "type": "supplier",
+    "name": "Supplier 018",
+    "country": "DE",
+    "vat_id": "DE000000122",
+    "iban": "DE40000000000000000122",
+    "email": "supplier-018@example.org",
+    "contact_person": "Contact 081",
+    "city": "City 02",
+    "flags": [],
+    "source": {
+      "file": "partners.csv",
+      "row": 123,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "L00130",
+    "type": "supplier",
+    "name": "Customer 009",
+    "country": "DE",
+    "vat_id": "DE000000130",
+    "iban": "DE18000000000000000130",
+    "email": "customer-009@example.org",
+    "contact_person": "Contact 085",
+    "city": "City 04",
+    "flags": [],
+    "source": {
+      "file": "partners.csv",
+      "row": 131,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "L00131",
+    "type": "supplier",
+    "name": "Customer 030",
+    "country": "DE",
+    "vat_id": "DE000000131",
+    "iban": "DE88000000000000000131",
+    "email": "customer-030@example.org",
+    "contact_person": "Contact 086",
+    "city": "City 07",
+    "flags": [],
+    "source": {
+      "file": "partners.csv",
+      "row": 132,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "L00136",
+    "type": "supplier",
+    "name": "Supplier 029",
+    "country": "DE",
+    "vat_id": "DE000000136",
+    "iban": "DE50000000000000000136",
+    "email": "supplier-029@example.org",
+    "contact_person": "Contact 088",
+    "city": "City 04",
+    "flags": [],
+    "source": {
+      "file": "partners.csv",
+      "row": 137,
+      "load": "load-01"
+    }
+  },
+  {
+    "id": "L00158",
+    "type": "supplier",
+    "name": "Supplier 049",
+    "country": "DE",
+    "vat_id": "DE000000158",
+    "iban": "DE38000000000000000158",
+    "email": "supplier-049@example.org",
+    "contact_person": "Contact 096",
+    "city": "City 02",
+    "flags": [],
+    "source": {
+      "file": "partners.csv",
+      "row": 159,
+      "load": "load-01"
+    }
+  }
+]

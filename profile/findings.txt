@@ -1,0 +1,366 @@
+== Expected values ==
+[expected.e1] Invoice rows read: expected 1,877 | summary 1,877 | recount 1,877 (history entries + summary duplicate_rows_removed + rows_rejected) | MATCH
+[expected.e2] Duplicate rows removed: expected 72 | summary 72 | recount not possible | MATCH
+[expected.e2] Duplicate rows removed, listed anywhere: not in data: removed rows are only counted in summary.json
+[expected.e3] Invoices loaded: expected 1,770 | summary 1,770 | recount 1,770 (records in invoices.json) | MATCH
+[expected.e3] Gap rows read - duplicates - rejected - loaded: 35 (see summary.q2 for the explanation)
+[expected.e4] Invoices corrected in later export: expected 17 | summary 17 | recount 17 (invoices with a history entry status_in_export = corrected) | MATCH
+[expected.e5] Partners loaded: expected 161 | summary 161 | recount 161 (records in partners.json) | MATCH
+[expected.e6] Bank transactions loaded: expected 1,362 | summary 1,362 | recount 1,362 (records in bank_transactions.json) | MATCH
+[expected.e6] Bank transactions matched: expected 1,329 | summary 1,329 | recount 1,329 (transactions whose match is an object) | MATCH
+[expected.e6] Bank transactions unmatched: expected 33 | summary n/a | recount 33 (transactions whose match is not an object) | MATCH
+[expected.e7] Rows rejected: expected 0 | summary 0 | recount not possible | MATCH
+[expected.e8] Open decisions: expected 168 | summary 168 | recount 168 (decisions with status = open) | MATCH
+[expected.e8] Decisions in file, any status: 168; statuses open 168
+[expected.e9] Decisions of type uncertain_classification: expected 89 | summary 89 | recount 89 (decisions.json records of this type) | MATCH
+[expected.e9] Decisions of type unmatched_receipt: expected 25 | summary 25 | recount 25 (decisions.json records of this type) | MATCH
+[expected.e9] Decisions of type rounding_difference: expected 24 | summary 24 | recount 24 (decisions.json records of this type) | MATCH
+[expected.e9] Decisions of type overpayment: expected 18 | summary 18 | recount 18 (decisions.json records of this type) | MATCH
+[expected.e9] Decisions of type unexplained_refund: expected 8 | summary 8 | recount 8 (decisions.json records of this type) | MATCH
+[expected.e9] Decisions of type malformed_vat_id: expected 2 | summary 2 | recount 2 (decisions.json records of this type) | MATCH
+[expected.e9] Decisions of type missing_country: expected 1 | summary 1 | recount 1 (decisions.json records of this type) | MATCH
+[expected.e9] Decisions of type possible_duplicate_partner: expected 1 | summary 1 | recount 1 (decisions.json records of this type) | MATCH
+[expected.e9] Decision types not in the checklist: 0
+[expected.e10] Balance check debits EUR: expected 24,929,183.08 | summary 24,929,183.08 | recount 24,929,183.08 (sum of all postings[].debit) | MATCH
+[expected.e10] Balance check credits EUR: expected 24,929,183.08 | summary 24,929,183.08 | recount 24,929,183.08 (sum of all postings[].credit) | MATCH
+[expected.e10] Balance check balanced flag: true
+[expected.e11] Open receivables EUR only: expected 5,216,558.36 | summary 5,216,558.36 | recount 5,777,498.69 (sum of payment.open in EUR, direction receivable, all types and statuses) | MISMATCH
+[expected.e11] Open payables EUR only: expected 999,978.99 | summary 999,978.99 | recount 999,978.99 (sum of payment.open in EUR, direction payable, all types and statuses) | MATCH
+[expected.e11] Variants of the recount: see extra.n6 (open items by direction, type, status and currency)
+[expected.e12] load-03 status / failed_step / rows before failure: failed / reconcile / 811 | expected failed / reconcile / 811 | MATCH
+[expected.e12] load-04 retry_of / status: load-03 / succeeded | expected load-03 / succeeded | MATCH
+[expected.e12] Records or history entries from load-03 (nothing booked): 0 | expected 0 | MATCH
+[expected.unexpected] none: 0
+
+== summary.json ==
+[summary.q1] Balance check fields: balanced (bool), credits_eur (str), debits_eur (str)
+[summary.q1] Balance check as stated: balanced true, debits_eur 24,929,183.08, credits_eur 24,929,183.08
+[summary.q1] Recount over all invoice postings (signed): 5,123 lines, debits 24,929,183.08, credits 24,929,183.08, equal yes
+[summary.q1] Recount over all invoice postings (absolute values): debits 26,051,063.74, credits 26,051,063.74
+[summary.q1] Stated totals equal signed recount: debits yes, credits yes
+[summary.q1] Stated totals equal absolute recount: debits no, credits no
+[summary.q1] Posting lines: negative debit / negative credit / both sides non-zero / both zero: 40 / 74 / 0 / 0
+[summary.q1] Rule: the check is read as: sum of every postings[].debit vs every postings[].credit across invoices.json; bank fees and bank postings are not in any postings list
+[summary.q2] Rows read - duplicates removed - rejected: 1,805
+[summary.q2] Invoices loaded (summary) / records in invoices.json: 1,770 / 1,770
+[summary.q2] Gap (rows after de-duplication - invoices loaded): 35
+[summary.q2] History entries / extra versions (entries beyond one per invoice): 1,805 / 35
+[summary.q2] Rows after de-duplication equal history entries: yes
+[summary.q2] Gap equals extra versions: yes
+[summary.q2] Invoices with more than one history version: 35
+[summary.q2] Multi-version invoices by corrected flag: with a corrected entry 17, without a corrected entry 18
+[summary.q2] Multi-version invoices by load sequence: load-01>load-01 18, load-01>load-02 17
+[summary.q2] Summary invoices_corrected_in_later_export: 17
+[summary.q2] History rows in file 'invoices.csv': 1708 entries, 1708 distinct rows, min row 2, max row 1733, unused row numbers between 2 and max 24
+[summary.q2] History rows in file 'invoices_delta_2026-10-31.csv': 97 entries, 97 distinct rows, min row 4, max row 146, unused row numbers between 2 and max 48
+[summary.q2] Decision (file,row) references to rows no history entry uses: 0 of 113
+[summary.q2] Rule: the gap is explained if it equals the extra history versions (re-exported invoices kept as one record)
+[summary.q3] Users: 3
+[summary.q3] Fields on user objects: can_see 3, name 3, role 3
+[summary.q3] Role finance_lead: can_see 'everything'
+[summary.q3] Role owner: can_see 'overview'
+[summary.q3] Role tax_advisor: can_see 'books and lineage; read-only'
+[summary.q3] Users without a role / without can_see: 0 / 0
+[summary.x1] Loads: 4
+[summary.x1] Load load-01: kind=initial_export; file=invoices.csv; status=succeeded; started_at=2026-10-01T09:12:04+02:00; finished_at=2026-10-01T09:14:51+02:00
+[summary.x1] Load load-02: kind=delta_export; file=invoices_delta_2026-10-31.csv; status=succeeded; started_at=2026-10-31T18:02:40+01:00; finished_at=2026-10-31T18:03:12+01:00
+[summary.x1] Load load-03: kind=bank_statement; file=bank_transactions.json; status=failed; failed_step=reconcile; error=Timed out after 600 s while matching payments. Nothing was booked; the load can be retried safely.; rows_processed_before_failure=811; started_at=2026-11-03T07:30:00+01:00; finished_at=2026-11-03T07:41:18+01:00
+[summary.x1] Load load-04: kind=bank_statement; file=bank_transactions.json; status=succeeded; retry_of=load-03; started_at=2026-11-03T08:05:11+01:00; finished_at=2026-11-03T08:06:02+01:00
+[summary.x2] Total original gross payable:invoice:EUR: summary 6,680,512.28 | recount 6,680,512.28 | MATCH
+[summary.x2] Total original gross receivable:credit_note:EUR: summary -560,940.33 | recount -560,940.33 | MATCH
+[summary.x2] Total original gross receivable:invoice:EUR: summary 18,175,010.30 | recount 18,175,010.30 | MATCH
+[summary.x2] Total original gross receivable:invoice:USD: summary 702,576.69 | recount 702,576.69 | MATCH
+[summary.x2] Rule: recount = sum of original.gross.amount grouped by direction:type:currency
+[summary.x3] Customer fields: base_currency, chart_of_accounts, migration_started, name, users
+[summary.x3] Base currency / chart of accounts / migration started: EUR / SKR04 / 2026-10-01
+[summary.x3] Top-level summary fields: balance_check, counts, customer, loads, open_items_eur_only, totals_by_currency_original
+[summary.x3] Count fields: bank_transactions_loaded=1362, bank_transactions_matched=1329, duplicate_rows_removed=72, invoice_rows_read=1877, invoices_corrected_in_later_export=17, invoices_loaded=1770, open_decisions=168, partners_loaded=161, rows_rejected=0
+[summary.x4] Open items EUR only: note: 'USD items are listed separately in invoices.json and are not included here.'
+[summary.x4] Open items EUR only: receivables / payables: 5,216,558.36 / 999,978.99
+[summary.unexpected] none: 0
+
+== decisions.json ==
+[decisions.q1] Decisions: 168
+[decisions.q1] Fields and how many decisions carry them: amount_affected 168, confidence 90, id 168, options 168, question 168, references 168, status 168, suggested_option 168, title 168, type 168, why_suggested 139
+[decisions.q1] Has type: 168 of 168, on every item yes
+[decisions.q1] Has options (non-empty list): 168 of 168, on every item yes
+[decisions.q1] Has suggested_option (not null): 165 of 168, on every item no
+[decisions.q1] Has why_suggested (not null): 139 of 168, on every item no
+[decisions.q1] Has amount_affected (amount + currency): 164 of 168, on every item no
+[decisions.q1] Has references (non-empty list): 168 of 168, on every item yes
+[decisions.q1] Has confidence (number): 90 of 168, on every item no
+[decisions.q1] Options per decision: min 2, max 5; distribution 2 36, 3 43, 5 89
+[decisions.q1] Option fields: effect 646, id 646, label 646
+[decisions.q1] Suggested option not among the decision's option ids: 0
+[decisions.q2] With a suggestion: 165
+[decisions.q2] With a suggestion but no why_suggested: 26
+[decisions.q2] With an amount: 164
+[decisions.q2] Total amount affected per currency (count): EUR 1,089,096.15 (164)
+[decisions.q2] Type uncertain_classification: 89 items, suggestion 89, why_suggested 89, suggestion without why 0, confidence 89, amount 89, sum EUR 1,072,073.53 (89)
+[decisions.q2] Type unmatched_receipt: 25 items, suggestion 25, why_suggested 25, suggestion without why 0, confidence 0, amount 25, sum EUR 14,457.20 (25)
+[decisions.q2] Type rounding_difference: 24 items, suggestion 24, why_suggested 24, suggestion without why 0, confidence 0, amount 24, sum EUR 0.24 (24)
+[decisions.q2] Type overpayment: 18 items, suggestion 18, why_suggested 0, suggestion without why 18, confidence 0, amount 18, sum EUR 180.01 (18)
+[decisions.q2] Type unexplained_refund: 8 items, suggestion 8, why_suggested 0, suggestion without why 8, confidence 0, amount 8, sum EUR 2,385.17 (8)
+[decisions.q2] Type malformed_vat_id: 2 items, suggestion 0, why_suggested 0, suggestion without why 0, confidence 0, amount 0, sum none
+[decisions.q2] Type possible_duplicate_partner: 1 items, suggestion 1, why_suggested 1, suggestion without why 0, confidence 1, amount 0, sum none
+[decisions.q2] Type missing_country: 1 items, suggestion 0, why_suggested 0, suggestion without why 0, confidence 0, amount 0, sum none
+[decisions.q2] Suggested option by type: malformed_vat_id->null 2, missing_country->null 1, overpayment->keep_as_credit 18, possible_duplicate_partner->merge 1, rounding_difference->use_net_plus_vat 24, uncertain_classification->6300 19, uncertain_classification->6600 18, uncertain_classification->6825 19, uncertain_classification->6837 33, unexplained_refund->pick_credit_note 8, unmatched_receipt->leave_open 25
+[decisions.q2] Decision confidence (bands <0.5, 0.5-<0.8, 0.8-<0.9, 0.9-<1.0, =1.0): <0.5 51, 0.5-0.8 38, 0.9-1.0 excl. 1
+[decisions.q2] Types carrying a confidence: possible_duplicate_partner 1, uncertain_classification 89
+[decisions.q3] Reference fields that could point at another decision: none
+[decisions.q3] Values inside a decision equal to another decision's id: 0
+[decisions.q3] Invoices linked to more than one decision: 4; decisions involved 8; type combinations overpayment + rounding_difference 1, rounding_difference + uncertain_classification 3
+[decisions.q3] Transactions linked to more than one decision: 0; decisions involved 0; type combinations none
+[decisions.q3] Decisions with no partner reachable: 33
+[decisions.q3] Partners with at least one decision: 47
+[decisions.q3] Decisions per partner (decisions: partners): 1 31, 12 3, 14 1, 2 4, 3 2, 4 1, 6 2, 8 2, 9 1
+[decisions.q3] Partners with more than one decision / decisions involved: 16 / 105
+[decisions.q3] Partners whose decisions span more than one type: 7
+[decisions.q3] Rule: partner of a decision = referenced partner, partner_id of linked invoices, and partner_id of invoices matched to linked transactions
+[decisions.q4] VAT accounts (asset/liability whose name mentions a tax word): 1406, 3801, 3806
+[decisions.q4] Accounts whose name carries a VAT percentage: 1406, 3801, 3806, 4300, 4400, 5400
+[decisions.q4] Rule R1: an option id, option effect or suggested option mentions VAT/USt/MwSt/Steuer/tax (mentions of a VAT ID do not count): 25; by type missing_country 1, rounding_difference 24
+[decisions.q4] Rule R2: an option is a VAT account: 0; by type none
+[decisions.q4] Rule R3: option accounts carry different VAT percentages in their names: 0; by type none
+[decisions.q4] Rule R4: option accounts have different account types (changes account class, not VAT by itself): 0; by type none
+[decisions.q4] Could change a VAT amount or VAT account (R1 or R2 or R3): 25; by type missing_country 1, rounding_difference 24; amount EUR 0.24 (24)
+[decisions.q4] uncertain_classification: linked invoices by VAT rate percent: 19 89
+[decisions.q4] uncertain_classification: linked invoices by direction: payable 89
+[decisions.q4] uncertain_classification: option accounts by account type: expense 445
+[decisions.q5] Rule: amounts ranked by absolute value per currency; share = top-N sum / currency total
+[decisions.q5] EUR items / total: 164 / 1,089,096.15
+[decisions.q5] EUR top 5 carry: 121,784.80 = 11.2%
+[decisions.q5] EUR top 10 carry: 234,445.32 = 21.5%
+[decisions.q5] EUR top 20 carry: 429,311.42 = 39.4%
+[decisions.q5] EUR items needed to reach 50%: 27 of 164
+[decisions.q5] EUR items needed to reach 80%: 51 of 164
+[decisions.q5] EUR items needed to reach 90%: 64 of 164
+[decisions.q5] EUR by amount band: <10 24 (0.24), 10-<100 21 (380.35), 100-<1k 33 (17,906.40), 1k-<10k 32 (163,645.06), >=10k 54 (907,164.10)
+[decisions.q5] EUR types among the top 20: uncertain_classification 20
+[decisions.q5] EUR type overpayment: 18 items, min 10.00, median 10.00, max 10.01, sum 180.01
+[decisions.q5] EUR type rounding_difference: 24 items, min 0.01, median 0.01, max 0.01, sum 0.24
+[decisions.q5] EUR type uncertain_classification: 89 items, min 100.37, median 12,032.02, max 24,908.64, sum 1,072,073.53
+[decisions.q5] EUR type unexplained_refund: 8 items, min 57.16, median 380.94, max 474.85, sum 2,385.17
+[decisions.q5] EUR type unmatched_receipt: 25 items, min 61.68, median 640.09, max 867.19, sum 14,457.20
+[decisions.q6] References: 187
+[decisions.q6] Reference field combinations: file+invoice+row 113, invoice 18, partner 5, transaction 51
+[decisions.q6] Referenced files: 'invoices.csv' 111, 'invoices_delta_2026-10-31.csv' 2
+[decisions.q6] invoice references -> invoices.json id: 131 of 131 resolve, 0 do not
+[decisions.q6] transaction references -> bank_transactions.json id: 51 of 51 resolve, 0 do not
+[decisions.q6] partner references -> partners.json id: 5 of 5 resolve, 0 do not
+[decisions.q6] (file,row) references -> invoice source / older history version / nothing: 113 / 0 / 0
+[decisions.q6] References with invoice and (file,row) that point at the same invoice: 113 of 113
+[decisions.q6] Decisions with no reference: 0
+[decisions.q6] invoices[].decision_ids -> decisions.json id: 113 of 113 resolve
+[decisions.q6] bank_transactions[].decision_ids -> decisions.json id: 51 of 51 resolve
+[decisions.q6] decision->invoice links vs invoice->decision links: decision side 131, invoice side 113, both 113, only decision side 18, only invoice side 0, same set no
+[decisions.q6] decision->transaction links vs transaction->decision links: decision side 51, transaction side 51, both 51, only decision side 0, only transaction side 0, same set yes
+[decisions.unexpected] none: 0
+
+== invoices.json ==
+[invoices.q1] Invoices: 1770
+[invoices.q1] By id prefix / type / direction: prefix ER / invoice / payable: original gross per currency (count) EUR 6,680,512.28 (450)
+[invoices.q1] By id prefix / type / direction: prefix RE / credit_note / receivable: original gross per currency (count) EUR -560,940.33 (40)
+[invoices.q1] By id prefix / type / direction: prefix RE / invoice / receivable: original gross per currency (count) EUR 18,175,010.30 (1225); USD 702,576.69 (55)
+[invoices.q1] By type: credit_note 40, invoice 1730
+[invoices.q1] By original currency: EUR 1715, USD 55
+[invoices.q1] By booked currency: EUR 1770
+[invoices.q1] By direction and original currency: payable:EUR 450, receivable:EUR 1265, receivable:USD 55
+[invoices.q2] classification.decided_by: model 212, rule 1558
+[invoices.q2] Classification fields when decided_by = model: account 212, account_name 212, confidence 212, decided_by 212, model_input 212, needs_review 89
+[invoices.q2] Classification fields when decided_by = rule: account 1558, account_name 1558, confidence 1558, decided_by 1558, rule 1558
+[invoices.q2] Name or role on person-decided classifications: not in data: no classification has decided_by = person
+[invoices.q2] decided_by anywhere in the record files (path value count): bank_transactions.match.decided_by fuzzy_reference 166, bank_transactions.match.decided_by rule 1163, invoices.classification.decided_by model 212, invoices.classification.decided_by rule 1558
+[invoices.q3] decided_by model by confidence (bands <0.5, 0.5-<0.8, 0.8-<0.9, 0.9-<1.0, =1.0): <0.5 51, 0.5-0.8 38, 0.8-0.9 35, 0.9-1.0 excl. 88
+[invoices.q3] decided_by model flagged needs_review by band: <0.5 51, 0.5-0.8 38
+[invoices.q3] decided_by rule by confidence (bands <0.5, 0.5-<0.8, 0.8-<0.9, 0.9-<1.0, =1.0): =1.0 1558
+[invoices.q3] decided_by rule flagged needs_review by band: none
+[invoices.q3] Confidence overall: min 0.34, max 1.0
+[invoices.q3] Below 0.80: 89
+[invoices.q3] Below 0.80 vs invoices linked to an uncertain_classification decision: below 0.80 89, classification decisions 89, both 89, only below 0.80 0, only classification decisions 0, same set yes
+[invoices.q3] Below 0.80 vs invoices linked to any decision: below 0.80 89, any decision 127, both 89, only below 0.80 0, only any decision 38, same set no
+[invoices.q3] Below 0.80 vs needs_review = true: below 0.80 89, needs_review 89, both 89, only below 0.80 0, only needs_review 0, same set yes
+[invoices.q3] Model-decided and not flagged for review: 123
+[invoices.q4] Invoices by number of history versions: 1 1735, 2 35
+[invoices.q4] Fields on history entries: file 1805, gross_in_export 1805, load 1805, row 1805, status_in_export 1805
+[invoices.q4] VAT change between versions: not in data: history entries carry no VAT or net field, only gross_in_export
+[invoices.q4] Invoices with more than one version: 35
+[invoices.q4] What changed between consecutive versions (invoices): gross amount + status_in_export 17, nothing but file/row/load 18
+[invoices.q4] Status sequence across versions (invoices): corrected>open 6, open>corrected 11, open>open 18
+[invoices.q4] Gross amount changes: up / down / net change per currency: 6 / 11 / EUR -7,844.04 (17)
+[invoices.q4] Latest version's gross equals original.gross / differs: 28 / 7
+[invoices.q4] source equals the latest history entry (load and row): 1764 of 1770
+[invoices.q4] Invoice flags: corrected_in_later_export 17, fx_rate_from_previous_business_day 9, gross_differs_from_net_plus_vat 24
+[invoices.q4] Invoice flags on multi-version invoices: corrected_in_later_export 17, gross_differs_from_net_plus_vat 1
+[invoices.q5] Failed load ids checked: load-03
+[invoices.q5] invoices: records 1770; source fields present: file 1770, load 1770, row 1770
+[invoices.q5] invoices: records by source.load: load-01 1673, load-02 97
+[invoices.q5] invoices: source or history pointing at a failed load: 0 / 0
+[invoices.q5] bank_transactions: records 1362; source fields present: file 1362, id 1362, load 1362
+[invoices.q5] bank_transactions: records by source.load: load-04 1362
+[invoices.q5] bank_transactions: source or history pointing at a failed load: 0 / 0
+[invoices.q5] partners: records 161; source fields present: file 161, load 161, row 161
+[invoices.q5] partners: records by source.load: load-01 161
+[invoices.q5] partners: source or history pointing at a failed load: 0 / 0
+[invoices.q5] invoices: history entries by load: load-01 1708, load-02 97
+[invoices.q5] invoices: records by source.file: 'invoices.csv' 1673, 'invoices_delta_2026-10-31.csv' 97
+[invoices.q6] Non-EUR invoices by currency: USD 55
+[invoices.q6] Non-EUR invoices with an fx block / EUR invoices with an fx block: 55 of 55 / 0
+[invoices.q6] fx fields: rate_date 55, rate_usd_per_eur 55, rule 55
+[invoices.q6] fx.rate_usd_per_eur: min 1.0820, max 1.1408 (55 numeric)
+[invoices.q6] fx.rate_date vs invoice date: rate_date = invoice date 46, rate_date before invoice date (1 d) 6, rate_date before invoice date (2 d) 3
+[invoices.q6] fx.rule text (count): 'ECB-style reference rate of the invoice date; previous business day when none was published' (55)
+[invoices.q6] Booked EUR = original / rate within 0.01 (gross, net, vat lines): 165 yes, 0 no, largest difference 0.00
+[invoices.q7] Credit notes: 40
+[invoices.q7] Fields only credit notes carry: none
+[invoices.q7] Credit notes with a field holding another invoice's id: 0
+[invoices.q7] Credit notes whose description names an existing invoice / of those same partner: 0 / 0
+[invoices.q7] Credit notes by direction / payment.status: receivable 40 / open_credit 40
+[invoices.q7] Credit notes by sign of original gross: negative 40
+[invoices.q7] Rule: a reference is a non-id field equal to another invoice id, or an invoice id inside the description (searched, never printed)
+[invoices.q8] Invoices whose postings balance / do not / have no postings: 1770 / 0 / 0
+[invoices.q8] Sum of absolute imbalances EUR: 0.00
+[invoices.q8] Posting lines per invoice (lines: invoices): 2 187, 3 1583
+[invoices.q8] Negative lines for payable:invoice: debit 0, credit 0
+[invoices.q8] Negative lines for receivable:credit_note: debit 40, credit 74
+[invoices.q8] Negative lines for receivable:invoice: debit 0, credit 0
+[invoices.q8] booked.gross equals total debit or total credit / does not: 1770 / 0
+[invoices.q8] Posting lines by account and side: 1200:debit 1320, 1406:debit 450, 3300:credit 450, 3801:credit 260, 3806:credit 873, 4125:credit 187, 4300:credit 260, 4400:credit 873, 5400:debit 46, 6300:debit 19, 6310:debit 15, 6320:debit 14, 6520:debit 25, 6530:debit 13, 6600:debit 41, 6640:debit 63, 6805:debit 24, 6815:debit 55, 6825:debit 41, 6827:debit 9, 6835:debit 52, 6837:debit 33
+[invoices.unexpected] none: 0
+
+== bank_transactions.json ==
+[bank.q1] Unmatched transactions: 33
+[bank.q1] Unmatched money in (amount > 0) per currency (count): EUR 14,457.20 (25)
+[bank.q1] Unmatched money out (amount <= 0) per currency (count): EUR -2,385.17 (8)
+[bank.q1] Unmatched with a decision id: 33 of 33
+[bank.q1] Decision types on unmatched transactions: unexplained_refund 8, unmatched_receipt 25
+[bank.q1] Unmatched vs transactions of unmatched_receipt + unexplained_refund decisions: unmatched 33, decision 33, both 33, only unmatched 0, only decision 0, same set yes
+[bank.q1] Matched transactions carrying a decision id: 18
+[bank.q1] All transactions in / out per currency (count): in EUR 12,977,434.88 (906); USD 474,105.10 (38) | out EUR -5,683,291.52 (418)
+[bank.q1] Transactions with an empty counterparty IBAN, by currency: EUR 38
+[bank.q2] Matches below 0.80: 0
+[bank.q2] Below 0.80 in / out per currency (count): in none | out none
+[bank.q2] Match confidence overall: min 0.82, max 1.0
+[bank.q2] decided_by/kind fuzzy_reference/combined (bands <0.5, 0.5-<0.8, 0.8-<0.9, 0.9-<1.0, =1.0): 0.8-0.9 10, 0.9-1.0 excl. 9
+[bank.q2] decided_by/kind fuzzy_reference/full (bands <0.5, 0.5-<0.8, 0.8-<0.9, 0.9-<1.0, =1.0): 0.8-0.9 72, 0.9-1.0 excl. 63
+[bank.q2] decided_by/kind fuzzy_reference/overpayment (bands <0.5, 0.5-<0.8, 0.8-<0.9, 0.9-<1.0, =1.0): 0.8-0.9 3, 0.9-1.0 excl. 1
+[bank.q2] decided_by/kind fuzzy_reference/partial (bands <0.5, 0.5-<0.8, 0.8-<0.9, 0.9-<1.0, =1.0): 0.8-0.9 3, 0.9-1.0 excl. 5
+[bank.q2] decided_by/kind rule/bank_fee (bands <0.5, 0.5-<0.8, 0.8-<0.9, 0.9-<1.0, =1.0): =1.0 30
+[bank.q2] decided_by/kind rule/full (bands <0.5, 0.5-<0.8, 0.8-<0.9, 0.9-<1.0, =1.0): =1.0 1071
+[bank.q2] decided_by/kind rule/overpayment (bands <0.5, 0.5-<0.8, 0.8-<0.9, 0.9-<1.0, =1.0): =1.0 14
+[bank.q2] decided_by/kind rule/partial (bands <0.5, 0.5-<0.8, 0.8-<0.9, 0.9-<1.0, =1.0): =1.0 48
+[bank.q3] Fields on match objects: account 30, confidence 1329, decided_by 1329, invoices 1329, kind 1329
+[bank.q3] Fields on transactions: amount 1362, booking_date 1362, counterparty_iban 1362, counterparty_name 1362, currency 1362, decision_ids 51, id 1362, match 1362, reference 1362, source 1362, value_date 1362
+[bank.q3] Runner-up match: not in data: no runner-up, candidate or alternative field on transactions or matches
+[bank.q3] decided_by fuzzy_reference: transaction reference vs matched invoice ids: reference contains a matched invoice id 109, reference does not contain a matched invoice id 57
+[bank.q3] decided_by rule: transaction reference vs matched invoice ids: no matched invoice 30, reference contains a matched invoice id 1133
+[bank.q3] Rule: the reference text is only searched for the matched invoice ids, never printed
+[bank.q4] Kind bank_fee: transactions by number of matched invoices: 0 30
+[bank.q4] Kind combined: transactions by number of matched invoices: 2 19
+[bank.q4] Kind full: transactions by number of matched invoices: 1 1206
+[bank.q4] Kind overpayment: transactions by number of matched invoices: 1 18
+[bank.q4] Kind partial: transactions by number of matched invoices: 1 56
+[bank.q4] Transactions matched to more than one invoice: 19
+[bank.q4] Invoices by number of matching transactions (transactions: invoices): 1 1318
+[bank.q4] Invoices matched by several transactions: 0
+[bank.q4] Kind combinations on those invoices: none
+[bank.q4] Matched invoice ids not in invoices.json: 0
+[bank.q4] match.account values: 6855 30
+[bank.q4] payment.status of invoices that have a match: overpaid 22, paid 1240, partially_paid 56
+[bank.q4] payment.status of invoices with no match: open 64, open_credit 40, overdue 348
+[bank.unexpected] none: 0
+
+== partners.json ==
+[partners.q1] Partners: 161
+[partners.q1] By id first letter / type: K/customer 101, L/supplier 60
+[partners.q1] Summary partners_loaded: 161
+[partners.q1] Repeated partner ids: 0
+[partners.q1] Partners used by invoices vs partners in file: used by invoices 160, in partners.json 161, both 160, only used by invoices 0, only in partners.json 1, same set no
+[partners.q1] Partners with no invoice, by type: customer 1
+[partners.q1] Invoices by partner type and direction: customer:receivable 1320, supplier:payable 450
+[partners.q1] By country and type: (missing)/customer 1, AT/customer 7, DE/customer 84, DE/supplier 60, DK/customer 1, FR/customer 4, NL/customer 2, PL/customer 2
+[partners.q2] Flags: malformed_vat_id 2, missing_country 1, possible_duplicate 2
+[partners.q2] Partners by number of flags: 0 156, 1 5
+[partners.q2] Flag combinations on partners with more than one flag: none
+[partners.q2] possible_duplicate partners / all of one type: 2 / yes
+[partners.q3] Partners without a country: 1
+[partners.q3] No country vs missing_country flag: no country 1, flag 1, both 1, only no country 0, only flag 0, same set yes
+[partners.q3] No country vs partners of missing_country decisions (1 decisions): no country 1, decision 1, both 1, only no country 0, only decision 0, same set yes
+[partners.q3] VAT ID format rule: two capital letters then 8-12 letters or digits, no spaces
+[partners.q3] VAT IDs failing the format rule / empty or missing: 2 / 0
+[partners.q3] Format failures vs malformed_vat_id flag: format rule 2, flag 2, both 2, only format rule 0, only flag 0, same set yes
+[partners.q3] malformed_vat_id flag vs partners of malformed_vat_id decisions (2 decisions): flag 2, decision 2, both 2, only flag 0, only decision 0, same set yes
+[partners.q3] VAT ID country prefix differs from country field: 0
+[partners.q3] possible_duplicate flag vs partners of possible_duplicate_partner decisions (1 decisions): flag 2, decision 2, both 2, only flag 0, only decision 0, same set yes
+[partners.x1] Partners with name filled (never printed): 161 of 161
+[partners.x1] Partners with contact_person filled (never printed): 161 of 161
+[partners.x1] Partners with email filled (never printed): 161 of 161
+[partners.x1] Partners with iban filled (never printed): 161 of 161
+[partners.x1] Partners with city filled (never printed): 145 of 161
+[partners.x1] Partners with vat_id filled (never printed): 161 of 161
+[partners.x1] Partners with country filled (never printed): 160 of 161
+[partners.unexpected] none: 0
+
+== accounts.json ==
+[accounts.q1] Accounts in accounts.json: 25
+[accounts.q1] Repeated account numbers: 0
+[accounts.q1] By type: asset 3, expense 15, liability 3, revenue 4
+[accounts.q1] postings[].account: distinct accounts / missing from accounts.json: 22 / 0
+[accounts.q1] classification.account: distinct accounts / missing from accounts.json: 17 / 0
+[accounts.q1] bank match.account: distinct accounts / missing from accounts.json: 1 / 0
+[accounts.q1] decision option ids that are account numbers: distinct accounts / missing from accounts.json: 5 / 0
+[accounts.q1] Every account used exists in accounts.json: yes
+[accounts.q1] Accounts in the chart never used: 2 (1800, 4120)
+[accounts.q1] Posting lines by account type: asset 1770, expense 450, liability 1583, revenue 1320
+[accounts.unexpected] none: 0
+
+== NOTES.md extra questions ==
+[extra.map] NOTES questions answered elsewhere: 1 loads -> summary.x1; 2 re-exported invoices -> invoices.q4 and summary.q2; 3 decisions by type -> decisions.q2; 4 model confidence bands -> invoices.q3; 5 fuzzy bank matches -> bank.q2; 7 postings negatives -> invoices.q8, missing accounts -> accounts.q1; 9 can_see -> summary.q3, fx.rule -> invoices.q6, open-items note -> summary.x4
+[extra.n6] Open items payable per currency (count of invoices with open != 0): EUR 999,978.99 (70)
+[extra.n6] Open items receivable per currency (count of invoices with open != 0): EUR 5,777,498.69 (420); USD 228,491.60 (18)
+[extra.n6] Open items payable/invoice/overdue per currency (count): EUR 999,978.99 (70)
+[extra.n6] Open items receivable/credit_note/open_credit per currency (count): EUR 560,940.33 (40)
+[extra.n6] Open items receivable/invoice/open per currency (count): EUR 921,346.52 (63); USD 22,232.51 (1)
+[extra.n6] Open items receivable/invoice/overdue per currency (count): EUR 3,872,726.13 (262); USD 195,164.65 (16)
+[extra.n6] Open items receivable/invoice/partially_paid per currency (count): EUR 422,485.71 (55); USD 11,094.44 (1)
+[extra.n6] EUR receivables: summary 5,216,558.36; recount variants: all types and statuses 5,777,498.69; invoices only 5,216,558.36; invoices minus credit notes 4,655,618.03; excluding status open_credit 5,216,558.36 | variants equal to summary: invoices only, excluding status open_credit
+[extra.n6] EUR payables: summary 999,978.99; recount variants: all types and statuses 999,978.99; invoices only 999,978.99; invoices minus credit notes 999,978.99; excluding status open_credit 999,978.99 | variants equal to summary: all types and statuses, invoices only, invoices minus credit notes, excluding status open_credit
+[extra.n8] due_date range for payment.status open: min 2026-11-03, max 2026-12-15 (64)
+[extra.n8] due_date range for payment.status open_credit: min 2026-02-03, max 2026-11-09 (40)
+[extra.n8] due_date range for payment.status overdue: min 2026-01-15, max 2026-11-02 (348)
+[extra.n8] due_date range for payment.status overpaid: min 2026-02-07, max 2026-10-13 (22)
+[extra.n8] due_date range for payment.status paid: min 2026-01-16, max 2026-11-13 (1240)
+[extra.n8] due_date range for payment.status partially_paid: min 2026-01-30, max 2026-10-30 (56)
+[extra.n8] Candidate reference date customer.migration_started: 2026-10-01; overdue with due_date on/after it 54; open/partially_paid with due_date before it 52
+[extra.n8] Candidate reference date latest load finished_at: 2026-11-03; overdue with due_date on/after it 0; open/partially_paid with due_date before it 56
+[extra.n8] Candidate reference date latest invoice date: 2026-10-31; overdue with due_date on/after it 7; open/partially_paid with due_date before it 56
+[extra.n8] Candidate reference date latest bank booking_date: 2026-11-15; overdue with due_date on/after it 0; open/partially_paid with due_date before it 80
+[extra.n8] Candidate reference date latest bank value_date: 2026-11-17; overdue with due_date on/after it 0; open/partially_paid with due_date before it 83
+[extra.n8] Latest overdue due_date / earliest open or partially_paid due_date: 2026-11-02 / 2026-01-30 (a cut-off between them is consistent: no)
+[extra.n8] Age band rule: days from due_date to customer.migration_started (2026-10-01); bands not yet due, 1-30 d, 31-60 d, 61-90 d, 91-180 d, >180 d
+[extra.n8] Overdue open amount payable 1-30 d per currency (count): EUR 143,586.40 (9)
+[extra.n8] Overdue open amount payable 31-60 d per currency (count): EUR 144,744.46 (6)
+[extra.n8] Overdue open amount payable 61-90 d per currency (count): EUR 84,764.76 (6)
+[extra.n8] Overdue open amount payable 91-180 d per currency (count): EUR 350,223.31 (27)
+[extra.n8] Overdue open amount payable >180 d per currency (count): EUR 189,096.49 (14)
+[extra.n8] Overdue open amount payable not yet due per currency (count): EUR 87,563.57 (8)
+[extra.n8] Overdue open amount receivable 1-30 d per currency (count): EUR 340,295.33 (24)
+[extra.n8] Overdue open amount receivable 31-60 d per currency (count): EUR 504,296.22 (37); USD 15,050.86 (1)
+[extra.n8] Overdue open amount receivable 61-90 d per currency (count): EUR 495,283.04 (32); USD 29,396.03 (2)
+[extra.n8] Overdue open amount receivable 91-180 d per currency (count): EUR 1,165,771.58 (80); USD 77,346.20 (7)
+[extra.n8] Overdue open amount receivable >180 d per currency (count): EUR 705,500.61 (46); USD 38,084.54 (3)
+[extra.n8] Overdue open amount receivable not yet due per currency (count): EUR 661,579.35 (43); USD 35,287.02 (3)
+[extra.n9] classification.model_input text (count): 'description and supplier category only; no names, IBANs or amounts' (212)
+[extra.n9] classification.rule distinct texts (not printed, may name partners): 14
+[extra.n10] Invoices by VAT rate and direction: 0%/receivable 187, 19%/payable 450, 19%/receivable 873, 7%/receivable 260
+[extra.n10] 0% VAT invoices by partner country and direction: AT/receivable 84, DK/receivable 12, FR/receivable 41, NL/receivable 20, PL/receivable 30
+[extra.n10] Non-zero VAT invoices by partner country and direction: (missing)/receivable 12, DE/payable 450, DE/receivable 1121
+[extra.n10] 0% VAT invoices by original currency: EUR 137, USD 50
+[extra.o1] Overpaid invoices vs invoices linked to an overpayment decision: overpaid 22, decision 18, both 18, only overpaid 4, only decision 0, same set no
+[extra.o1] Overpaid invoices vs invoices in an overpayment-kind bank match: overpaid 22, bank match 18, both 18, only overpaid 4, only bank match 0, same set no
+[extra.o1] Overpaid without an overpayment decision: by direction / by type: receivable 4 / invoice 4
+[extra.o1] Bank match kinds on those invoices: full 4
+[extra.o2] payment.status partially_paid vs invoices in a partial match: partially_paid 56, partial match 56, both 56, only partially_paid 0, only partial match 0, same set yes
+[extra.o2] payment.status open_credit vs credit notes: open_credit 40, credit notes 40, both 40, only open_credit 0, only credit notes 0, same set yes
+[extra.o2] payment.status paid vs invoices in a full or combined match: paid 1240, full/combined match 1244, both 1240, only paid 0, only full/combined match 4, same set no
+[extra.unexpected] none: 0
