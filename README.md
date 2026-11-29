@@ -29,7 +29,9 @@ npm run typecheck # TypeScript, strict
 | `CUSTOMER=<id>` | Picks `customers/<id>/config.json`. The config is checked against `customers/config.schema.json` at start-up; an invalid one stops start-up and names the field. |
 | `DATA_DIR=<folder>` | Reads the six engine files (`summary.json`, `invoices.json`, `bank_transactions.json`, `decisions.json`, `partners.json`, `accounts.json`) from this folder instead of the config's `data.path`. |
 
-Example: `CUSTOMER=nordlicht DATA_DIR=/path/to/engine-output npm start`.
+**Full data:** the repository holds no customer data, only the scrubbed sample in `fixtures/`. To run against the full
+set, point `DATA_DIR` at your own `engine-output/` folder, outside this repository:
+`CUSTOMER=nordlicht DATA_DIR=/path/to/engine-output npm start`.
 
 Answers are saved by the local server to the file in the config's `answers.path` (default
 `.local/answers-<customer>.json`, not committed). `{dataDir}` in that path is replaced by the data folder in

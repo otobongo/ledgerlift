@@ -21,7 +21,7 @@
 | A4 | "Not signed" for the tax advisor, who never signs (sign-off is the finance lead's alone) | S9 | Confirmed |
 | A5 | The finance lead's plain sentence shows the confidence value; the brief's band word belongs there, the value in the accounting layer | S4 | Confirmed |
 
-## B. Gaps the reviewers found (Otee decides which to add)
+## B. Gaps the reviewers found (Otobong decides which to add)
 
 | # | Gap | Who | Data supports it? |
 |---|---|---|---|
@@ -34,7 +34,7 @@
 | B7 | A journal export (CSV) for the advisor | Tax advisor | Yes (postings); DATEV format out |
 | B8 | Config gaps: role ids and landing screens, currency rows, the "can change VAT" rule, one threshold key used for both the bulk limit and the managing director list | Product manager | n/a |
 
-## C. Not in the data (stays out; goes to `docs/left-out.md` once Otee agrees)
+## C. Not in the data (stays out; goes to `docs/left-out.md` once Otobong agrees)
 
 Filed VAT returns, opening balances from the old system, original invoice documents, the list of the 72 removed duplicate rows, the tax method (standard or cash), a named person behind past engine decisions, live load progress (the engine has already run, so "waiting" and "running" load states never occur with this data).
 

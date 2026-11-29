@@ -127,13 +127,13 @@ Findings:
 
 **2.4 P2. The advisor has no VAT summary.** S8 lists VAT per invoice only. An advisor preparing the first VAT return wants output VAT and input VAT per month and rate, then drills to invoices. Proposal: a summary table on S8, rows month by rate, columns Net, VAT for sales (output VAT) and purchases (input VAT) separately, per currency; each figure opens S4 with the invoices behind it; the per-invoice list moves one level down (collapsible per month, see 3.5). This is a read layer on data already loaded, not a new rule. Question 4.
 
-**2.5 P3. Account balances.** A trial balance per account was left out on purpose (decisions, 2026-11-28). The S4 postings and the journal CSV cover tracing. One small read-only "Account balances" table (account, name, type, debit, credit, balance; no months) would answer the advisor's first check without a trial balance per month. Only if Otee wants to revisit; question 3.
+**2.5 P3. Account balances.** A trial balance per account was left out on purpose (decisions, 2026-11-28). The S4 postings and the journal CSV cover tracing. One small read-only "Account balances" table (account, name, type, debit, credit, balance; no months) would answer the advisor's first check without a trial balance per month. Only if Otobong wants to revisit; question 3.
 
 **2.6 P2. The managing director sees totals but not who.** S9 Details shows receivables and payables totals. A managing director typically asks "who owes us the most". Partner names are allowed for this role. Proposal: under Details, a five-row "Largest open receivables" and "Largest open payables" list (partner, amount, currency), no personal fields, each opening S4. Fits "five lines at most" if kept collapsed by default. Question 7.
 
 ### Concern 3: long sets as accordions and collapsible structures
 
-**3.1 P1. Queue groups mix two grouping keys and repeat names.** In "Grouped by partner, most money first", partner groups ("Supplier 018") sit between type groups ("Unmatched receipt", "Unexplained refund") because those questions have no partner. In the fixture two groups are both titled "Customer 074" (two partner records with the same display name), with no id to tell them apart. With the real data (168 questions over many partners), most partner groups will hold one question, so the list becomes a long run of one-row groups. ERP expectation: one grouping key per level, group headers that carry count, open amount per currency and progress, and a way to fold. Proposal: two levels. Level 1 by question type (eight groups, header: type, open count, amount per currency, answered x of y), ordered by money; level 2 inside a type, rows ordered by money with the partner on the row. If Otee keeps partner-first (O2 decision), then: partner groups for partners with two or more questions, one "Single questions" group for the rest, and a "No partner" group for receipts and refunds; show the partner id after the name when two names collide.
+**3.1 P1. Queue groups mix two grouping keys and repeat names.** In "Grouped by partner, most money first", partner groups ("Supplier 018") sit between type groups ("Unmatched receipt", "Unexplained refund") because those questions have no partner. In the fixture two groups are both titled "Customer 074" (two partner records with the same display name), with no id to tell them apart. With the real data (168 questions over many partners), most partner groups will hold one question, so the list becomes a long run of one-row groups. ERP expectation: one grouping key per level, group headers that carry count, open amount per currency and progress, and a way to fold. Proposal: two levels. Level 1 by question type (eight groups, header: type, open count, amount per currency, answered x of y), ordered by money; level 2 inside a type, rows ordered by money with the partner on the row. If Otobong keeps partner-first (O2 decision), then: partner groups for partners with two or more questions, one "Single questions" group for the rest, and a "No partner" group for receipts and refunds; show the partner id after the name when two names collide.
 
 **3.2 P1. S1 Open balances is one long table behind a closed disclosure.** Customers then suppliers in one table, group rows without subtotals, and the real data will list a few hundred partner rows. Proposal: two collapsible sections, "Receivables (customers owe you)" and "Payables (you owe suppliers)", each header carrying the total per currency (the sentence that is now the summary); inside, the top 10 by amount, then "Show all N" with paging; columns as in 2.1. Default: closed for the finance lead with the totals visible in the header, open for the advisor.
 
@@ -163,7 +163,7 @@ Findings:
 
 **4.6 P2. Demo user switch.** In the accessibility tree the three `menuitemradio` entries had no name (the find tool saw them unnamed), so a screen reader hears "radio item" three times. Labels also read "Owner (sample)" with "(Managing director)" beneath it on S0, two names for one role. Proposal: give each item an accessible name "Finance Lead (sample), Finance lead"; use one role label from config everywhere (Managing director), with the data id only in the advisor's accounting detail.
 
-**4.7 P3. S3 account options.** Account choices list the engine's five candidate accounts as radios, which is right. An ERP user will ask for "another account". The chart of accounts has about 25 accounts; a searchable "Other account" combobox after the radios, grouped by account type (expense, revenue, asset, liability), would cover it. Only if Otee wants answers outside the engine's options (question 6).
+**4.7 P3. S3 account options.** Account choices list the engine's five candidate accounts as radios, which is right. An ERP user will ask for "another account". The chart of accounts has about 25 accounts; a searchable "Other account" combobox after the radios, grouped by account type (expense, revenue, asset, liability), would cover it. Only if Otobong wants answers outside the engine's options (question 6).
 
 ### Concern 5: copy
 
@@ -179,7 +179,7 @@ Findings:
 - S1 "Open balances per customer and supplier": a finance lead says "Open items" or "Who owes what". Proposal: "Open items: receivables and payables" as the heading, with the existing plain sentences ("Customers owe you", "You owe suppliers") as the two group headers. The advisor sees the same words; both groups understand them.
 - S4 partner panel type reads "Customers" (plural) for one partner: "Customer".
 - S3 / S4: unlabeled net versus gross (see 1.8).
-- S9 "What needs you: questions above EUR 10,000": the managing director cannot answer them. "Large open questions (above EUR 10,000)" is accurate unless Otee wants the MD to act (question 7).
+- S9 "What needs you: questions above EUR 10,000": the managing director cannot answer them. "Large open questions (above EUR 10,000)" is accurate unless Otobong wants the MD to act (question 7).
 
 **5.3 P2. Engine text where plain text belongs.** S2 rows and S3 headings use the engine's titles, which start with a document id and quote internal item codes ("ER-L00122-01409: 'Item 013' could belong to several expense accounts"). For the finance lead the row should lead with what and who ("Expense account for Supplier 018, invoice ER-L00122-01409"), with the engine title in the accounting detail. Keep engine titles for the advisor. Also "VAT id" and "VAT ID" are both used; settle on "VAT ID".
 
@@ -209,7 +209,7 @@ The five-minute recording follows the finance lead: S1 What arrived, open one fi
 | 8 | Sticky table headers (fix the wrapper overflow) | all tables | `harden` |
 | 9 | Name net and gross on the question and on records it touches | S3, S4 | `clarify` |
 
-Items 1 to 3 and 9 are small and safe. Items 4, 5, 7 change structure and need Otee's answer to questions 1 and 5 first. Item 6 is the largest; question 6 decides whether it is built or reworded.
+Items 1 to 3 and 9 are small and safe. Items 4, 5, 7 change structure and need Otobong's answer to questions 1 and 5 first. Item 6 is the largest; question 6 decides whether it is built or reworded.
 
 ### Next, for the advisor and the reviewers reading the code
 
@@ -227,7 +227,7 @@ Items 1 to 3 and 9 are small and safe. Items 4, 5, 7 change structure and need O
 | 19 | Engine titles replaced by plain row titles for the finance lead; "VAT ID" spelling; exchange-rate rule label; account glosses | S2, S3, S4 | `polish` |
 | 20 | Accessible names on the demo user menu items | sidebar | `polish` |
 
-## (e) Questions for Otee
+## (e) Questions for Otobong
 
 1. **"Positions"**: open item positions (open invoices, credit notes and payments per partner), balance sheet positions (account balances by asset, liability, revenue, expense), or invoice line items? This review assumes open items.
 2. **Payment status**: show the engine's own payment status per invoice (paid, partially paid, open, overpaid, open credit) in S4 and in open items? And "overdue": show it as the engine's label, or hide it in line with the "no overdue logic" decision?

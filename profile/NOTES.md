@@ -1,6 +1,6 @@
 # Profile notes (first read)
 
-Source: `profile/profile.txt`, produced by `scripts/profile_safe.py` from the raw data (run by Otee). `Lnn` points to the line in `profile.txt`. Every figure here is either printed in the profile or, where marked **derived**, simple arithmetic on profile figures that a findings script still has to confirm. Nothing here is a finished finding.
+Source: `profile/profile.txt`, produced by `scripts/profile_safe.py` from the raw data (run by Otobong). `Lnn` points to the line in `profile.txt`. Every figure here is either printed in the profile or, where marked **derived**, simple arithmetic on profile figures that a findings script still has to confirm. Nothing here is a finished finding.
 
 ## What is in the six files
 

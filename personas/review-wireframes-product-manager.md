@@ -1,6 +1,6 @@
 # Wireframe review: product manager (round 2)
 
-Read: my round 1 file, all ten boards (Index, S0 to S9), `docs/decisions.md`, `docs/data-findings-checklist.md`. I quote no data figures here. State counts are counted from the boards. Every target in my round 1 file stays a hypothesis without a baseline. Product choices below are questions for Otee.
+Read: my round 1 file, all ten boards (Index, S0 to S9), `docs/decisions.md`, `docs/data-findings-checklist.md`. I quote no data figures here. State counts are counted from the boards. Every target in my round 1 file stays a hypothesis without a baseline. Product choices below are questions for Otobong.
 
 ## 1. Needs and hidden requirements against the boards
 
@@ -88,7 +88,7 @@ Looks hard-coded or untagged:
 - **S0 three options.** Only one gets built; eight states are drawn.
 - **Drill-down chain in S4** (invoice, then posting line, with Back) and **Undo bulk action**.
 
-Cut first, in this order, as a proposal for Otee:
+Cut first, in this order, as a proposal for Otobong:
 1. Build only the role switch (C) from S0; keep A and B as text in the rationale.
 2. S2 conflict, "Touches another question" and Undo bulk action; keep Saving, Saved, Save failed.
 3. S1 Waiting and Running states, and the returning-visit variants.
@@ -97,7 +97,7 @@ Cut first, in this order, as a proposal for Otee:
 
 Keep: S1, S2 and S3 with one real effect preview, S4, S5 and S6.
 
-## Questions for Otee
+## Questions for Otobong
 
 - Which access option does the rest of the design assume, and what do saved answers say when it is B or C?
 - Is "Retry load" a real action, a display only, or removed?

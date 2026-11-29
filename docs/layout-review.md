@@ -3,7 +3,7 @@
 Date: 2026-11-29. Report only: no code was changed.
 Method: the running app at 1440 x 900 on the scrubbed sample data, walked as Finance Lead (sample), Tax Advisor (sample) and Owner (sample). Measurements come from computed styles and element boxes in the browser, not from screenshots. Nothing was saved, accepted, handed over or signed. Not checked: widths below 1440 (icon rail, phone), dark mode.
 
-Reference: Otee's two console screenshots, used for layout structure only (full-width top bar, company name top left, user switch top right, grouped sidebar below the bar, one content width, title row with the primary action on the right, filter chips, quiet tables).
+Reference: Otobong's two console screenshots, used for layout structure only (full-width top bar, company name top left, user switch top right, grouped sidebar below the bar, one content width, title row with the primary action on the right, filter chips, quiet tables).
 
 Tokens used below are GInspired's (`vendor/ginspired/tokens.json`): spacing 4, 8, 12, 16, 24, 32, 48, 64; `gi-size-bar` 64; `gi-size-control-sm` 36; `gi-size-target-web` 44; `gi-layout-content-max` 1200; desktop page margin `gi-space-48`; table cell side padding `gi-space-16`; card padding `gi-space-24`.
 
@@ -151,7 +151,7 @@ Mapped to the reference's structure, in GInspired tokens. One shell for every ro
 | `customers/<id>/config.json` (both example customers) | Words for the sidebar group labels and the switch button; no new code words in `src/`. |
 | `tests/screens/*/harness.tsx`, `src/app/App.test.tsx` | Tests that look for the breadcrumb, the sidebar footer menu or "Switch user" by its old place need updating. Another agent is editing tests and error handling now; sequence this after that work lands. |
 
-## 7. Questions for Otee
+## 7. Questions for Otobong
 
 1. **Owner's sidebar.** Brief section 3 says the managing director gets no sidebar. Keep that (content still uses the same template and top bar), or give the owner a one-item sidebar so every role has the same left edge? Recommended: one-item sidebar, for one shell.
 2. **Company name link.** Goes to the current user's landing page (recommended), or always to sign-in?

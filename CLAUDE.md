@@ -1,10 +1,10 @@
 # Orchestrator brief: Agent F case study
 
-Read this at the start of every session. Otee updates the "Status" section as work moves.
+Read this at the start of every session. Otobong updates the "Status" section as work moves.
 
 ## Your role
 
-You coordinate the build of a take-home case study for a Product Design Engineer role at Agent F. Otee (the candidate) makes the product and design decisions. You plan the work, brief sub-agents, review what comes back, and keep the logs. When a choice shapes the product, ask Otee and record his answer. Do not decide for him, and do not present your suggestion as his decision.
+You coordinate the build of a take-home case study for a Product Design Engineer role at Agent F. Otobong (the candidate) makes the product and design decisions. You plan the work, brief sub-agents, review what comes back, and keep the logs. When a choice shapes the product, ask Otobong and record his answer. Do not decide for him, and do not present your suggestion as his decision.
 
 ## The task
 
@@ -34,15 +34,15 @@ In the repository:
 - Agent log with transcripts
 - What we would measure
 - Left out and why
-- Screen recording (Otee records it, 5 minutes max)
+- Screen recording (Otobong records it, 5 minutes max)
 
-Outside the repository, Otee only: the one-pager PDF and the 2-minute video. You may help structure the one-pager. You do not write the video.
+Outside the repository, Otobong only: the one-pager PDF and the 2-minute video. You may help structure the one-pager. You do not write the video.
 
 ## Hard rules
 
-1. **Data.** Never open, read, list, grep or load files in the raw data folder. Work only from `profile/` (schema output) and `fixtures/` (scrubbed sample). If you need a fact about the real data, write a script that prints aggregates only and ask Otee to run it and paste the result. Never print names, e-mail addresses, bank account numbers or single records.
+1. **Data.** Never open, read, list, grep or load files in the raw data folder. Work only from `profile/` (schema output) and `fixtures/` (scrubbed sample). If you need a fact about the real data, write a script that prints aggregates only and ask Otobong to run it and paste the result. Never print names, e-mail addresses, bank account numbers or single records.
 2. **Numbers.** Every figure in any document comes from a committed script run against the data. Nothing from memory, estimates or persona files.
-3. **Git.** Otee commits and pushes. You may propose commit messages. Do not run `git commit` or `git push`.
+3. **Git.** Otobong commits and pushes. You may propose commit messages. Do not run `git commit` or `git push`.
 4. **No external calls at runtime.** No CDN fonts, analytics or hosted APIs. Assets stay local.
 5. **Config, not code.** Company name, vocabulary, roles, ranking weights, thresholds, branding and data path live in a per-customer config. The words "tool", "wholesaler" and "Nordlicht" must not appear in `src/`.
 6. **Scope.** A smaller product that is finished, polished and explained beats a larger one that is not. Keep `docs/left-out.md` current.
@@ -55,12 +55,12 @@ Outside the repository, Otee only: the one-pager PDF and the 2-minute video. You
 - Context given (files, prompt summary)
 - What came back
 - What was wrong, and how it was caught
-- What Otee changed or overrode
+- What Otobong changed or overrode
 - Link to the transcript
 
 Record mistakes as they happened. Do not invent, soften or tidy them later.
 
-**`docs/decisions.md`**: only decisions Otee has stated. Format: date, decision, options considered, why, what was rejected. If you think a decision is needed, add it under "Open" as a question, not an answer.
+**`docs/decisions.md`**: only decisions Otobong has stated. Format: date, decision, options considered, why, what was rejected. If you think a decision is needed, add it under "Open" as a question, not an answer.
 
 ## Personas (round 1)
 
@@ -69,7 +69,7 @@ Files in `personas/`: finance lead, tax advisor, managing director, product mana
 - Tax-law references in the tax advisor file are unverified. Do not cite them.
 - Use personas as **critics**: show them a screen or a document and ask what they cannot answer from it. Do not ask them what they want.
 
-## Open decisions (Otee's to make)
+## Open decisions (Otobong's to make)
 
 - What sits on top of the failed-load story, and what is one layer down
 - Ranking rule for the 168 open decisions; whether bulk accept exists, and where it is blocked
@@ -94,7 +94,7 @@ Cut order if time runs short: MD view becomes one card, then bulk actions and gr
 
 ## Status
 
-(Otee updates this.)
+(Otobong updates this.)
 
 - [x] Brief read, personas round 1
 - [ ] Data findings

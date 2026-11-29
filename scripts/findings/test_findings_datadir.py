@@ -140,7 +140,7 @@ class BrokenFiles(unittest.TestCase):
 
 
 class CommandLine(unittest.TestCase):
-    """The scripts as Otee runs them: python3 -I scripts/findings/<name>.py with DATA_DIR set."""
+    """The scripts as Otobong runs them: python3 -I scripts/findings/<name>.py with DATA_DIR set."""
 
     def run_script(self, name, data_dir=None):
         env = {k: v for k, v in os.environ.items() if k != "DATA_DIR"}

@@ -1,13 +1,13 @@
 # Design brief: migration review and sign-off
 
-> **Decided after this brief was drafted (2026-11-28, see `docs/decisions.md`):** O1 failed load: one plain line on top of S1, history one click down. O2 queue: grouped by partner, groups ordered by money. O3 bulk accept: yes, blocked for anything that changes VAT or is above a config amount, each bulk action recorded. O4 sign-off: finance lead alone; advisor gets the signed, read-only version. O5 who sees what: finance lead and advisor see personal and bank data masked until opened; managing director overview without personal data, plus questions above a config amount. O6 storage: answers in a JSON file at a config path beside the data, outside the repo, written by the app's local server, nothing in the browser; every save adds a version, undo goes back one version. O8: no extra review step; the unreviewed bookings and approximate matches are listed for the advisor. O9: the advisor can attach a note per figure, which appears in the finance lead's list (what a note on a signed version does is still open). Still open: O7 access (Otee wants all three options designed: own login, shared read-only link, role switch), O10, O11, and this brief's assumptions, which Otee is reviewing.
+> **Decided after this brief was drafted (2026-11-28, see `docs/decisions.md`):** O1 failed load: one plain line on top of S1, history one click down. O2 queue: grouped by partner, groups ordered by money. O3 bulk accept: yes, blocked for anything that changes VAT or is above a config amount, each bulk action recorded. O4 sign-off: finance lead alone; advisor gets the signed, read-only version. O5 who sees what: finance lead and advisor see personal and bank data masked until opened; managing director overview without personal data, plus questions above a config amount. O6 storage: answers in a JSON file at a config path beside the data, outside the repo, written by the app's local server, nothing in the browser; every save adds a version, undo goes back one version. O8: no extra review step; the unreviewed bookings and approximate matches are listed for the advisor. O9: the advisor can attach a note per figure, which appears in the finance lead's list (what a note on a signed version does is still open). Still open: O7 access (Otobong wants all three options designed: own login, shared read-only link, role switch), O10, O11, and this brief's assumptions, which Otobong is reviewing.
 
-Status: draft for Otee to approve. Nothing is designed until he does. Written 2026-11-28 from `CLAUDE.md`, `brief/case-study.html`, `brief/README.md`, `docs/data-findings-checklist.md`, `docs/customer-document.md`, `docs/decisions.md`, the approved flow (canvas boards Main, Roles, States, version 3) and the personas' trust lists.
+Status: draft for Otobong to approve. Nothing is designed until he does. Written 2026-11-28 from `CLAUDE.md`, `brief/case-study.html`, `brief/README.md`, `docs/data-findings-checklist.md`, `docs/customer-document.md`, `docs/decisions.md`, the approved flow (canvas boards Main, Roles, States, version 3) and the personas' trust lists.
 
 Conventions in this file:
-- `[OPEN Ox: ...]` is a product decision Otee has not made. The designer draws what the line says and does not pick an option. The full list is in section 10.
-- `[ASSUMED: ...]` is a choice this brief made so screens can start. Otee can overrule any of them.
-- Figures quoted here are copied from `docs/data-findings-checklist.md`. **The canvas holds no customer figures** (Otee, 2026-11-28): mockups use the placeholders in section 8.
+- `[OPEN Ox: ...]` is a product decision Otobong has not made. The designer draws what the line says and does not pick an option. The full list is in section 10.
+- `[ASSUMED: ...]` is a choice this brief made so screens can start. Otobong can overrule any of them.
+- Figures quoted here are copied from `docs/data-findings-checklist.md`. **The canvas holds no customer figures** (Otobong, 2026-11-28): mockups use the placeholders in section 8.
 
 ## 1. Goal, users, platform, done
 
@@ -28,7 +28,7 @@ Conventions in this file:
 - Every `[OPEN]` is drawn as the line says (both variants, or neutral), labelled on the artboard.
 - No customer figure, name, e-mail or bank number anywhere on the canvas.
 - Built only from the tokens in section 4 and shadcn/ui components that exist.
-- Otee has looked at it and either approved it or asked for changes. Checks (unslop quick check) run only if he asks.
+- Otobong has looked at it and either approved it or asked for changes. Checks (unslop quick check) run only if he asks.
 
 ## 2. Screen inventory, mapped to the approved flow
 
@@ -159,7 +159,7 @@ Every screen maps to steps on the flow boards. Nothing outside the flow is drawn
 
 ## 4. Design system on shadcn/ui, stone theme
 
-> **Moved to GInspired on 2026-11-29.** The look moved from shadcn/ui stone to Otee's design system GInspired (vendored in `vendor/ginspired/`, version `1795612407-1cb9`). Structure, behaviour, copy and tests did not change. The rest of this section is kept as history. Overrides are logged in `src/ginspired.custom.css`.
+> **Moved to GInspired on 2026-11-29.** The look moved from shadcn/ui stone to Otobong's design system GInspired (vendored in `vendor/ginspired/`, version `1795612407-1cb9`). Structure, behaviour, copy and tests did not change. The rest of this section is kept as history. Overrides are logged in `src/ginspired.custom.css`.
 >
 > | Role | GInspired token | Value |
 > | --- | --- | --- |
@@ -186,7 +186,7 @@ Every screen maps to steps on the flow boards. Nothing outside the flow is drawn
 > **Type.** GInspired names Google Sans, which its stylesheet loads from Google's servers. The app makes no external calls, so the font is self-hosted from npm: `@fontsource-variable/google-sans-flex` 5.3.2 (SIL Open Font License 1.1, same family, has tabular figures) for text, and `@fontsource-variable/google-sans-code` 5.3.2 (OFL 1.1) for ids, in place of IBM Plex. Roles map to Tailwind sizes: caption 12 (`text-xs`), small and label 14 (`text-sm`, the body of this dense app), body 16 (`text-base`), lead 18 (`text-lg`), subtitle 22 (`text-2xl`, page titles; GInspired's title role at 36 px is too large for a work pane). Weights are 400 and 500; "semibold" resolves to 500. No shadows; corners by role (pill buttons, 16 cards, 28 dialogs, 12 fields).
 
 
-Base: shadcn/ui stone (Otee's decision). The overrides below exist because the stock values fail a rule; they are not taste.
+Base: shadcn/ui stone (Otobong's decision). The overrides below exist because the stock values fail a rule; they are not taste.
 
 ### Type
 | Role token | Size / line height | Weight | Use |
@@ -328,11 +328,11 @@ Load before starting, once, and nothing else:
 - `unslop` web cards: `guide/layout.md`, `guide/typography.md`, `guide/color.md`, `guide/interaction.md`, `guide/copy.md`. Add `guide/code.md` when building in code. Open a rule in `references/` only by its ID when a card line is not enough. Do not load `nativefit`.
 - Foundations line: shadcn/ui stone and this brief decide first; Material 3 is the reference for web structure where both leave a gap; the unslop cards fill the rest.
 - Follow, without re-deciding: section 3 (navigation), section 4 (type, spacing, grid, color roles, radius, elevation, icons, motion, tables, figure button), section 5 (depth), section 6 (config marking), section 7 (keyboard and focus), section 8 (placeholders).
-- Copy in Otee's voice: plain, concrete, sentence case. No em or en dashes. None of: leverage, spearhead, orchestrate, foster, empower, transformative, cutting-edge, seamless, "deep dive". No "it's not X, it's Y". No "Oops", no exclamation marks, no "successfully". Buttons are verb plus object: Start questions, Save and next, Hand over to advisor, Sign off books, Send access again, Show accounting detail.
-- Deliberate choices a reviewer might flag (do not "fix" them): the shadcn stone base (Otee's decision; COL-19, CODE-01), the near-black default primary, ticks reserved for checked things, negative amounts not in red, no charts on any screen.
+- Copy in Otobong's voice: plain, concrete, sentence case. No em or en dashes. None of: leverage, spearhead, orchestrate, foster, empower, transformative, cutting-edge, seamless, "deep dive". No "it's not X, it's Y". No "Oops", no exclamation marks, no "successfully". Buttons are verb plus object: Start questions, Save and next, Hand over to advisor, Sign off books, Send access again, Show accounting detail.
+- Deliberate choices a reviewer might flag (do not "fix" them): the shadcn stone base (Otobong's decision; COL-19, CODE-01), the near-black default primary, ticks reserved for checked things, negative amounts not in red, no charts on any screen.
 - Never: KPI tile rows, cards inside cards, colored side stripes, a green tick while anything loads, a figure that does not open, a modal for anything except S6.
 
-## 10. Open questions for Otee
+## 10. Open questions for Otobong
 
 Product decisions from `docs/decisions.md` (Open), with the screens each blocks:
 
@@ -350,9 +350,9 @@ Product decisions from `docs/decisions.md` (Open), with the screens each blocks:
 | O10 | Which invoice version counts when the booked one is not the latest? (raised by the findings, not on the flow) | not yet framed | S4 |
 | O11 | What is config versus code? (format decided) | this brief assumes section 6 | all |
 
-Assumptions this brief made, for Otee to confirm or overrule:
+Assumptions this brief made, for Otobong to confirm or overrule:
 1. IBM Plex Sans and Plex Mono, self-hosted, instead of shadcn's default face.
-2. Light theme only this round; dark theme goes to `docs/left-out.md` if Otee agrees.
+2. Light theme only this round; dark theme goes to `docs/left-out.md` if Otobong agrees.
 3. Overrides to stone: muted text stone-600, input edge stone-500, focus ring stone-700 (each fixes a measured AA failure).
 4. `brand.primary` from config drives buttons and focus; start-up rejects a color under 4.5:1 and falls back to stone-900.
 5. Sidebar navigation; the wizard was rejected.
@@ -360,5 +360,5 @@ Assumptions this brief made, for Otee to confirm or overrule:
 7. Sign-off confirmation is the only Dialog in the product.
 8. The data's `owner` role is labelled "Managing director" through config.
 9. Amounts shown as `EUR #,###.##` with locale from config; no red negatives.
-10. Not drawn because the flow does not have them: journal or CSV export for the advisor, search, settings, notifications. If Otee wants any, the flow changes first.
+10. Not drawn because the flow does not have them: journal or CSV export for the advisor, search, settings, notifications. If Otobong wants any, the flow changes first.
 11. "Overdue" has no single reference date in the data, so no screen computes or sorts by overdue; the status is shown as the engine gave it.

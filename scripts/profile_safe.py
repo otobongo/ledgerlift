@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Profile the shape of JSON files without printing customer data.
 
-Usage (Otee runs this; the orchestrator never does):
+Usage (Otobong runs this; the orchestrator never does):
     DATA_DIR=../agent-f-data/engine-output python3 -I scripts/profile_safe.py > profile/profile.txt
 
 The raw data folder comes only from the DATA_DIR environment variable. The

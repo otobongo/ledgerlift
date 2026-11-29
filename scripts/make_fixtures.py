@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Make scrubbed test fixtures from the engine output.
 
-Otee runs this; agents never do (they never see the raw data):
+Otobong runs this; agents never do (they never see the raw data):
 
     DATA_DIR=../agent-f-data/engine-output python3 -I -B scripts/make_fixtures.py
     DATA_DIR=../agent-f-data/engine-output python3 -I -B scripts/make_fixtures.py --full --out <folder in the repo>

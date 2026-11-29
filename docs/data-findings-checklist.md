@@ -2,14 +2,14 @@
 
 Goal: answer the personas' open questions from the real files, locally, before designing screens. The answers become the "Data findings" section of the design rationale and decide which persona needs survive.
 
-Results filled in on 2026-11-28 by the orchestrator from `profile/findings.txt`, produced by `scripts/findings/run_all.py` (run by Otee). Every figure below is printed in that file; the tag in brackets (for example `[summary.q2]`) is the line that holds it. Nothing is computed by hand.
+Results filled in on 2026-11-28 by the orchestrator from `profile/findings.txt`, produced by `scripts/findings/run_all.py` (run by Otobong). Every figure below is printed in that file; the tag in brackets (for example `[summary.q2]`) is the line that holds it. Nothing is computed by hand.
 
 ## Before you start
 
 - [x] Raw files live **outside** the project folder (`../agent-f-data/engine-output/`). Agents never see this folder.
 - [x] Run the profiling script on all six files (`scripts/profile_safe.py` → `profile/profile.txt`). Read the output yourself before sharing it with any agent.
-- [x] Each question below is answered by a small script that prints **aggregates only** (`scripts/findings/`, 115 tests on synthetic data). An agent wrote the scripts against the profile; Otee ran them.
-- [ ] Commit the scripts in `scripts/findings/`, so every number you quote can be traced to how it was produced. *(Not committed yet: Otee commits.)*
+- [x] Each question below is answered by a small script that prints **aggregates only** (`scripts/findings/`, 115 tests on synthetic data). An agent wrote the scripts against the profile; Otobong ran them.
+- [ ] Commit the scripts in `scripts/findings/`, so every number you quote can be traced to how it was produced. *(Not committed yet: Otobong commits.)*
 - [x] Never paste single records, names, e-mails or bank account numbers into a chat. Counts and totals are fine.
 
 ## Expected values (from `summary.json`, verify each one)
@@ -102,7 +102,7 @@ Results filled in on 2026-11-28 by the orchestrator from `profile/findings.txt`,
 
 ## Persona needs vs what the data supports
 
-The "Proposed" column is the orchestrator's reading of the evidence. **Otee fills "Supported?"**. Anything left out goes into `docs/left-out.md`.
+The "Proposed" column is the orchestrator's reading of the evidence. **Otobong fills "Supported?"**. Anything left out goes into `docs/left-out.md`.
 
 | Need (persona) | What would support it | Evidence | Proposed | Supported? |
 |---|---|---|---|---|

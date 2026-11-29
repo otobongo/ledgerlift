@@ -1,6 +1,6 @@
 # GInspired, vendored copy
 
-Source: https://claude.ai/artifact/YHsVhio1nSetavdUnnjdEY (Otee's "GInspired Design System" Artifact, files `project/tokens.json` and `project/components/bundle.css`)
+Source: https://claude.ai/artifact/YHsVhio1nSetavdUnnjdEY (Otobong's "GInspired Design System" Artifact, files `project/tokens.json` and `project/components/bundle.css`)
 Version id: `1795612407-1cb9` (design system 0.1.0)
 Copied: 2026-11-29
 

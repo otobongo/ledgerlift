@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Shared helpers for the aggregate-only findings scripts in scripts/findings/.
 
-Otee runs these against the engine output; agents never do:
+Otobong runs these against the engine output; agents never do:
     DATA_DIR=../agent-f-data/engine-output python3 -I scripts/findings/run_all.py > profile/findings.txt
 
 Safety model

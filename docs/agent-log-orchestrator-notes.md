@@ -1,6 +1,6 @@
 # Agent log: orchestrator notes (source material)
 
-The orchestrator's own record of round 1 and the realignment, written on 2026-11-27 before Otee set up `docs/agent-log.md`. Kept as source material for Otee's log; not the log itself. File and folder names are as they were at the time (`ORCHESTRATOR.md` is now `CLAUDE.md`, the data readme is now in `brief/`). Times are CET.
+The orchestrator's own record of round 1 and the realignment, written on 2026-11-27 before Otobong set up `docs/agent-log.md`. Kept as source material for Otobong's log; not the log itself. File and folder names are as they were at the time (`ORCHESTRATOR.md` is now `CLAUDE.md`, the data readme is now in `brief/`). Times are CET.
 
 Setup: Claude Code desktop app. The main session acts as orchestrator (Claude Opus 5.5). Sub-agents run as separate Claude Code agents with their own context; they see only the brief they are given and the files they read.
 
@@ -35,19 +35,19 @@ Four tasks, run in parallel, in the background, 22:25 to 22:27. Each agent was t
 1. Two personas got the same first name (finance lead "Katrin Behrens", tax advisor "Katrin Albers"). Caught by the orchestrator when reading the files side by side. The orchestrator renamed the tax advisor to "Henrike Albers". Cause: the agents were independent by design and nobody owned the names.
 2. The finance lead referred to the managing director as "he" with no basis in the brief, and the managing director wrote "he or she" for the tax advisor. Caught by the orchestrator with a search for gendered pronouns. Changed to "they".
 3. Three of four agents went over the length asked (tax advisor, managing director, product manager). Noted, not cut.
-4. The orchestrator told Otee the tax advisor's legal references "hold up". That was a check from the model's own memory, not against a source. Otee's orchestrator brief later classed them as unverified and not to be cited. That rule stands.
-5. The orchestrator's role definitions and briefs told the agents to read the engine output data files "when they exist". That conflicts with the data rule Otee set afterwards in `ORCHESTRATOR.md` (work only from `profile/` and `fixtures/`). No data had arrived, so nothing was read. Fixed in the definitions on 2026-11-27 (see below).
+4. The orchestrator told Otobong the tax advisor's legal references "hold up". That was a check from the model's own memory, not against a source. Otobong's orchestrator brief later classed them as unverified and not to be cited. That rule stands.
+5. The orchestrator's role definitions and briefs told the agents to read the engine output data files "when they exist". That conflicts with the data rule Otobong set afterwards in `ORCHESTRATOR.md` (work only from `profile/` and `fixtures/`). No data had arrived, so nothing was read. Fixed in the definitions on 2026-11-27 (see below).
 
-**What Otee changed or overrode**
-- Otee's `ORCHESTRATOR.md` reframed the round 1 files: they are hypotheses written before the data, invented names stay out of deliverables, tax-law references are not cited, and from now on personas act as critics of screens and documents instead of being asked what they want.
-- Otee asked for the folder to be `personas/` (the orchestrator had used `team/`).
+**What Otobong changed or overrode**
+- Otobong's `ORCHESTRATOR.md` reframed the round 1 files: they are hypotheses written before the data, invented names stay out of deliverables, tax-law references are not cited, and from now on personas act as critics of screens and documents instead of being asked what they want.
+- Otobong asked for the folder to be `personas/` (the orchestrator had used `team/`).
 
 ---
 
 ## 2026-11-27, Orchestrator work without sub-agents (recorded because it went wrong in places)
 
-- **Git and repo, before `ORCHESTRATOR.md` was shared.** Following the operator's general defaults, the orchestrator created the private GitHub repo `otobongo/ledgerlift` (name chosen by the orchestrator), moved the brief into `brief/` and the data readme into `engine-output/`, and ran `git commit` and `git push` twice (`7171dd0` on `main`, `9c02c64` on `feat/role-agents`). Under `ORCHESTRATOR.md` Otee commits and pushes. The orchestrator has stopped running git commits or pushes. Otee was asked and decided to keep the repo, its name and both commits; the folder layout is still open (`docs/decisions.md`).
-- **Realigning with `ORCHESTRATOR.md`.** Moved `team/` to `personas/`. Rewrote the four agent definitions: data access only through `engine-output/README.md`, `profile/` and `fixtures/`; no figures unless they come from a committed script; invented details stay out of deliverables; agents act as critics; no git commands. Added `ORCHESTRATOR.md` and a `CLAUDE.md` that loads it in every session. Added `engine-output/*.json` to `.gitignore` as a provisional safeguard until Otee decides how reviewers get the data.
+- **Git and repo, before `ORCHESTRATOR.md` was shared.** Following the operator's general defaults, the orchestrator created the private GitHub repo `otobongo/ledgerlift` (name chosen by the orchestrator), moved the brief into `brief/` and the data readme into `engine-output/`, and ran `git commit` and `git push` twice (`7171dd0` on `main`, `9c02c64` on `feat/role-agents`). Under `ORCHESTRATOR.md` Otobong commits and pushes. The orchestrator has stopped running git commits or pushes. Otobong was asked and decided to keep the repo, its name and both commits; the folder layout is still open (`docs/decisions.md`).
+- **Realigning with `ORCHESTRATOR.md`.** Moved `team/` to `personas/`. Rewrote the four agent definitions: data access only through `engine-output/README.md`, `profile/` and `fixtures/`; no figures unless they come from a committed script; invented details stay out of deliverables; agents act as critics; no git commands. Added `ORCHESTRATOR.md` and a `CLAUDE.md` that loads it in every session. Added `engine-output/*.json` to `.gitignore` as a provisional safeguard until Otobong decides how reviewers get the data.
 - **Transcript export.** Wrote `scripts/export_transcript.py` to turn raw agent transcripts into readable markdown. Raw transcripts include the operator's private global instructions, so they stay in a gitignored folder and only scrubbed exports are committed. Two mistakes, both caught by the orchestrator before anything was committed:
   1. The first version of the script had private patterns hard-coded in its own deny list, which would have put them in the repo. Caught on reading the script back. Moved to a gitignored local file.
   2. The scrubbed exports still contained the local account name, from `ls -l` output inside tool results. Caught by searching the exports. The script now replaces the account name and refuses to write output if any deny-list pattern survives.
