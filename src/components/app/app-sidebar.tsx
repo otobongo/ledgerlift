@@ -5,19 +5,17 @@ import { Badge } from "@/components/ui/badge";
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
-  SidebarHeader,
+  SidebarGroupLabel,
   SidebarMenu,
   SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
-import { useConfig, useCurrentUser, useFormat, useStages, useWords } from "@/app/data";
+import { useCurrentUser, useFormat, useStages, useWords } from "@/app/data";
 import { NAV_SCREENS, pathFor } from "@/app/routes";
-import type { Screen } from "@/domain/config";
-import { SidebarUserMenu } from "./demo-user-switch";
+import type { RoleConfig, Screen } from "@/domain/config";
 
 const ICONS: Partial<Record<Screen, typeof FileStack>> = {
   arrived: FileStack,
@@ -32,8 +30,16 @@ export function navScreens(screens: Screen[]): Screen[] {
   return screens.filter((s) => NAV_SCREENS.includes(s));
 }
 
+/** The role's sidebar groups from config (nav), limited to its screens; without nav, one group with no label. */
+export function navGroups(role: RoleConfig): { group?: string; screens: Screen[] }[] {
+  const allowed = navScreens(role.screens);
+  const groups = (role.nav ?? [{ screens: allowed }]).map((g) => ({ ...g, screens: g.screens.filter((s) => allowed.includes(s)) })).filter((g) => g.screens.length > 0);
+  const listed = new Set(groups.flatMap((g) => g.screens));
+  const rest = allowed.filter((s) => !listed.has(s));
+  return rest.length ? [...groups, { screens: rest }] : groups;
+}
+
 export function AppSidebar() {
-  const config = useConfig();
   const t = useWords();
   const f = useFormat();
   const user = useCurrentUser();
@@ -51,52 +57,45 @@ export function AppSidebar() {
     return null;
   };
 
+  const item = (s: Screen) => {
+    const Icon = ICONS[s] ?? FileStack;
+    const to = pathFor(s);
+    const active = location.pathname === to || (s === "questions" && location.pathname.startsWith("/questions/"));
+    const word = status(s);
+    return (
+      <SidebarMenuItem key={s}>
+        <SidebarMenuButton asChild isActive={active} tooltip={t(`screens.${s}`)}>
+          <NavLink to={to} aria-current={active ? "page" : undefined}>
+            <Icon aria-hidden className="size-5" strokeWidth={1.75} />
+            <span>{t(`screens.${s}`)}</span>
+            {word && <span className="nav-status ml-auto text-[13px] font-normal text-muted-foreground group-data-[collapsible=icon]:hidden">{word}</span>}
+          </NavLink>
+        </SidebarMenuButton>
+        {s === "questions" && stages && (
+          <SidebarMenuBadge>
+            <Badge variant="secondary" className="rounded-full tabular-nums">
+              {f.count(stages.questions.open)}
+            </Badge>
+          </SidebarMenuBadge>
+        )}
+      </SidebarMenuItem>
+    );
+  };
+
   return (
     <Sidebar collapsible="icon">
-      <SidebarHeader>
-        <span className="truncate px-2 text-base font-medium" title={config.company.name}>
-          {config.company.shortName ?? config.company.name}
-        </span>
-      </SidebarHeader>
       <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {navScreens(user.role.screens).map((s) => {
-                const Icon = ICONS[s] ?? FileStack;
-                const to = pathFor(s);
-                const active = location.pathname === to || (s === "questions" && location.pathname.startsWith("/questions/"));
-                const word = status(s);
-                return (
-                  <SidebarMenuItem key={s}>
-                    <SidebarMenuButton asChild isActive={active} tooltip={t(`screens.${s}`)}>
-                      <NavLink to={to} aria-current={active ? "page" : undefined}>
-                        <Icon aria-hidden className="size-5" strokeWidth={1.75} />
-                        <span>{t(`screens.${s}`)}</span>
-                        {word && <span className="nav-status ml-auto text-[13px] font-normal text-muted-foreground group-data-[collapsible=icon]:hidden">{word}</span>}
-                      </NavLink>
-                    </SidebarMenuButton>
-                    {s === "questions" && stages && (
-                      <SidebarMenuBadge>
-                        <Badge variant="secondary" className="rounded-full tabular-nums">
-                          {f.count(stages.questions.open)}
-                        </Badge>
-                      </SidebarMenuBadge>
-                    )}
-                  </SidebarMenuItem>
-                );
-              })}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        <nav aria-label={t("nav.label")} className="flex flex-col">
+          {navGroups(user.role).map((g, i) => (
+            <SidebarGroup key={g.group ?? i} className="py-0">
+              {g.group && <SidebarGroupLabel id={`nav-${g.group}`}>{t(`nav.group.${g.group}`)}</SidebarGroupLabel>}
+              <SidebarGroupContent>
+                <SidebarMenu aria-labelledby={g.group ? `nav-${g.group}` : undefined}>{g.screens.map(item)}</SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+          ))}
+        </nav>
       </SidebarContent>
-      <SidebarFooter>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarUserMenu />
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarFooter>
     </Sidebar>
   );
 }

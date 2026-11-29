@@ -1,5 +1,5 @@
 // Small pieces the S5 to S9 screens share: status badge, sentences with figures in them, money lists, sections.
-import { Fragment, useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
+import { Fragment, useState, type ComponentType, type ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 import { CircleCheck, CircleX, GitCompare, LoaderCircle, TriangleAlert } from "lucide-react";
@@ -100,35 +100,6 @@ export function Section({ id, title, hint, children }: { id: string; title: Reac
       </div>
       {children}
     </section>
-  );
-}
-
-/** The h1 of a screen, focused on arrival. `status` is the one large sentence of S9. */
-export function ScreenH1({ children, status = false }: { children: ReactNode; status?: boolean }) {
-  const ref = useRef<HTMLHeadingElement>(null);
-  useEffect(() => ref.current?.focus(), []);
-  return (
-    <h1
-      ref={ref}
-      tabIndex={-1}
-      className={cn("font-semibold outline-none", status ? "text-[length:var(--gi-text-title-phone-size)] leading-[1.2] tracking-[-0.01em]" : "text-2xl leading-8 tracking-[-0.01em]")}
-    >
-      {children}
-    </h1>
-  );
-}
-
-/** The top band of S1, S5 and S9: one white card with the status sentence, its primary action and up to three facts. */
-export function StatusBand({ children }: { children: ReactNode }) {
-  return <div className="surface flex flex-col gap-4">{children}</div>;
-}
-
-/** The one large sentence of a screen (the phone "title" size, 28 px). */
-export function StatusSentence({ children, role }: { children: ReactNode; role?: "status" }) {
-  return (
-    <p {...(role ? { role } : {})} className="max-w-[40ch] text-[length:var(--gi-text-title-phone-size)] leading-[1.2] font-medium tracking-[-0.01em]">
-      {children}
-    </p>
   );
 }
 

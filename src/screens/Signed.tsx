@@ -3,9 +3,10 @@ import { Link, useParams } from "react-router-dom";
 import { useAnswers, useConfig, useCurrentUser, useEngineData, useFormat, useHandover, useQueue, useWords } from "@/app/data";
 import { pathFor } from "@/app/routes";
 import { usePageTitle } from "@/components/app/placeholder";
+import { EmptyState, PageHeader } from "@/components/app/page-header";
 import { CheckTable } from "@/components/screens/s5-s9/check-table";
 import { byAmountDesc } from "@/components/screens/s5-s9/facts";
-import { Fig, MoneyList, PageSkeleton, Rich, ScreenH1, Section, ShowAll, StatusBadge, TABLE_WRAP, useLimit } from "@/components/screens/s5-s9/ui";
+import { Fig, MoneyList, PageSkeleton, Rich, Section, ShowAll, StatusBadge, TABLE_WRAP, useLimit } from "@/components/screens/s5-s9/ui";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 export default function SignedScreen() {
@@ -27,12 +28,14 @@ export default function SignedScreen() {
   // Only one version exists: the signed one. Anything else is said plainly.
   if (!answers.signedAt || (n && n !== "1")) {
     return (
-      <div className="flex max-w-[65ch] flex-col gap-3">
-        <ScreenH1>{t("screens.signed")}</ScreenH1>
-        <p>{answers.signedAt ? t("s7.noVersion", { n: n ?? "" }) : t("s7.notSigned")}</p>
-        <Link to={answers.signedAt ? pathFor("signed", { n: 1 }) : back} className="w-fit font-medium underline underline-offset-[3px]">
-          {answers.signedAt ? t("actions.openSigned") : t("actions.back")}
-        </Link>
+      <div className="page-stack">
+        <PageHeader title={t("screens.signed")} />
+        <EmptyState>
+          <p>{answers.signedAt ? t("s7.noVersion", { n: n ?? "" }) : t("s7.notSigned")}</p>
+          <Link to={answers.signedAt ? pathFor("signed", { n: 1 }) : back} className="w-fit font-medium underline underline-offset-[3px]">
+            {answers.signedAt ? t("actions.openSigned") : t("actions.back")}
+          </Link>
+        </EmptyState>
       </div>
     );
   }
@@ -45,17 +48,14 @@ export default function SignedScreen() {
   const noteWho = (id: string) => config.users.find((u) => u.id === id)?.name ?? id;
 
   return (
-    <div className="flex flex-col gap-12">
-      <header className="flex flex-col gap-3">
-        <ScreenH1>{t("screens.signed")}</ScreenH1>
-        <div className="flex flex-wrap items-center gap-3">
-          <StatusBadge tone="verified">{t("s7.readOnly")}</StatusBadge>
-          <p className="text-base leading-6">
-            {t("s7.signedOn", { date: fmt.date(answers.signedAt), time: fmt.time(answers.signedAt), name: signerName, role: roleLabel })}
-          </p>
-        </div>
-        <p className="max-w-[65ch] text-sm text-muted-foreground">{t("status.frozen")}</p>
-      </header>
+    <div className="page-stack">
+      <PageHeader
+        title={t("screens.signed")}
+        badge={<StatusBadge tone="verified">{t("s7.readOnly")}</StatusBadge>}
+        status={t("s7.signedOn", { date: fmt.date(answers.signedAt), time: fmt.time(answers.signedAt), name: signerName, role: roleLabel })}
+      >
+        <p className="page-header-meta">{t("status.frozen")}</p>
+      </PageHeader>
 
       <Section id="still-open" title={t("s7.open.title")}>
         {open.length === 0 ? (

@@ -5,10 +5,11 @@ import { BookOpen, ChevronDown, CircleHelp, Cpu, Route } from "lucide-react";
 import { useActions, useAnswers, useArrival, useConfig, useCurrentUser, useEngineData, useFormat, useHandover, useQueue, useWords } from "@/app/data";
 import { pathFor } from "@/app/routes";
 import { usePageTitle } from "@/components/app/placeholder";
+import { PageHeader } from "@/components/app/page-header";
 import { CheckTable } from "@/components/screens/s5-s9/check-table";
 import { changesSinceHandover } from "@/components/screens/s5-s9/facts";
 import { ChangesTable, NotChecked, UnreviewedTable } from "@/components/screens/s5-s9/lists";
-import { Fact, Facts, Fig, IconList, PageSkeleton, QuestionsLink, Rich, ScreenH1, Section, StatusBadge, StatusBand } from "@/components/screens/s5-s9/ui";
+import { Fact, Facts, Fig, IconList, PageSkeleton, QuestionsLink, Rich, Section, StatusBadge } from "@/components/screens/s5-s9/ui";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
@@ -64,25 +65,43 @@ export default function HandoverScreen() {
 
   const openAmount = queue.progress.openAmount.map((m) => fmt.money(m)).join(` ${t("s59.and")} `);
   return (
-    <div className="flex flex-col gap-6">
-      <ScreenH1>{t("s5.title")}</ScreenH1>
-      <StatusBand>
-        <p className="max-w-[65ch] text-lg leading-7">
-          {open > 0 ? (
-            <Rich
-              text={t("s5.lead.open", { count: open })}
-              slots={{
-                n: <QuestionsLink label={t("s59.l.openQuestions")}>{fmt.count(open)}</QuestionsLink>,
-                amount: <QuestionsLink label={t("s59.l.openAmount")}>{openAmount}</QuestionsLink>,
-              }}
-            />
-          ) : (
-            t("s5.lead.none")
-          )}{" "}
-          {attention > 0 && <Rich text={t("s5.lead.checks", { count: attention })} slots={{ n: fmt.count(attention) }} />}{" "}
-          {h.blocked ? t("s5.lead.blocked") : t("s5.lead.free")}
-        </p>
-
+    <div className="page-stack">
+      <PageHeader
+        title={t("s5.title")}
+        actions={
+          canHandOver ? (
+            <Button className="min-w-44" disabled={busy || h.blocked} aria-describedby="handover-reason" onClick={handOver}>
+              {label}
+            </Button>
+          ) : handedOver || (answers.canSignOff && !signed) ? (
+            <Button asChild>
+              <Link to={pathFor("signOff")}>{t("s5.nextSignOff")}</Link>
+            </Button>
+          ) : undefined
+        }
+        status={
+          <>
+            {open > 0 ? (
+              <Rich
+                text={t("s5.lead.open", { count: open })}
+                slots={{
+                  n: <QuestionsLink label={t("s59.l.openQuestions")}>{fmt.count(open)}</QuestionsLink>,
+                  amount: <QuestionsLink label={t("s59.l.openAmount")}>{openAmount}</QuestionsLink>,
+                }}
+              />
+            ) : (
+              t("s5.lead.none")
+            )}{" "}
+            {attention > 0 && <Rich text={t("s5.lead.checks", { count: attention })} slots={{ n: fmt.count(attention) }} />}{" "}
+            {h.blocked ? t("s5.lead.blocked") : t("s5.lead.free")}
+          </>
+        }
+      >
+        {canHandOver && (
+          <p id="handover-reason" className="page-header-meta">
+            {h.blocked ? t("s5.reason.blocked") : t("s5.reason.openAllowed")}
+          </p>
+        )}
         {handedOver && (
           <div className="flex flex-wrap items-center gap-2" role="status">
             <StatusBadge tone={h.state === "opened" ? "verified" : "attention"}>{h.state === "opened" ? t("status.opened") : t("status.notOpened")}</StatusBadge>
@@ -93,22 +112,12 @@ export default function HandoverScreen() {
             </span>
           </div>
         )}
-        {(handedOver || (answers.canSignOff && !signed)) && (
-          <p className="text-base">
+        {canHandOver && (handedOver || answers.canSignOff) && !signed && (
+          <p>
             <Link to={pathFor("signOff")} className="font-medium underline underline-offset-[3px]">
               {t("s5.nextSignOff")}
             </Link>
           </p>
-        )}
-        {canHandOver && (
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Button className="min-w-44" disabled={busy || h.blocked} aria-describedby="handover-reason" onClick={handOver}>
-              {label}
-            </Button>
-            <p id="handover-reason" className="text-muted-foreground">
-              {h.blocked ? t("s5.reason.blocked") : t("s5.reason.openAllowed")}
-            </p>
-          </div>
         )}
         <Facts>
           <Fact label={t("s59.fact.handOver")}>{t(`status.${h.state}`)}</Fact>
@@ -116,7 +125,7 @@ export default function HandoverScreen() {
             <QuestionsLink label={t("s59.l.answeredQuestions")}>{t("s9.details.of", { a: fmt.count(queue.progress.answered), b: fmt.count(queue.progress.total) })}</QuestionsLink>
           </Fact>
         </Facts>
-      </StatusBand>
+      </PageHeader>
 
       {signed && (
         <Alert className="border-verified-edge bg-verified-surface text-verified">

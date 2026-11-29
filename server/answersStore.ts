@@ -51,8 +51,13 @@ export class AnswersStore {
   /** Run read-modify-write steps one at a time. */
   update<T>(fn: (current: AnswersFile) => { next: AnswersFile | null; result: T }): Promise<T> {
     const run = this.queue.then(() => {
-      const { next, result } = fn(this.read());
-      if (next) this.writeAtomic(next);
+      const current = this.read();
+      const { next, result } = fn(current);
+      if (next) {
+        // Stamp the fresh file object itself, so the copy the caller sends back carries the new revision.
+        next.rev = (current.rev ?? 0) + 1;
+        this.writeAtomic(next);
+      }
       return result;
     });
     this.queue = run.catch(() => undefined);

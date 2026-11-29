@@ -9,6 +9,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { PageHeading } from "@/components/app/placeholder";
 import { useActions, useAnswers, useConfig, useCurrentUser, useEngineData, useFormat, useWords } from "@/app/data";
+import { describeError, type ErrorInfo } from "@/app/errors";
 import { pathFor } from "@/app/routes";
 import { answerEffect } from "@/domain/effects";
 import { hasWord, questionTypeWords, type CustomerConfig } from "@/domain/config";
@@ -18,12 +19,13 @@ import { fromJson } from "@/domain/money";
 import { trace } from "@/domain/provenance";
 import { nextOpen } from "@/domain/queue";
 import { showField } from "@/domain/visibility";
+import { cn } from "@/lib/utils";
 import { EffectsView } from "./effects-view";
 import { AnswerPicker } from "./answer-picker";
 import { BLOCK_KEY, useFilteredGroups, useListSearch } from "./queue-list";
 import { Fig, MoneyFig, Notice, SectionHeading, useUserName } from "./shared";
 
-export function AnswerPane({ id, setFailed, failed }: { id: string; setFailed: (id: string, failed: boolean) => void; failed: boolean }) {
+export function AnswerPane({ id, setFailed, failed }: { id: string; setFailed: (id: string, error: ErrorInfo | null) => void; failed: ErrorInfo | null }) {
   const t = useWords();
   const f = useFormat();
   const config = useConfig();
@@ -46,6 +48,7 @@ export function AnswerPane({ id, setFailed, failed }: { id: string; setFailed: (
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
   const [undoing, setUndoing] = useState(false);
+  const [undoError, setUndoError] = useState<ErrorInfo | null>(null);
 
   const partnerName = (pid: string) => {
     const p = data?.partners.find((x) => x.id === pid);
@@ -96,13 +99,13 @@ export function AnswerPane({ id, setFailed, failed }: { id: string; setFailed: (
     setSaving(true);
     try {
       await actions.answer(id, pick, undefined, detail);
-      setFailed(id, false);
+      setFailed(id, null);
       const next = nextOpen(groups, id);
       nav(`${openAfter > 0 && next ? pathFor("question", { id: next }) : pathFor("questions")}${search}`, {
         state: { saved: { count: Math.max(0, openAfter), decisionId: id, userId: user?.user.id ?? "", at: new Date().toISOString() } },
       });
-    } catch {
-      setFailed(id, true);
+    } catch (e) {
+      setFailed(id, describeError(e));
     } finally {
       setSaving(false);
     }
@@ -110,10 +113,13 @@ export function AnswerPane({ id, setFailed, failed }: { id: string; setFailed: (
 
   async function undo() {
     setUndoing(true);
+    setUndoError(null);
     try {
       await actions.undo({ decisionId: id });
       setPick(null);
       setEditing(false);
+    } catch (e) {
+      setUndoError(describeError(e));
     } finally {
       setUndoing(false);
     }
@@ -144,8 +150,8 @@ export function AnswerPane({ id, setFailed, failed }: { id: string; setFailed: (
           {position >= 0 ? ` · ${t("s3.position", { n: f.count(position + 1), total: f.count(flat.length) })}` : ""}
         </p>
         <PageHeading>{decision.title}</PageHeading>
-        <p className="text-sm">
-          {item?.amount && <span className="text-muted-foreground">{t("s3.amountAffected")} </span>}
+        <p className="flex flex-wrap items-baseline gap-x-2 text-sm">
+          {item?.amount && <span className="text-muted-foreground">{t("s3.amountAffected")}</span>}
           {item?.amount ? (
             <Fig trace={`decision:${id}`} label={t("s2.label.amount", { amount: f.money(item.amount), title: decision.title })} className="text-base font-medium">
               {f.money(item.amount)}
@@ -155,8 +161,9 @@ export function AnswerPane({ id, setFailed, failed }: { id: string; setFailed: (
           )}
         </p>
         {item?.currencyMismatch && item.amount && <p className="text-sm text-muted-foreground">{t("s2.currencyNote", { engine: item.engineCurrency ?? "", currency: item.amount.currency })}</p>}
-        <p className="max-w-[65ch] text-base leading-6">{decision.question}</p>
+        <p className="mt-2 max-w-[65ch] text-base leading-6">{decision.question}</p>
         <p className="max-w-[65ch] text-sm text-muted-foreground">{typeWords.explain}</p>
+        {item?.canChangeVat && (
         <div className="flex flex-wrap gap-1.5">
           {item?.canChangeVat && (
             <Badge variant="outline" className="gap-1 rounded-sm border-attention-edge bg-attention-surface font-medium text-attention">
@@ -165,6 +172,7 @@ export function AnswerPane({ id, setFailed, failed }: { id: string; setFailed: (
             </Badge>
           )}
         </div>
+        )}
         {bulkReason && <p className="text-sm text-muted-foreground">{bulkReason}</p>}
       </header>
 
@@ -176,7 +184,7 @@ export function AnswerPane({ id, setFailed, failed }: { id: string; setFailed: (
           </SectionHeading>
           <ul className="flex flex-col gap-2">
             {notes.map((n) => (
-              <li key={n.id} className="border-l-2 border-border pl-3 text-sm">
+              <li key={n.id} className="text-sm">
                 <p>{n.text}</p>
                 <p className="text-sm text-muted-foreground">{t("s3.noteBy", { name: userName(n.userId), date: f.date(n.at) })}</p>
               </li>
@@ -185,7 +193,7 @@ export function AnswerPane({ id, setFailed, failed }: { id: string; setFailed: (
         </section>
       )}
 
-      <section aria-labelledby="s3-suggestion" className="flex flex-col gap-1">
+      <section aria-labelledby="s3-suggestion" className="flex flex-col gap-2">
         <SectionHeading id="s3-suggestion">{t("s3.suggestion")}</SectionHeading>
         {suggested ? (
           <>
@@ -200,18 +208,22 @@ export function AnswerPane({ id, setFailed, failed }: { id: string; setFailed: (
       <section aria-labelledby="s3-options" className="flex flex-col gap-3">
         <SectionHeading id="s3-options">{t("s3.options")}</SectionHeading>
         {sameEffect && <p className="text-sm text-muted-foreground">{t("s3.sameEffect", { effect: effects[0] ?? "" })}</p>}
-        <RadioGroup value={pick ?? ""} onValueChange={setPick} disabled={locked} aria-labelledby="s3-options" className="gap-2">
+        <RadioGroup value={pick ?? ""} onValueChange={setPick} disabled={locked} aria-labelledby="s3-options" className="gap-0 divide-y border-y">
           {decision.options.map((o) => (
-            <div key={o.id} className="flex items-start gap-3 rounded-lg border p-3 has-[[data-state=checked]]:border-foreground">
+            <Label
+              key={o.id}
+              htmlFor={`opt-${o.id}`}
+              className={cn("flex items-start gap-3 px-3 py-3 font-normal", locked ? "cursor-default" : "cursor-pointer hover:bg-muted/50", "has-[[data-state=checked]]:bg-muted")}
+            >
               <RadioGroupItem id={`opt-${o.id}`} value={o.id} className="mt-0.5" />
-              <Label htmlFor={`opt-${o.id}`} className="flex flex-col items-start gap-0.5 font-normal">
-                <span className="font-medium">
+              <span className="flex min-w-0 flex-col items-start gap-0.5">
+                <span className="flex flex-wrap items-baseline gap-x-2 leading-5 font-medium">
                   {o.label}
-                  {o.id === decision.suggested_option && <span className="ml-2 text-sm font-normal text-muted-foreground">{t("s3.suggestedTag")}</span>}
+                  {o.id === decision.suggested_option && <span className="status-chip">{t("s3.suggestedTag")}</span>}
                 </span>
                 {!sameEffect && <span className="text-sm text-muted-foreground">{effectOf(o)}</span>}
-              </Label>
-            </div>
+              </span>
+            </Label>
           ))}
         </RadioGroup>
         {needs && pick && (
@@ -251,45 +263,45 @@ export function AnswerPane({ id, setFailed, failed }: { id: string; setFailed: (
               {touched.invoices.map((iid) => {
                 const inv = data.invoices.find((x) => x.id === iid);
                 return (
-                  <TableRow key={`i:${iid}`} className="h-10">
-                    <TableCell className="py-2">{t("s3.kind.invoice")}</TableCell>
-                    <TableCell className="py-2 font-mono text-[13px]">
+                  <TableRow key={`i:${iid}`}>
+                    <TableCell>{t("s3.kind.invoice")}</TableCell>
+                    <TableCell className="font-mono text-[13px]">
                       <Fig trace={`invoice:${iid}`} label={t("s3.label.invoice", { id: iid })}>
                         {iid}
                       </Fig>
                     </TableCell>
-                    <TableCell className="py-2 text-right">{inv ? <MoneyFig m={fromJson(inv.booked.gross)} trace={`invoice:${iid}`} /> : <span className="text-muted-foreground">{t("trace.notInData")}</span>}</TableCell>
+                    <TableCell className="text-right">{inv ? <MoneyFig m={fromJson(inv.booked.gross)} trace={`invoice:${iid}`} /> : <span className="text-muted-foreground">{t("trace.notInData")}</span>}</TableCell>
                   </TableRow>
                 );
               })}
               {touched.transactions.map((tid) => {
                 const tx = data.bankTransactions.find((x) => x.id === tid);
                 return (
-                  <TableRow key={`t:${tid}`} className="h-10">
-                    <TableCell className="py-2">{t("s3.kind.transaction")}</TableCell>
-                    <TableCell className="py-2 font-mono text-[13px]">
+                  <TableRow key={`t:${tid}`}>
+                    <TableCell>{t("s3.kind.transaction")}</TableCell>
+                    <TableCell className="font-mono text-[13px]">
                       <Fig trace={`transaction:${tid}`} label={t("s3.label.transaction", { id: tid })}>
                         {tid}
                       </Fig>
                     </TableCell>
-                    <TableCell className="py-2 text-right">{tx ? <MoneyFig m={fromJson(tx.amount)} trace={`transaction:${tid}`} /> : <span className="text-muted-foreground">{t("trace.notInData")}</span>}</TableCell>
+                    <TableCell className="text-right">{tx ? <MoneyFig m={fromJson(tx.amount)} trace={`transaction:${tid}`} /> : <span className="text-muted-foreground">{t("trace.notInData")}</span>}</TableCell>
                   </TableRow>
                 );
               })}
               {touched.partners.map((pid) => (
-                <TableRow key={`p:${pid}`} className="h-10">
-                  <TableCell className="py-2">{t("s3.kind.partner")}</TableCell>
-                  <TableCell className="py-2">
+                <TableRow key={`p:${pid}`}>
+                  <TableCell>{t("s3.kind.partner")}</TableCell>
+                  <TableCell>
                     <Fig trace={`partner:${pid}`} label={t("s3.label.partner", { name: partnerName(pid) })}>
                       {partnerName(pid)}
                     </Fig>
                   </TableCell>
-                  <TableCell className="py-2 text-right text-muted-foreground">{t("queue.noAmount")}</TableCell>
+                  <TableCell className="text-right text-muted-foreground">{t("queue.noAmount")}</TableCell>
                 </TableRow>
               ))}
               {touched.invoices.length + touched.transactions.length + touched.partners.length === 0 && (
                 <TableRow>
-                  <TableCell colSpan={3} className="py-2 text-muted-foreground">
+                  <TableCell colSpan={3} className="text-muted-foreground">
                     {t("trace.notInData")}
                   </TableCell>
                 </TableRow>
@@ -304,12 +316,29 @@ export function AnswerPane({ id, setFailed, failed }: { id: string; setFailed: (
           tone="failed"
           title={t("s3.saveFailed")}
           actions={
-            <Button size="sm" variant="outline" onClick={() => void save()} disabled={saving}>
-              {t("app.retry")}
-            </Button>
+            failed.retry ? (
+              <Button size="sm" variant="outline" onClick={() => void save()} disabled={saving}>
+                {t("app.retry")}
+              </Button>
+            ) : undefined
           }
         >
-          {t("s3.saveFailedBody")}
+          {t(failed.key)} {failed.retry && t("s3.saveFailedBody")}
+        </Notice>
+      )}
+      {undoError && (
+        <Notice
+          tone="failed"
+          title={t("s3.undoFailed")}
+          actions={
+            undoError.retry ? (
+              <Button size="sm" variant="outline" onClick={() => void undo()} disabled={undoing}>
+                {t("app.retry")}
+              </Button>
+            ) : undefined
+          }
+        >
+          {t(undoError.key)}
         </Notice>
       )}
 

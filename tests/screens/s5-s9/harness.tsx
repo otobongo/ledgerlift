@@ -21,8 +21,8 @@ export interface Seed {
   versions?: AnswerVersion[];
   notes?: AdvisorNote[];
   mutate?: (d: EngineData) => void;
-  /** Every write answers 500. */
-  failWrites?: boolean;
+  /** Every write answers 500, or the given status and error code. */
+  failWrites?: boolean | { status: number; error: string };
   /** The journal download answers 500. */
   failJournal?: boolean;
 }
@@ -56,7 +56,7 @@ export function install(seed: Seed = {}) {
     if (url.startsWith("/api/export/journal.csv")) return seed.failJournal ? json({ error: "server_error" }, 500) : new Response("a;b\n1;2\n", { status: 200 });
     const type = commands[url];
     if (type && init?.method === "POST") {
-      if (seed.failWrites) return json({ error: "server_error" }, 500);
+      if (seed.failWrites) return typeof seed.failWrites === "object" ? json({ error: seed.failWrites.error }, seed.failWrites.status) : json({ error: "server_error" }, 500);
       const cmd = { type, ...JSON.parse(String(init.body)) } as Command;
       writes.push(`${type}:${(cmd as { kind?: string }).kind ?? ""}`);
       const r = applyCommand(file, cmd, { config, idx, now: new Date(Date.UTC(2026, 10, 28, 12, 0, tick++)).toISOString(), newId: () => `id${tick++}` });

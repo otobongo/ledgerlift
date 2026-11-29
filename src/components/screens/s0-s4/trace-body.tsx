@@ -3,13 +3,14 @@ import type { ReactNode } from "react";
 import { CircleDashed } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { useArrival, useConfig, useCurrentUser, useEngineData, useFormat, useLoadState, useWords } from "@/app/data";
-import { questionTypeWords } from "@/domain/config";
+import { useAnswers, useArrival, useConfig, useCurrentUser, useEngineData, useFormat, useLoadState, useWords } from "@/app/data";
+import { confidenceBand, hasWord, questionTypeWords, type CustomerConfig } from "@/domain/config";
+import { showField } from "@/domain/visibility";
 import { indexData, questionAmount } from "@/domain/indexes";
 import { MoneyBag, fromJson } from "@/domain/money";
 import type { AccountTrace, DecisionTrace, InvoiceTrace, LoadTrace, PartnerTrace, Trace, TotalTrace, TransactionTrace } from "@/domain/provenance";
 import { AccountingDetail, Block, MONO, Masked, Notes, Row, Rows } from "./trace-parts";
-import { DecidedBadge, Fig, MoneyFig, Notice, fill, moneyText } from "./shared";
+import { DecidedBadge, Fig, MoneyFig, Notice, fill, moneyText, useUserName } from "./shared";
 import { InvoicePaymentStatus, PartnerOpenItems } from "./positions";
 
 type RecKind = "invoice" | "transaction" | "partner" | "decision" | "load" | "account";
@@ -25,7 +26,7 @@ function IdFig({ kind, id }: { kind: RecKind; id: string }) {
 
 function IdList({ kind, ids }: { kind: RecKind; ids: string[] }) {
   const t = useWords();
-  if (!ids.length) return <span className="text-muted-foreground">{t("trace.notInData")}</span>;
+  if (!ids.length) return <span className="text-muted-foreground">{t("s4.noneLinked")}</span>;
   return (
     <span className="flex flex-wrap gap-x-3 gap-y-1">
       {ids.map((id) => (
@@ -35,13 +36,21 @@ function IdList({ kind, ids }: { kind: RecKind; ids: string[] }) {
   );
 }
 
+/** A partner by name (as the role may see it) with its id, opening the partner's source. */
 function PartnerName({ id }: { id: string }) {
   const t = useWords();
+  const config = useConfig();
+  const user = useCurrentUser();
   const p = useEngineData()?.partners.find((x) => x.id === id);
+  const s = showField(config as unknown as CustomerConfig, user?.roleId ?? "", "partnerName", p?.name);
+  const name = !p ? id : s.access === "hide" ? t("fields.hidden") : s.text || id;
   return (
-    <Fig trace={`partner:${id}`} label={t("s3.label.partner", { name: p?.name ?? id })}>
-      {p?.name ?? id}
-    </Fig>
+    <span className="inline-flex flex-wrap items-baseline gap-x-2">
+      <Fig trace={`partner:${id}`} label={t("s3.label.partner", { name })}>
+        {name}
+      </Fig>
+      {name !== id && <span className={`${MONO} text-muted-foreground`}>{id}</span>}
+    </span>
   );
 }
 
@@ -139,13 +148,13 @@ function InvoiceView({ r, raw }: { r: InvoiceTrace; raw: string }) {
             </TableHeader>
             <TableBody>
               {r.versions.map((v, i) => (
-                <TableRow key={`${v.load}:${v.row}`} className="h-10">
-                  <TableCell className="py-2">{`${r.invoice.id} v${i + 1}`}</TableCell>
-                  <TableCell className="py-2">
+                <TableRow key={`${v.load}:${v.row}`}>
+                  <TableCell>{`${r.invoice.id} v${i + 1}`}</TableCell>
+                  <TableCell>
                     <IdFig kind="load" id={v.load} />
                   </TableCell>
-                  <TableCell className="py-2 text-right tabular-nums">{f.money(fromJson(v.gross_in_export))}</TableCell>
-                  <TableCell className="py-2">{[v.booked ? t("trace.booked") : "", v.latest ? t("trace.latest") : ""].filter(Boolean).join(", ")}</TableCell>
+                  <TableCell className="text-right tabular-nums">{f.money(fromJson(v.gross_in_export))}</TableCell>
+                  <TableCell>{[v.booked ? t("trace.booked") : "", v.latest ? t("trace.latest") : ""].filter(Boolean).join(", ")}</TableCell>
                 </TableRow>
               ))}
             </TableBody>
@@ -202,28 +211,28 @@ function InvoiceView({ r, raw }: { r: InvoiceTrace; raw: string }) {
           </TableHeader>
           <TableBody>
             {r.postings.map((p) => (
-              <TableRow key={p.line} className="h-9">
-                <TableCell className="py-2">
+              <TableRow key={p.line}>
+                <TableCell>
                   <Fig trace={`account:${p.account}`} label={t("s4.crumb.account", { id: p.account })} className={MONO}>
                     {p.account}
                   </Fig>
                 </TableCell>
-                <TableCell className="py-2 whitespace-normal">
+                <TableCell className="whitespace-normal">
                   {p.accountName ?? t("trace.notInData")}
                   {p.isVat ? ` (${t("s4.vat")}, ${f.percent(r.vat.ratePercent)})` : ""}
                 </TableCell>
-                <TableCell className="py-2 text-right tabular-nums">{p.debit.minor === 0n ? "" : f.money(p.debit, { code: false })}</TableCell>
-                <TableCell className="py-2 text-right tabular-nums">{p.credit.minor === 0n ? "" : f.money(p.credit, { code: false })}</TableCell>
+                <TableCell className="text-right tabular-nums">{p.debit.minor === 0n ? "" : f.money(p.debit, { code: false })}</TableCell>
+                <TableCell className="text-right tabular-nums">{p.credit.minor === 0n ? "" : f.money(p.credit, { code: false })}</TableCell>
               </TableRow>
             ))}
           </TableBody>
           <TableFooter>
             <TableRow className="row-total">
-              <TableCell className="py-2" colSpan={2}>
+              <TableCell colSpan={2}>
                 {t("s4.sum")}
               </TableCell>
-              <TableCell className="py-2 text-right tabular-nums">{f.money(r.postingTotals.debit, { code: false })}</TableCell>
-              <TableCell className="py-2 text-right tabular-nums">{f.money(r.postingTotals.credit, { code: false })}</TableCell>
+              <TableCell className="text-right tabular-nums">{f.money(r.postingTotals.debit, { code: false })}</TableCell>
+              <TableCell className="text-right tabular-nums">{f.money(r.postingTotals.credit, { code: false })}</TableCell>
             </TableRow>
           </TableFooter>
         </Table>
@@ -339,38 +348,90 @@ function PartnerView({ r, raw }: { r: PartnerTrace; raw: string }) {
 }
 
 // --- Question ---
+// Leads with the number: what it is, the records it is built from, who decided and how sure, the records it touches.
+// The question itself, its options and their effects stay on the question screen.
 
 function DecisionView({ r, raw }: { r: DecisionTrace; raw: string }) {
   const t = useWords();
   const f = useFormat();
   const config = useConfig();
+  const answers = useAnswers();
+  const userName = useUserName();
   const d = r.decision;
   const all = useEngineData();
   const qa = all ? questionAmount(indexData(all), d) : { amount: d.amount_affected, engineCurrency: d.amount_affected?.currency ?? null, currencyMismatch: false };
   const suggested = d.options.find((o) => o.id === d.suggested_option);
+  const state = answers?.byDecision.get(d.id);
+  const answeredWith = state?.optionId ? d.options.find((o) => o.id === state.optionId) : undefined;
+  const latest = state?.latest ?? null;
+  const band = d.confidence !== undefined ? t(`confidenceBands.${confidenceBand(config as unknown as CustomerConfig, d.confidence)}`) : null;
+  const engineStatus = hasWord(config.words, `status.${d.status}`) ? t(`status.${d.status}`) : d.status;
+  const typeLabel = questionTypeWords(config.words, d.type).label;
   return (
     <>
-      <Title sub={questionTypeWords(config.words, d.type).label}>{d.title}</Title>
-      <p className="max-w-[65ch]">{d.question}</p>
-      <Block title={t("s3.suggestion")}>
-        {suggested ? (
-          <>
-            <p className="font-medium">{suggested.label}</p>
-            <p className="max-w-[65ch] text-sm text-muted-foreground">{d.why_suggested ?? t("queue.noReason")}</p>
-          </>
-        ) : (
-          <p>{t("queue.noSuggestion")}</p>
-        )}
+      <header className="flex flex-col gap-1">
+        <p className="text-sm text-muted-foreground">{qa.amount ? t("s4.decision.amountLabel") : typeLabel}</p>
+        <h3 className="text-2xl leading-8 font-semibold tabular-nums">{qa.amount ? f.money(fromJson(qa.amount)) : d.title}</h3>
+        {qa.currencyMismatch && qa.amount && <p className="text-sm text-muted-foreground">{t("s2.currencyNote", { engine: qa.engineCurrency ?? "", currency: qa.amount.currency })}</p>}
+        {qa.amount && <p className="mt-1 max-w-[65ch] text-sm">{d.title}</p>}
+        <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+          <span className="status-chip">{answeredWith ? t("status.answered") : t("status.open")}</span>
+          {qa.amount ? typeLabel : t("queue.noAmount")}
+        </p>
+      </header>
+
+      <Block title={t("s4.decision.builtFrom")}>
+        <Rows>
+          {d.references.map((ref, i) => {
+            const source = ref.file && ref.row !== undefined ? t("s4.decision.sourceRow", { row: String(ref.row), file: ref.file }) : null;
+            if (ref.invoice) {
+              const inv = all?.invoices.find((x) => x.id === ref.invoice);
+              return (
+                <Row key={`i${i}`} label={t("s3.kind.invoice")}>
+                  <span className="flex flex-wrap items-baseline gap-x-2">
+                    <IdFig kind="invoice" id={ref.invoice} />
+                    {inv && (
+                      <span className="text-muted-foreground">
+                        {t("s4.grossWord")} <MoneyFig m={fromJson(inv.booked.gross)} trace={`invoice:${ref.invoice}`} />
+                      </span>
+                    )}
+                  </span>
+                  {source && <span className="block text-muted-foreground">{source}</span>}
+                </Row>
+              );
+            }
+            if (ref.transaction) {
+              const tx = all?.bankTransactions.find((x) => x.id === ref.transaction);
+              return (
+                <Row key={`t${i}`} label={t("s3.kind.transaction")}>
+                  <span className="flex flex-wrap items-baseline gap-x-2">
+                    <IdFig kind="transaction" id={ref.transaction} />
+                    {tx && <MoneyFig m={fromJson(tx.amount)} trace={`transaction:${ref.transaction}`} />}
+                  </span>
+                  {tx && <span className="block text-muted-foreground">{f.date(tx.booking_date)}</span>}
+                </Row>
+              );
+            }
+            if (ref.partner) {
+              return (
+                <Row key={`p${i}`} label={t("s3.kind.partner")}>
+                  <PartnerName id={ref.partner} />
+                  {source && <span className="block text-muted-foreground">{source}</span>}
+                </Row>
+              );
+            }
+            return null;
+          })}
+        </Rows>
       </Block>
-      <Block title={t("s3.options")}>
-        <ul className="flex flex-col gap-1 text-sm">
-          {d.options.map((o) => (
-            <li key={o.id}>
-              <span className="font-medium">{o.label}</span> <span className="text-muted-foreground">{o.effect}</span>
-            </li>
-          ))}
-        </ul>
+
+      <Block title={t("s4.who")}>
+        <p className="max-w-[65ch]">
+          {answeredWith && latest ? t("s4.decision.answered", { name: userName(latest.userId), date: f.date(latest.at), option: answeredWith.label }) : t("s4.decision.notAnswered")}{" "}
+          {suggested ? (band ? t("s4.decision.suggests", { option: suggested.label, band }) : t("s4.decision.suggestsNoBand", { option: suggested.label })) : t("s4.decision.noSuggestion")}
+        </p>
       </Block>
+
       <Block title={t("s3.records")}>
         <Rows>
           <Row label={t("s3.kind.invoice")}>
@@ -381,47 +442,52 @@ function DecisionView({ r, raw }: { r: DecisionTrace; raw: string }) {
           </Row>
           <Row label={t("s3.kind.partner")}>
             {r.partners.length ? (
-              <span className="flex flex-wrap gap-x-3">
+              <span className="flex flex-col gap-1">
                 {r.partners.map((id) => (
                   <PartnerName key={id} id={id} />
                 ))}
               </span>
             ) : (
-              <span className="text-muted-foreground">{t("trace.notInData")}</span>
+              <span className="text-muted-foreground">{t("s4.noneLinked")}</span>
             )}
           </Row>
-          {qa.amount && (
-            <Row label={t("s3.col.amount")}>
-              <PlainAmount m={fromJson(qa.amount)} />
-              {qa.currencyMismatch && <span className="block text-sm text-muted-foreground">{t("s2.currencyNote", { engine: qa.engineCurrency ?? "", currency: qa.amount.currency })}</span>}
-            </Row>
-          )}
-          {d.confidence !== undefined && <Row label={t("s4.acc.confidenceLabel")}>{f.confidence(d.confidence)}</Row>}
         </Rows>
       </Block>
+
       <AccountingDetail>
         <Rows>
+          <Row label={t("s4.decision.id")}>
+            <span className={MONO}>{d.id}</span>
+          </Row>
+          <Row label={t("s4.decision.type")}>
+            <span className={MONO}>{d.type}</span>
+          </Row>
+          {d.confidence !== undefined && <Row label={t("s4.acc.confidenceLabel")}>{t("s4.decision.confidence", { value: f.confidence(d.confidence), line: f.confidence(config.thresholds.reviewLine) })}</Row>}
+          {d.why_suggested && <Row label={t("s4.decision.reason")}>{d.why_suggested}</Row>}
           <Row label={t("s4.acc.source")}>
             {r.sourceRows.length ? (
               r.sourceRows.map((s) => (
-                <span key={`${s.file}:${s.row}`} className={`${MONO} block`}>
-                  {s.file}, {t("s4.row", { row: s.row })}
+                <span key={`${s.file}:${s.row}`} className="block">
+                  <span className={MONO}>{s.file}</span>, {t("s4.row", { row: s.row })}
                 </span>
               ))
             ) : (
-              <span className="text-muted-foreground">{t("trace.notInData")}</span>
+              <span className="text-muted-foreground">{t("s4.noneLinked")}</span>
             )}
           </Row>
-          <Row label={t("s4.decision.status")}>{d.status}</Row>
+          {Object.entries(r.partnerVia).map(([pid, iid]) => (
+            <Row key={pid} label={t("s3.kind.partner")}>
+              <span className={MONO}>{pid}</span> {t("s4.decision.partnerVia", { id: iid })}
+            </Row>
+          ))}
+          <Row label={t("s4.decision.engineStatus")}>
+            <span className="status-chip">{engineStatus}</span>
+          </Row>
         </Rows>
       </AccountingDetail>
       <Notes figure={raw} />
     </>
   );
-}
-
-function PlainAmount({ m }: { m: ReturnType<typeof fromJson> }) {
-  return <span className="tabular-nums">{useFormat().money(m)}</span>;
 }
 
 // --- Load ---
@@ -520,11 +586,11 @@ function TotalView({ r }: { r: TotalTrace }) {
               {r.madeOf.map((m) => {
                 const [kind = "invoice", id = ""] = [m.ref.slice(0, m.ref.indexOf(":")), m.ref.slice(m.ref.indexOf(":") + 1)];
                 return (
-                  <TableRow key={m.ref} className="h-10">
-                    <TableCell className="py-2">
+                  <TableRow key={m.ref}>
+                    <TableCell>
                       <IdFig kind={kind as RecKind} id={id} />
                     </TableCell>
-                    <TableCell className="py-2 text-right">{m.amount ? <MoneyFig m={m.amount} trace={m.ref} /> : <span className="text-muted-foreground">{t("queue.noAmount")}</span>}</TableCell>
+                    <TableCell className="text-right">{m.amount ? <MoneyFig m={m.amount} trace={m.ref} /> : <span className="text-muted-foreground">{t("queue.noAmount")}</span>}</TableCell>
                   </TableRow>
                 );
               })}
@@ -532,10 +598,10 @@ function TotalView({ r }: { r: TotalTrace }) {
             <TableFooter>
               {sumList.map((s) => (
                 <TableRow key={s.currency} className="font-semibold">
-                  <TableCell className="py-2">
+                  <TableCell>
                     {t("s4.sum")} ({s.currency})
                   </TableCell>
-                  <TableCell className="py-2 text-right tabular-nums">{f.money(s)}</TableCell>
+                  <TableCell className="text-right tabular-nums">{f.money(s)}</TableCell>
                 </TableRow>
               ))}
             </TableFooter>
@@ -602,7 +668,7 @@ export function TraceBody({ raw, result }: { raw: string; result: Trace | null }
     }
   }
   return (
-    <div className="flex flex-col gap-6 overflow-y-auto px-4 pb-8">
+    <div className="sheet-body flex flex-col gap-6 overflow-y-auto">
       {arrival?.anyLoadRunning && (
         <Notice tone="notFinal" title={t("status.notFinal")}>
           {t("s4.running")}

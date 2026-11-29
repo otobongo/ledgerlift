@@ -123,6 +123,32 @@ describe("S2 Questions", () => {
   });
 });
 
+describe("S2 rows without an amount", () => {
+  it("shows the full partner name, a short no-amount word, and a disabled checkbox with its reason", async () => {
+    setup({ user: "finance-lead" });
+    renderAt("/questions");
+    await screen.findByRole("heading", { level: 1, name: "Questions" });
+    const group = screen.getByRole("region", { name: "Customer 018" });
+    const head = within(group).getByRole("heading", { level: 2, name: "Customer 018" });
+    expect(head).not.toHaveClass("truncate");
+    expect(within(group).queryByText(/No amount on this question/)).not.toBeInTheDocument();
+    const row = within(group).getByText("Customer 018 has no country").closest("li")!;
+    expect(within(row).getByText("No amount")).toBeInTheDocument();
+    const box = within(row).getByRole("checkbox");
+    expect(box).toBeDisabled();
+    expect(box.getAttribute("title")).toBeTruthy();
+  });
+
+  it("marks only the open question's row as selected", async () => {
+    setup({ user: "finance-lead" });
+    renderAt("/questions/D0166");
+    await screen.findByRole("heading", { level: 1, name: "Customer 018 has no country" });
+    const marked = [...document.querySelectorAll("li[data-selected]")];
+    expect(marked.length).toBe(1);
+    expect(marked[0]!.textContent).toContain("Customer 018 has no country");
+  });
+});
+
 describe("S2 calm queue", () => {
   it("shows the bulk bar only once a row is selected, and the select link in the list header", async () => {
     setup({ user: "finance-lead" });

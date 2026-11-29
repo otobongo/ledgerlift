@@ -292,3 +292,43 @@ What they got wrong: _(Otee to fill in)_
 - **Otee must run:** the fixtures command again, so the scrub fix takes effect.
 - **What Otee changed or overrode:** _(Otee to fill in)_
 - **Transcript:** [round7-erp-build.md](transcripts/round7-erp-build.md)
+
+## 2026-11-29, Frontend engineering review (sub-agent)
+
+- **Task and agent:** Otee ran the Frontend Engineer skill: "review this app and tell me what can be improved". Review only, one general-purpose agent, Sonnet 5.5, high effort, following the skill's architecture, performance, accessibility, testing, API and React references. Report: `docs/frontend-review.md`.
+- **What came back:** findings in seven areas with file and line, a top-10 list with effort, and what to keep. Top five: no served production path (the API is mounted only on the dev server); undo fails silently, every save error reads as "retry" even when the server says frozen or already signed, and no error boundary; out-of-order save responses can overwrite newer answers in the UI; the advisor's VAT table can render up to 1,770 rows of unmemoised components; two duplicated UI kits from the parallel screen agents and 11 casts hiding a config type mismatch.
+- **What was wrong, and how it was caught:** nothing found false. The orchestrator confirmed the top four in the code (only `configureServer` in `server/plugin.ts` and no preview or serve script; `void undo()` in the answer pane; no error boundary in `src/`; every command response overwrites the answers state). The agent noted the report file changed on disk after it wrote it and did not look at the change.
+- **What Otee changed or overrode:** _(Otee to fill in)_
+- **Transcript:** [round8-frontend-review.md](transcripts/round8-frontend-review.md)
+
+## 2026-11-29, Engineering fixes before Monday (sub-agent)
+
+- **Task and agent:** fix the three before-Monday items of `docs/frontend-review.md` (Otee's go-ahead). Sonnet 5.5, high effort (code, not design).
+- **What came back:** the API mounted on the preview server too, with `npm run serve` (build, then serve at 127.0.0.1:4173), checked by the agent on a real build; one map from server error codes to messages (`src/app/errors.ts`), Try again only where a retry can work, undo errors shown, an error boundary around the routed screen that keeps sidebar and header; a revision counter on the answers file so an older response never replaces a newer one (failing test first with two saves answered in reverse order). 328 tests (from 291), typecheck clean, detector `[]`.
+- **What was wrong, and how it was caught:** the agent ran one read-only `git diff --stat` against its brief and reported it. Not done (outside the three): hand-over and sign-off errors still use their fixed messages; no boundary around the trace sheet body. Orchestrator checks: tests and typecheck re-run, no assertion removed from existing tests, `serve` script present.
+- **What Otee changed or overrode:** _(Otee to fill in)_
+- **Transcript:** [round8-eng-fixes.md](transcripts/round8-eng-fixes.md)
+
+## 2026-11-29, Layout and spacing check (sub-agent, Opus, report only)
+
+- **Task and agent:** check layout, header and spacing against a console-style layout reference Otee supplied (structure only), report before any fix. Opus 5.5, high effort. Report: `docs/layout-review.md`.
+- **What came back:** two different shells by role (owner without sidebar, role switch in different places and forms), a 56 px non-sticky header not spanning the window, two nested `main` landmarks, the content left edge and max width varying by page, inconsistent gaps and table padding, no page header row with the action on the right, filters off GInspired scale; a target layout (64 px sticky full-width top bar with company name linking to the start page and one role switch at top right, 256 px sidebar, content max 1200, 48 px side padding, title row with action, 36 px filter chips, 44 px table rows) and ten questions.
+- **What was wrong, and how it was caught:** nothing found false; the orchestrator confirmed the nested `main` in the code. The reference screenshots contained personal details; the brief told the agent to describe structure only.
+- **What Otee changed or overrode:** _(Otee to fill in)_
+- **Transcript:** [round9-layout-review.md](transcripts/round9-layout-review.md)
+
+## 2026-11-29, Building the new layout (sub-agent, Opus)
+
+- **Task and agent:** build the approved layout from `docs/layout-review.md` with Otee's decisions (owner without sidebar, width 1200, actions in the title row). Opus 5.5, high effort.
+- **What came back:** one 64 px sticky full-width app bar with the company name linking to the start page and one role switch at top right on every page; a 256 px grouped sidebar (groups from a new optional config field) for finance lead and advisor; the owner full width; one `main`; a page template with title, action on the right and status below; 44 px table rows with a dense variant; pill filter chips; reserved scrollbar space. 39 files, 328 tests, typecheck clean, detector `[]`; 11 override lines, each `upstream: asked`. The agent checked all three roles live and fixed a clipped note column.
+- **What was wrong, and how it was caught:** two test assertions changed where the markup moved (sidebar list split into groups; the breadcrumb Otee removed became a check on the company-name link); the orchestrator counted them in the diff and both still assert the same behavior. New sidebar words showed as raw keys until the preview was restarted (known: words load at start-up). The advisor's grouping with no label was the agent's own choice. Not checked: widths below 1440, handed-over and signed states.
+- **What Otee changed or overrode:** _(Otee to fill in)_
+- **Transcript:** [round9-layout-build.md](transcripts/round9-layout-build.md)
+
+## 2026-11-29, Questions screen and source panel redesign (sub-agent, Opus)
+
+- **Task and agent:** fix the Questions list, the question detail and the source side panel from Otee's screenshots, after first mapping what data each section shows and for whom; a second screenshot (no-amount row) added mid-run. Opus 5.5, high effort.
+- **What came back:** the panel no longer repeats the question; it leads with the amount affected, what it is built from, who decided and how sure (band word for the finance lead, value in accounting detail), records it touches with "None linked" instead of "Not in the data" for rows that do not apply; partner resolved through the linked invoice (bug, failing tests first); full group names, two-line titles, aligned amounts, compact chips, one toolbar row, filters sized to fit; disabled checkboxes drawn as disabled; only the open row tinted. 333 tests, no existing assertion changed, typecheck clean, detector `[]`.
+- **What was wrong, and how it was caught:** the agent tried to stop the preview server to load new words and was refused by the safety check (correctly: the orchestrator started it); the orchestrator restarted it and checked the queue live. Not checked by eye: the invoice and advisor panels (the agent read their text only).
+- **What Otee changed or overrode:** _(Otee to fill in)_
+- **Transcript:** [round9-questions.md](transcripts/round9-questions.md)

@@ -112,7 +112,7 @@ function PositionTable({ group, top }: { group: PositionGroup; top: number }) {
     });
   return (
     <div className="flex flex-col gap-2">
-      <Table className="stack-table">
+      <Table className="stack-table" data-dense="">
         <TableHeader>
           <TableRow>
             <SortHead k="partner" sort={sort} toggle={toggle}>
@@ -132,26 +132,26 @@ function PositionTable({ group, top }: { group: PositionGroup; top: number }) {
           return (
             <TableBody key={cur}>
               <TableRow className="row-group">
-                <TableCell colSpan={4} className="py-2 text-[13px] font-medium text-muted-foreground">
+                <TableCell colSpan={4} className="text-[13px] font-medium text-muted-foreground">
                   {cur}
                 </TableCell>
               </TableRow>
               {shown.map((p) => {
                 const name = label(p, collides(p));
                 return (
-                  <TableRow key={`${p.partnerId}:${cur}`} className="h-10">
-                    <TableCell data-label={t("pos.col.partner")} className="max-w-[32ch] truncate py-1.5" title={name}>
+                  <TableRow key={`${p.partnerId}:${cur}`}>
+                    <TableCell data-label={t("pos.col.partner")} className="max-w-[32ch] truncate" title={name}>
                       <Fig trace={`partner:${p.partnerId}`} label={t("s1.label.partner", { name })}>
                         {name}
                       </Fig>
                     </TableCell>
-                    <TableCell data-label={t("pos.col.invoices")} className={`${NUM} py-1.5`}>
+                    <TableCell data-label={t("pos.col.invoices")} className={NUM}>
                       {p.invoicesOpen.minor === 0n ? "" : f.money(p.invoicesOpen, { code: false })}
                     </TableCell>
-                    <TableCell data-label={t("pos.col.credits")} className={`${NUM} py-1.5`}>
+                    <TableCell data-label={t("pos.col.credits")} className={NUM}>
                       {p.creditsOpen.minor + p.overpaid.minor === 0n ? "" : f.money({ currency: cur, minor: p.creditsOpen.minor + p.overpaid.minor }, { code: false })}
                     </TableCell>
-                    <TableCell data-label={t("pos.col.balance")} className={`${NUM} py-1.5`}>
+                    <TableCell data-label={t("pos.col.balance")} className={NUM}>
                       <Fig trace={`partner:${p.partnerId}`} label={t("pos.partnerBalance", { currency: cur })}>
                         {f.money(p.balance, { code: false })}
                       </Fig>
@@ -160,10 +160,10 @@ function PositionTable({ group, top }: { group: PositionGroup; top: number }) {
                 );
               })}
               <TableRow className="row-subtotal">
-                <TableCell colSpan={3} className="py-2">
+                <TableCell colSpan={3}>
                   {t("pos.subtotal", { currency: cur })}
                 </TableCell>
-                <TableCell className={`${NUM} py-2`}>{f.money(sub, { code: false })}</TableCell>
+                <TableCell className={NUM}>{f.money(sub, { code: false })}</TableCell>
               </TableRow>
             </TableBody>
           );
@@ -245,7 +245,7 @@ export function PartnerOpenItems({ partnerId }: { partnerId: string }) {
   return (
     <div className="flex flex-col gap-2">
       {list.map((p) => (
-        <Table key={`${p.direction}:${p.currency}`}>
+        <Table data-dense="" key={`${p.direction}:${p.currency}`}>
           <TableHeader>
             <TableRow>
               <TableHead>{t("pos.col.document")}</TableHead>
@@ -264,28 +264,28 @@ export function PartnerOpenItems({ partnerId }: { partnerId: string }) {
           </TableHeader>
           <TableBody>
             {[...p.items].sort(cmp).map((i) => (
-              <TableRow key={`${i.invoiceId}:${i.kind}`} className="h-9">
-                <TableCell className="py-1.5 font-mono text-[13px]">
+              <TableRow key={`${i.invoiceId}:${i.kind}`}>
+                <TableCell className="font-mono text-[13px]">
                   <Fig trace={`invoice:${i.invoiceId}`} label={t("s3.label.invoice", { id: i.invoiceId })}>
                     {i.invoiceId}
                   </Fig>
                 </TableCell>
-                <TableCell className="py-1.5">{t(`pos.kind.${i.kind}`)}</TableCell>
-                <TableCell className="py-1.5">{f.date(i.date)}</TableCell>
-                <TableCell className="py-1.5">{f.date(i.dueDate)}</TableCell>
-                <TableCell className="py-1.5">
+                <TableCell>{t(`pos.kind.${i.kind}`)}</TableCell>
+                <TableCell>{f.date(i.date)}</TableCell>
+                <TableCell>{f.date(i.dueDate)}</TableCell>
+                <TableCell>
                   <PaymentChip word={i.status} />
                 </TableCell>
-                <TableCell className={`${NUM} py-1.5`}>{f.money(i.amount, { code: false })}</TableCell>
+                <TableCell className={NUM}>{f.money(i.amount, { code: false })}</TableCell>
               </TableRow>
             ))}
           </TableBody>
           <TableFooter>
             <TableRow className="row-total">
-              <TableCell colSpan={5} className="py-2">
+              <TableCell colSpan={5}>
                 {t("pos.partnerBalance", { currency: p.currency })}
               </TableCell>
-              <TableCell className={`${NUM} py-2`}>{f.money(p.balance, { code: false })}</TableCell>
+              <TableCell className={NUM}>{f.money(p.balance, { code: false })}</TableCell>
             </TableRow>
           </TableFooter>
         </Table>
@@ -309,7 +309,7 @@ export function AccountBalancesTable() {
   return (
     <div className="flex flex-col gap-2">
       <p className="max-w-[72ch] text-sm text-muted-foreground">{t("acc.hint")}</p>
-      <Table className="stack-table">
+      <Table className="stack-table" data-dense="">
         <TableHeader>
           <TableRow>
             <TableHead>{t("acc.col.account")}</TableHead>
@@ -324,48 +324,48 @@ export function AccountBalancesTable() {
           return (
             <TableBody key={g.type}>
               <TableRow className="row-group">
-                <TableCell colSpan={5} className="py-2 text-[13px] font-medium text-muted-foreground">
+                <TableCell colSpan={5} className="text-[13px] font-medium text-muted-foreground">
                   {type}
                 </TableCell>
               </TableRow>
               {g.rows.map((r) => (
-                <TableRow key={r.account} className="h-9">
-                  <TableCell data-label={t("acc.col.account")} className="py-1.5 font-mono text-[13px]">
+                <TableRow key={r.account}>
+                  <TableCell data-label={t("acc.col.account")} className="font-mono text-[13px]">
                     <Fig trace={`account:${r.account}`} label={t("s4.crumb.account", { id: r.account })}>
                       {r.account}
                     </Fig>
                   </TableCell>
-                  <TableCell data-label={t("acc.col.name")} className="py-1.5 whitespace-normal">
+                  <TableCell data-label={t("acc.col.name")} className="whitespace-normal">
                     {r.name ?? <span className="text-muted-foreground">{t("trace.notInData")}</span>}
                   </TableCell>
-                  <TableCell data-label={t("acc.col.debit", { currency: cur })} className={`${NUM} py-1.5`}>{m(r.debit)}</TableCell>
-                  <TableCell data-label={t("acc.col.credit", { currency: cur })} className={`${NUM} py-1.5`}>{m(r.credit)}</TableCell>
-                  <TableCell data-label={t("acc.col.balance", { currency: cur })} className={`${NUM} py-1.5`}>{m(r.balance)}</TableCell>
+                  <TableCell data-label={t("acc.col.debit", { currency: cur })} className={NUM}>{m(r.debit)}</TableCell>
+                  <TableCell data-label={t("acc.col.credit", { currency: cur })} className={NUM}>{m(r.credit)}</TableCell>
+                  <TableCell data-label={t("acc.col.balance", { currency: cur })} className={NUM}>{m(r.balance)}</TableCell>
                 </TableRow>
               ))}
               <TableRow className="row-subtotal">
-                <TableCell colSpan={2} className="py-2">
+                <TableCell colSpan={2}>
                   {t("acc.subtotal", { type })}
                 </TableCell>
-                <TableCell className={`${NUM} py-2`}>{m(g.debit)}</TableCell>
-                <TableCell className={`${NUM} py-2`}>{m(g.credit)}</TableCell>
-                <TableCell className={`${NUM} py-2`}>{m(g.balance)}</TableCell>
+                <TableCell className={NUM}>{m(g.debit)}</TableCell>
+                <TableCell className={NUM}>{m(g.credit)}</TableCell>
+                <TableCell className={NUM}>{m(g.balance)}</TableCell>
               </TableRow>
             </TableBody>
           );
         })}
         <TableFooter>
           <TableRow className="row-total">
-            <TableCell colSpan={2} className="py-2">
+            <TableCell colSpan={2}>
               {t("acc.total")}
             </TableCell>
-            <TableCell className={`${NUM} py-2`}>
+            <TableCell className={NUM}>
               <Fig trace="total:balance" label={t("acc.total")}>
                 {m(b.debit)}
               </Fig>
             </TableCell>
-            <TableCell className={`${NUM} py-2`}>{m(b.credit)}</TableCell>
-            <TableCell className={`${NUM} py-2`}>{m(b.balance)}</TableCell>
+            <TableCell className={NUM}>{m(b.credit)}</TableCell>
+            <TableCell className={NUM}>{m(b.balance)}</TableCell>
           </TableRow>
         </TableFooter>
       </Table>
@@ -402,9 +402,9 @@ export function AccountTypeTotals() {
         </TableHeader>
         <TableBody>
           {b.groups.map((g) => (
-            <TableRow key={g.type} className="h-9">
-              <TableCell className="py-1.5">{t(`acc.type.${["asset", "liability", "revenue", "expense"].includes(g.type) ? g.type : "unknown"}`)}</TableCell>
-              <TableCell className={`${NUM} py-1.5`}>{f.money(g.balance, { code: false })}</TableCell>
+            <TableRow key={g.type}>
+              <TableCell>{t(`acc.type.${["asset", "liability", "revenue", "expense"].includes(g.type) ? g.type : "unknown"}`)}</TableCell>
+              <TableCell className={NUM}>{f.money(g.balance, { code: false })}</TableCell>
             </TableRow>
           ))}
         </TableBody>

@@ -5,13 +5,14 @@ import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Textarea } from "@/components/ui/textarea";
 import { useActions, useAnswers, useConfig, useCurrentUser, useFormat, useWords } from "@/app/data";
+import { describeError, type ErrorInfo } from "@/app/errors";
 import type { CustomerConfig, PersonalField } from "@/domain/config";
 import { showField } from "@/domain/visibility";
 import { Notice, useUserName } from "./shared";
 
 export function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-2">
+    <section className="flex flex-col gap-3">
       <h3 className="text-base leading-6 font-semibold">{title}</h3>
       {children}
     </section>
@@ -19,7 +20,7 @@ export function Block({ title, children }: { title: string; children: ReactNode 
 }
 
 export function Rows({ children }: { children: ReactNode }) {
-  return <dl className="grid grid-cols-[minmax(7rem,10rem)_1fr] gap-x-4 gap-y-1.5 text-sm">{children}</dl>;
+  return <dl className="grid grid-cols-[9rem_minmax(0,1fr)] gap-x-4 gap-y-2 text-sm">{children}</dl>;
 }
 
 export function Row({ label, children }: { label: string; children: ReactNode }) {
@@ -111,6 +112,7 @@ export function Notes({ figure }: { figure: string }) {
   const name = useUserName();
   const [text, setText] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const [error, setError] = useState<ErrorInfo | null>(null);
   const [sentAt, setSentAt] = useState("");
   const notes = (answers?.notes ?? []).filter((n) => n.figure === figure);
   const canNote = !!user?.can("note");
@@ -118,12 +120,14 @@ export function Notes({ figure }: { figure: string }) {
   async function send() {
     if (!text.trim()) return;
     setState("sending");
+    setError(null);
     try {
       await actions.addNote(figure, text.trim());
       setSentAt(new Date().toISOString());
       setText("");
       setState("sent");
-    } catch {
+    } catch (e) {
+      setError(describeError(e));
       setState("failed");
     }
   }
@@ -132,7 +136,7 @@ export function Notes({ figure }: { figure: string }) {
       {notes.length > 0 && (
         <ul className="flex flex-col gap-2">
           {notes.map((n) => (
-            <li key={n.id} className="border-l-2 border-border pl-3 text-sm">
+            <li key={n.id} className="text-sm">
               <p>{n.text}</p>
               <p className="text-sm text-muted-foreground">{t("s3.noteBy", { name: name(n.userId), date: f.date(n.at) })}</p>
             </li>
@@ -152,17 +156,19 @@ export function Notes({ figure }: { figure: string }) {
             <span className="text-sm text-muted-foreground">{t("s4.notes.hint")}</span>
           </div>
           {state === "sent" && <Notice tone="changed">{t("s4.notes.sent", { date: f.date(sentAt) })}</Notice>}
-          {state === "failed" && (
+          {state === "failed" && error && (
             <Notice
               tone="failed"
               title={t("s4.notes.failed")}
               actions={
-                <Button size="sm" variant="outline" onClick={() => void send()}>
-                  {t("app.retry")}
-                </Button>
+                error.retry ? (
+                  <Button size="sm" variant="outline" onClick={() => void send()}>
+                    {t("app.retry")}
+                  </Button>
+                ) : undefined
               }
             >
-              {t("s4.notes.textStays")}
+              {t(error.key)} {t("s4.notes.textStays")}
             </Notice>
           )}
         </div>

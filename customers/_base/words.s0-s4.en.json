@@ -1,4 +1,12 @@
 {
+  "nav": {
+    "label": "Pages",
+    "toggle": "Show or hide the page list",
+    "group": {
+      "books": "Books",
+      "handover": "Hand-over"
+    }
+  },
   "s0": {
     "intro": "Pick who you are for this demo. Each person lands on the screen their role needs first.",
     "noUsers": "No users are set up for this customer. Add them in the customer config.",
@@ -204,7 +212,8 @@
     "groupProgress": "{answered} of {total} answered",
     "collapseAll": "Collapse all",
     "expandAll": "Expand all",
-    "nextOpen": "Next open question"
+    "nextOpen": "Next open question",
+    "noAmountShort": "No amount"
   },
   "s3": {
     "sameEffect": "Each option: {effect}",
@@ -301,7 +310,8 @@
       },
       "openAmount": "open {amount}"
     },
-    "versionDetail": "{line} ({detail})"
+    "versionDetail": "{line} ({detail})",
+    "undoFailed": "The answer was not undone."
   },
   "s4": {
     "openSource": "Open source of {label}",
@@ -410,7 +420,21 @@
       "flags": "Flags from the engine"
     },
     "decision": {
-      "status": "Status"
+      "status": "Status",
+      "amountLabel": "Amount affected by this question",
+      "builtFrom": "Built from",
+      "sourceRow": "Row {row} of {file}",
+      "notAnswered": "Not answered yet.",
+      "answered": "Answered by {name} on {date}: {option}.",
+      "suggests": "The engine suggests {option}. It was {band}.",
+      "suggestsNoBand": "The engine suggests {option}.",
+      "noSuggestion": "The engine made no suggestion.",
+      "id": "Question",
+      "type": "Type in the engine",
+      "confidence": "{value}, review line {line}",
+      "reason": "Engine reason",
+      "engineStatus": "Status in the engine",
+      "partnerVia": "via invoice {id}"
     },
     "load": {
       "title": "Load {id}",
@@ -457,7 +481,8 @@
       "title": "Posting lines",
       "hint": "The lines this invoice booked. Debit and credit are in {currency}."
     },
-    "grossWord": "Gross"
+    "grossWord": "Gross",
+    "noneLinked": "None linked"
   },
   "pos": {
     "title": "Open items: receivables and payables",

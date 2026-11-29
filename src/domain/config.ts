@@ -35,6 +35,8 @@ export interface RoleConfig {
   defaultDepth: "plain" | "accounting";
   fields: Record<PersonalField, FieldAccess>;
   questionsAbove?: MoneyJson;
+  /** Sidebar groups in order; the label is the word nav.group.<group>. */
+  nav?: { group?: string; screens: Screen[] }[];
 }
 
 export interface UserConfig {

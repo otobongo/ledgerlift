@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { DemoUserSwitch } from "@/components/app/demo-user-switch";
-import { PageHeading, usePageTitle } from "@/components/app/placeholder";
+import { usePageTitle } from "@/components/app/placeholder";
+import { PageHeader } from "@/components/app/page-header";
 import { useConfig, useCurrentUser, useWords } from "@/app/data";
 import { pathFor } from "@/app/routes";
 import { landingFor, type CustomerConfig } from "@/domain/config";
@@ -20,20 +21,15 @@ export default function SignInScreen() {
     return l === "signed" ? pathFor("signed", { n: 1 }) : pathFor(l);
   };
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-col gap-10 pt-10 md:pt-16">
-      <header className="flex flex-col gap-3">
-        <div className="flex items-center gap-3">
-          {config.brand.logo && <img src={config.brand.logo} alt="" className="size-8 object-contain" onError={(e) => (e.currentTarget.style.display = "none")} />}
-          <p className="text-sm text-muted-foreground">{config.company.name}</p>
-        </div>
-        <PageHeading>{t("screens.signIn")}</PageHeading>
-        <p className="max-w-[65ch] text-base leading-6 text-muted-foreground">{t("s0.intro")}</p>
-      </header>
+    <div className="page-stack">
+      <PageHeader title={t("screens.signIn")}>
+        <p className="page-header-meta">{t("s0.intro")}</p>
+      </PageHeader>
 
       {config.users.length === 0 ? (
         <Notice tone="attention">{t("s0.noUsers")}</Notice>
       ) : (
-        <>
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
           <section className="surface flex flex-col gap-4" aria-label={t("app.demoSwitch")}>
             <DemoUserSwitch />
             {current ? (
@@ -48,7 +44,7 @@ export default function SignInScreen() {
             )}
           </section>
 
-          <section className="surface flex flex-col gap-3" aria-labelledby="s0-users">
+          <section className="surface flex flex-col gap-4" aria-labelledby="s0-users">
             <SectionHeading id="s0-users">{t("s0.usersTitle")}</SectionHeading>
             <Table>
               <TableHeader>
@@ -60,17 +56,17 @@ export default function SignInScreen() {
               </TableHeader>
               <TableBody>
                 {config.users.map((u) => (
-                  <TableRow key={u.id} className="h-10">
-                    <TableCell className="py-2">{u.name}</TableCell>
-                    <TableCell className="py-2">{config.roles[u.role]?.label ?? u.role}</TableCell>
-                    <TableCell className="py-2">{t(`screens.${landingFor(full, u.id)}`)}</TableCell>
+                  <TableRow key={u.id}>
+                    <TableCell>{u.name}</TableCell>
+                    <TableCell>{config.roles[u.role]?.label ?? u.role}</TableCell>
+                    <TableCell>{t(`screens.${landingFor(full, u.id)}`)}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
             </Table>
             <p className="text-sm text-muted-foreground">{t("s0.whoAndWhen")}</p>
           </section>
-        </>
+        </div>
       )}
     </div>
   );

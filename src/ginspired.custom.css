@@ -20,6 +20,19 @@
    2026-11-29 | Data table group and total rows (".row-group", ".row-subtotal", ".row-total"): group row on surface-container-low, subtotal 500 weight, total 600 weight with a full-strength top rule | ERP review 1.6: accountants look for subtotals per group and a grand total per currency | upstream: asked
    2026-11-29 | Payment status chip (".status-chip"): a quiet outlined word, 12 px, full radius, no colour fill | Payment status is a category, not an alarm; the overdue note carries the caveat in words | upstream: asked
    2026-11-29 | Sortable column header button (".sort-head"): inherits the header label style, icon after the word | ERP review 1.3: sortable amount and date columns | upstream: asked
+   2026-11-29 | App bar (".app-bar"): full window width, 64 px (gi-size-bar), white surface, hairline bottom edge, sticky at the top, above the sidebar; padding 24 so the company name lines up with the sidebar icons | Layout decision: one shell for every role, modelled on a console layout | upstream: asked
+   2026-11-29 | Role switch (".role-switch"): a 36 px outlined pill with name, role and chevron, top right on every page | One switch for every role and page, replacing the sidebar footer menu and the header link | upstream: asked
+   2026-11-29 | Sidebar sits below the app bar (top 64, height 100svh - 64), on the same tone as the canvas (surface-container-low) with a hairline right edge; group labels 13 px, 500, on-surface-variant | One tint instead of two near-white tints meeting at a hairline | upstream: asked
+   2026-11-29 | Page column (".page"): content max 1200 px (gi-layout-content-max, replaces 1280), padding 32 top, 48 sides, 64 bottom; 24 sides from 600 to 1199 px, 16 below 600 | GInspired desktop page margin and content width; one left edge on every page | upstream: asked
+   2026-11-29 | Page header (".page-header"): title left, primary action right, min height 44; status sentence below it at the lead size (18 px), never larger than the title; 24 from header to the first block | Every page gets the same title row; the 28 px sentence under a 22 px title read as two headings | upstream: asked
+   2026-11-29 | The page scroller keeps a stable scrollbar gutter, and anchors scroll clear of the app bar | Pages jumped 15 px sideways between long and short pages | upstream: asked
+   2026-11-29 | Sticky table headers stick below the app bar (top 64) from 1024 px, and at the top of the side panel | The sticky app bar would cover a header at top 0 | upstream: asked
+   2026-11-29 | Table cells 12 top and bottom, 16 sides (44 px rows); a dense variant (table[data-dense]) at 8 top and bottom (36 px rows) for the long position tables | GInspired table cell side padding 16 and the 44 px web target; one row height instead of 36 to 44 | upstream: asked
+   2026-11-29 | Filter chips (".filter-chip"): 36 px (gi-size-control-sm), pill, 14 px label, hairline outline; an active filter takes the primary container; 8 apart | GInspired chip shape at control size; the filters looked like form fields | upstream: asked
+   2026-11-29 | Side panel (sheet) padding 24 like cards and dialogs; close button 36 px round | Padding matched no other container; the 16 px close button was under the target size | upstream: asked
+   2026-11-29 | Empty states (".empty-state"): a white card like every other state, text column max 448 px (gi-size-empty-max) | Empty states sat as bare text on the canvas | upstream: asked
+   2026-11-29 | Select filter chips size to their chosen option (field-sizing: content) | A native select is as wide as its longest option, so "Can change VAT" was pushed out of the row | upstream: asked
+   2026-11-29 | Disabled checkboxes use the disabled container colour with no outline, not 50 % opacity | A blocked row's checkbox looked active | upstream: asked
 */
 @layer custom {
   :root {
@@ -82,15 +95,39 @@
     border-color: transparent;
   }
 
+  [data-slot="checkbox"]:disabled {
+    opacity: 1;
+    cursor: not-allowed;
+    border-color: transparent;
+    background-color: var(--gi-color-disabled-container);
+  }
+
   /* Page canvas and surfaces. */
-  [data-slot="sidebar-inset"],
+  html {
+    scrollbar-gutter: stable;
+    scroll-padding-top: calc(var(--gi-size-bar) + var(--gi-space-16));
+  }
   .app-canvas {
     background: var(--gi-color-surface-container-low);
   }
   .page {
+    --page-gutter: var(--gi-space-48);
+    box-sizing: border-box;
     width: 100%;
-    max-width: 1280px;
+    max-width: calc(var(--gi-layout-content-max) + 2 * var(--page-gutter));
     margin-inline: auto;
+    padding: var(--gi-space-32) var(--page-gutter) var(--gi-space-64);
+  }
+  @media (max-width: 1199px) {
+    .page {
+      --page-gutter: var(--gi-space-24);
+    }
+  }
+  @media (max-width: 599px) {
+    .page {
+      --page-gutter: var(--gi-space-16);
+      padding-top: var(--gi-space-24);
+    }
   }
   .surface {
     background: var(--gi-color-surface);
@@ -189,6 +226,13 @@
     [data-slot="table-container"] {
       overflow-x: clip;
     }
+    #main [data-slot="table-header"] [data-slot="table-head"] {
+      top: var(--gi-size-bar);
+    }
+    /* A list column that scrolls on its own keeps its headers at its own top. */
+    #main .own-scroll [data-slot="table-header"] [data-slot="table-head"] {
+      top: 0;
+    }
   }
   @media (min-width: 768px) {
     [data-slot="table-header"] [data-slot="table-head"] {
@@ -240,5 +284,236 @@
   }
   .sort-head:hover {
     color: var(--gi-color-on-surface);
+  }
+
+  /* App bar: full width, sticky, above the sidebar. */
+  .app-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: var(--gi-space-12);
+    height: var(--gi-size-bar);
+    padding-inline: var(--gi-space-24);
+    background: var(--gi-color-surface);
+    color: var(--gi-color-on-surface);
+    border-bottom: var(--gi-stroke-hairline) solid color-mix(in srgb, var(--gi-color-outline-variant) 60%, transparent);
+  }
+  @media (max-width: 599px) {
+    .app-bar {
+      padding-inline: var(--gi-space-16);
+    }
+  }
+  .app-bar-name {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gi-space-12);
+    min-width: 0;
+    min-height: var(--gi-size-control-sm);
+    border-radius: var(--gi-shape-sm);
+    font-size: var(--gi-text-body-size);
+    line-height: var(--gi-text-body-line-height);
+    font-weight: var(--gi-font-weight-medium);
+    color: var(--gi-color-on-surface);
+    text-decoration: none;
+  }
+  .app-bar-name:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  /* Role switch: one outlined pill, top right. */
+  .role-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gi-space-8);
+    height: var(--gi-size-control-sm);
+    max-width: 22rem;
+    padding-inline: var(--gi-space-16) var(--gi-space-12);
+    border: var(--gi-stroke-hairline) solid var(--gi-color-outline-variant);
+    border-radius: var(--gi-shape-full);
+    background: var(--gi-color-surface);
+    color: var(--gi-color-on-surface);
+    font-size: var(--gi-text-small-size);
+    line-height: var(--gi-text-small-line-height);
+    white-space: nowrap;
+  }
+  .role-switch:hover,
+  .role-switch[data-state="open"] {
+    background: color-mix(in srgb, var(--gi-color-on-surface) 8%, var(--gi-color-surface));
+  }
+  .role-switch:focus-visible {
+    outline: var(--gi-focus-width) solid var(--ring);
+    outline-offset: var(--gi-focus-offset);
+  }
+
+  /* Sidebar below the app bar, one tint with the canvas. */
+  @media (min-width: 768px) {
+    [data-slot="sidebar-container"] {
+      top: var(--gi-size-bar);
+      height: calc(100svh - var(--gi-size-bar));
+    }
+  }
+  [data-slot="sidebar-inner"] {
+    background: var(--gi-color-surface-container-low);
+  }
+  [data-slot="sidebar-container"] {
+    border-color: color-mix(in srgb, var(--gi-color-outline-variant) 60%, transparent);
+  }
+  [data-slot="sidebar-content"] {
+    padding-block: var(--gi-space-8);
+  }
+  [data-slot="sidebar-group-label"] {
+    height: auto;
+    padding: var(--gi-space-16) var(--gi-space-16) var(--gi-space-8);
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: var(--gi-font-weight-medium);
+    color: var(--gi-color-on-surface-variant);
+  }
+  [data-slot="sidebar-group"]:first-child [data-slot="sidebar-group-label"] {
+    padding-top: var(--gi-space-8);
+  }
+
+  /* Page header: title left, primary action right, status sentence below. */
+  .page-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gi-space-8);
+  }
+  .page-header-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gi-space-12) var(--gi-space-24);
+    min-height: var(--gi-size-target-web);
+  }
+  .page-header-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--gi-space-12);
+    min-width: 0;
+  }
+  .page-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--gi-space-8);
+  }
+  .page-header-status {
+    max-width: 65ch;
+    font-size: var(--gi-text-lead-size);
+    line-height: var(--gi-text-lead-line-height);
+    font-weight: var(--gi-font-weight-medium);
+    color: var(--gi-color-on-surface);
+  }
+  .page-header-meta {
+    max-width: 75ch;
+    color: var(--gi-color-on-surface-variant);
+  }
+  .page-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gi-space-24);
+  }
+
+  /* Table cells: 12 / 16, 44 px rows; dense 8 / 16, 36 px rows. */
+  table[data-dense] [data-slot="table-cell"] {
+    padding-block: var(--gi-space-8);
+  }
+
+  /* Filter chips. */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--gi-space-8);
+  }
+  .filter-chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gi-space-8);
+    height: var(--gi-size-control-sm);
+    max-width: 18rem;
+    padding-inline: var(--gi-space-16);
+    border: var(--gi-stroke-hairline) solid var(--gi-color-outline-variant);
+    border-radius: var(--gi-chip-shape);
+    background: var(--gi-color-surface);
+    color: var(--gi-color-on-surface-variant);
+    font: inherit;
+    font-size: var(--gi-text-small-size);
+    line-height: var(--gi-text-small-line-height);
+    font-weight: var(--gi-font-weight-medium);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .filter-chip:hover {
+    background: color-mix(in srgb, var(--gi-color-on-surface) 8%, var(--gi-color-surface));
+  }
+  .filter-chip[data-active="true"] {
+    border-color: var(--gi-color-primary-container);
+    background: var(--gi-color-primary-container);
+    color: var(--gi-color-on-primary-container);
+  }
+  .filter-chip:has(:focus-visible),
+  .filter-chip:focus-visible {
+    outline: var(--gi-focus-width) solid var(--ring);
+    outline-offset: var(--gi-focus-offset);
+  }
+  /* A native select drawn as a chip: the chevron is an icon after it. */
+  select.filter-chip {
+    appearance: none;
+    field-sizing: content;
+    padding-right: calc(var(--gi-space-16) + var(--gi-space-20));
+  }
+  select.filter-chip:focus-visible {
+    outline: var(--gi-focus-width) solid var(--ring);
+    outline-offset: var(--gi-focus-offset);
+  }
+  .filter-chip-select {
+    position: relative;
+    display: inline-flex;
+  }
+  .filter-chip-select > svg {
+    position: absolute;
+    right: var(--gi-space-12);
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: currentColor;
+  }
+
+  /* Side panel: card padding, a 36 px round close button. */
+  [data-slot="sheet-content"] [data-slot="sheet-header"] {
+    padding: var(--gi-space-24) calc(var(--gi-space-24) + var(--gi-size-control-sm)) var(--gi-space-16) var(--gi-space-24);
+  }
+  [data-slot="sheet-content"] .sheet-body {
+    padding: 0 var(--gi-space-24) var(--gi-space-32);
+  }
+  .sheet-close {
+    position: absolute;
+    top: var(--gi-space-16);
+    right: var(--gi-space-16);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--gi-size-control-sm);
+    height: var(--gi-size-control-sm);
+    border-radius: var(--gi-shape-full);
+    color: var(--gi-color-on-surface-variant);
+  }
+  .sheet-close:hover {
+    background: color-mix(in srgb, var(--gi-color-on-surface) 8%, transparent);
+    color: var(--gi-color-on-surface);
+  }
+
+  /* Empty state: a card like every other state. */
+  .empty-state > * {
+    max-width: var(--gi-size-empty-max);
   }
 }

@@ -1,8 +1,8 @@
-// The frame around every screen: skip link, sidebar (when the role has more than one destination),
-// header with SidebarTrigger and Breadcrumb, main landmark, and the S4 trace sheet.
-import { Link, Navigate, Outlet, useLocation } from "react-router-dom";
-import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
-import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+// The frame around every screen, one for every role: skip link, the full-width app bar (company name, role switch),
+// the sidebar below it when the role has more than one destination, one main landmark with the page column, and the
+// S4 trace sheet.
+import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { SidebarProvider } from "@/components/ui/sidebar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -10,9 +10,10 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
 import { AppSidebar, navScreens } from "@/components/app/app-sidebar";
 import { TraceSheet } from "@/components/app/trace-sheet";
-import { DemoUserMenu } from "@/components/app/demo-user-switch";
-import { useConfig, useCurrentUser, useLoadState, useWords } from "./data";
+import { AppHeader } from "@/components/app/app-header";
+import { useCurrentUser, useLoadState, useWords } from "./data";
 import { pathFor } from "./routes";
+import { RouteBoundary } from "./RouteBoundary";
 import { word, type Screen } from "@/domain/config";
 
 /** Shows a skeleton while loading and a plain error when the API is unreachable. */
@@ -66,58 +67,31 @@ function MissingFiles() {
 }
 
 export function Shell() {
-  const config = useConfig();
   const t = useWords();
   const user = useCurrentUser();
   const location = useLocation();
   const withSidebar = !!user && navScreens(user.role.screens).length > 1;
-  const crumb = location.pathname.split("/")[1] || "";
-  const screenWord: Record<string, string> = { arrived: "arrived", questions: "questions", handover: "handover", "sign-off": "signOff", versions: "signed", advisor: "advisor", overview: "overview" };
-
-  const content = (
-    <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-background focus:px-3 focus:py-2">
-        {t("app.skipToContent")}
-      </a>
-      <header className="flex h-14 items-center gap-2 border-b px-4">
-        {withSidebar && <SidebarTrigger />}
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              {withSidebar ? <span>{config.company.name}</span> : <Link to={pathFor("signIn")}>{config.company.name}</Link>}
-            </BreadcrumbItem>
-            {screenWord[crumb] && (
-              <>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  <BreadcrumbPage>{t(`screens.${screenWord[crumb]}`)}</BreadcrumbPage>
-                </BreadcrumbItem>
-              </>
-            )}
-          </BreadcrumbList>
-        </Breadcrumb>
-        {!withSidebar && user && <DemoUserMenu />}
-      </header>
-      <main id="main" className="flex-1 p-4 md:p-6 xl:p-8">
-        <div className="page">
-          <MissingFiles />
-          <Outlet />
-        </div>
-      </main>
-      <TraceSheet />
-    </>
-  );
 
   return (
     <TooltipProvider>
-      {withSidebar ? (
-        <SidebarProvider>
-          <AppSidebar />
-          <SidebarInset>{content}</SidebarInset>
-        </SidebarProvider>
-      ) : (
-        <div className="app-canvas flex min-h-svh flex-col">{content}</div>
-      )}
+      <SidebarProvider className="app-canvas flex-col">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-background focus:px-3 focus:py-2">
+          {t("app.skipToContent")}
+        </a>
+        <AppHeader withSidebar={withSidebar} />
+        <div className="flex min-w-0 flex-1">
+          {withSidebar && <AppSidebar />}
+          <main id="main" tabIndex={-1} className="min-w-0 flex-1 outline-none">
+            <div className="page">
+              <MissingFiles />
+              <RouteBoundary resetKey={location.pathname}>
+                <Outlet />
+              </RouteBoundary>
+            </div>
+          </main>
+        </div>
+        <TraceSheet />
+      </SidebarProvider>
       <Toaster />
     </TooltipProvider>
   );

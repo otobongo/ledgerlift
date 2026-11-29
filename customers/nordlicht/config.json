@@ -20,6 +20,7 @@
       "label": "Finance lead",
       "landing": "arrived",
       "screens": ["arrived", "questions", "question", "handover", "signOff", "signed"],
+      "nav": [{ "group": "books", "screens": ["arrived", "questions"] }, { "group": "handover", "screens": ["handover", "signOff"] }],
       "capabilities": ["answer", "bulkAccept", "undo", "handOver", "signOff", "seeQuestions", "seeTrace", "exportJournal"],
       "defaultDepth": "plain",
       "fields": { "partnerName": "show", "contactPerson": "mask", "email": "mask", "iban": "mask", "vatId": "show", "counterpartyName": "show" }
@@ -28,6 +29,7 @@
       "label": "Tax advisor",
       "landing": "advisor",
       "screens": ["advisor", "arrived", "question", "signed"],
+      "nav": [{ "screens": ["advisor", "arrived"] }],
       "capabilities": ["note", "markOpened", "seeQuestions", "seeTrace", "exportJournal"],
       "defaultDepth": "accounting",
       "fields": { "partnerName": "show", "contactPerson": "mask", "email": "mask", "iban": "mask", "vatId": "show", "counterpartyName": "show" }

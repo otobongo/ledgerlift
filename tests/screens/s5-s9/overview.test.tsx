@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { ev, install, renderAt } from "./harness";
 import { fixtures, testConfig } from "../../fixtures";
 import { isAboveDirectorAmount } from "@/domain/rules";
@@ -58,9 +59,11 @@ describe("S9 managing director overview", () => {
     install({ events: [handed] });
     renderAt("/overview", OWNER);
     await screen.findByRole("heading", { level: 1, name: "Overview" });
-    const header = screen.getByText("Switch user").closest("header")!;
-    expect(header.querySelector("nav")).not.toBeNull(); // the breadcrumb sits in the same header
-    expect(within(header).getByRole("radio", { name: /Finance Lead/ })).toBeInTheDocument();
+    const header = screen.getByRole("banner");
+    // The company name sits in the same header and leads to the owner's start page (no breadcrumb since the one-shell layout).
+    expect(within(header).getByRole("link", { name: testConfig().company.name })).toHaveAttribute("href", "/overview");
+    await userEvent.click(within(header).getByRole("button", { name: /Switch user/ }));
+    expect(await screen.findByRole("menuitemradio", { name: /Finance Lead/ })).toBeInTheDocument();
   });
 
   it("shows personal data to nobody: no e-mail, bank or VAT ID, and no failed-load line", async () => {

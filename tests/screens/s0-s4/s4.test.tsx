@@ -123,6 +123,26 @@ describe("S4 Where a number came from", () => {
     expect(within(table).getByText("ER-L00131-01305 v2").closest("tr")!.textContent).toContain("Booked, Latest");
   });
 
+  it("a question's figure leads with the amount and its source, names the partner through the invoice, and does not repeat the options", async () => {
+    setup({ user: "finance-lead" });
+    renderAt("/questions/D0041?trace=decision:D0041");
+    const d = await sheet();
+    const lead = within(d).getByRole("heading", { level: 3, name: /EUR 21,855\.99/ });
+    expect(lead).toBeInTheDocument();
+    expect(within(d).getByText("Amount affected by this question")).toBeInTheDocument();
+    const records = within(d).getByRole("heading", { name: "Records it touches" }).closest("section")!;
+    expect(within(records).getByText("Partner").nextElementSibling!.textContent).toContain("Supplier 018");
+    expect(within(records).getByText("Bank transaction").nextElementSibling!.textContent).toBe("None linked");
+    expect(within(d).queryByText("Not in the data")).not.toBeInTheDocument();
+    expect(within(d).getByRole("heading", { name: "Built from" })).toBeInTheDocument();
+    expect(within(d).queryByText(/Books the expense to this account/)).not.toBeInTheDocument();
+    // Band word in the plain layer, the value only inside accounting detail.
+    expect(within(d).queryByText(/0\.57/)).not.toBeInTheDocument();
+    expect(within(d).getByText("Open")).toBeInTheDocument();
+    await userEvent.click(within(d).getByRole("button", { name: "Show accounting detail" }));
+    expect(within(d).getByText(/0\.57/)).toBeInTheDocument();
+  });
+
   it("a figure that is not in the data says so", async () => {
     setup({ user: "finance-lead" });
     renderAt("/arrived?trace=invoice:DOES-NOT-EXIST");

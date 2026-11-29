@@ -43,7 +43,7 @@ export function TraceSheet() {
 
   return (
     <Sheet open={!!raw} onOpenChange={(o) => !o && go(null)}>
-      <SheetContent side="right" className="w-full gap-4 overflow-y-auto sm:max-w-[560px]">
+      <SheetContent side="right" className="w-full gap-0 overflow-y-auto sm:max-w-[560px]">
         <SheetHeader className="gap-2">
           <SheetTitle>{t("screens.source")}</SheetTitle>
           <SheetDescription className="sr-only">{raw ? crumb(raw) : ""}</SheetDescription>

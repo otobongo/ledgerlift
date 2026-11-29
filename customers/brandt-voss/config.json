@@ -56,6 +56,10 @@
         "signOff",
         "signed"
       ],
+      "nav": [
+        { "group": "books", "screens": ["arrived", "questions"] },
+        { "group": "handover", "screens": ["handover", "signOff"] }
+      ],
       "capabilities": [
         "answer",
         "bulkAccept",
@@ -85,6 +89,7 @@
         "question",
         "signed"
       ],
+      "nav": [{ "screens": ["advisor", "arrived"] }],
       "capabilities": [
         "note",
         "markOpened",

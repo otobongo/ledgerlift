@@ -256,6 +256,12 @@ Project rules (data access, numbers, git, no external calls, config not code, sc
 - **Rejected:** rewording the options; showing "overdue"; all 20 items.
 - **Replaces:** the 2026-11-28 left-out entry for a trial balance per account (account balances are now shown; per month stays out).
 
+### 2026-11-29: Layout: one shell modelled on a console layout
+- **Decision:** build the target layout in `docs/layout-review.md`: full-width sticky 64 px top bar; company name at top left linking to the user's start page; one role switch at top right on every page and role; 256 px sidebar for the finance lead and advisor; the owner keeps a full-width page under the same top bar (no sidebar); content max 1200 px (GInspired token); title row with the primary action on the right, status sentence below the title; filter chips; 44 px table rows. Built by an Opus agent.
+- **Options considered:** approve or read first; owner with a one-item sidebar or none; width 1200, 1280 or full; actions in the title row or where they are.
+- **Why:** Otee's reference layout; "a lot of padding and structural issues".
+- **Rejected:** a sidebar for the owner; 1280 px and full width; actions inside cards.
+
 ## Open
 
 Copied from `CLAUDE.md`, "Open decisions (Otee's to make)", with the ones decided above removed:

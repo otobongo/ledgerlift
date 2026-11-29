@@ -34,7 +34,10 @@
     "changeAnswer": "Change answer",
     "undo": "Undo",
     "undoBulk": "Undo bulk action",
-    "acceptSuggestions": { "one": "Accept {count} suggestion", "other": "Accept {count} suggestions" },
+    "acceptSuggestions": {
+      "one": "Accept {count} suggestion",
+      "other": "Accept {count} suggestions"
+    },
     "clearFilters": "Clear filters",
     "checkBeforeHandover": "Check before hand-over",
     "handOver": "Hand over to advisor",
@@ -126,20 +129,50 @@
     "veryUnsure": "very unsure"
   },
   "questionTypes": {
-    "uncertain_classification": { "label": "Account choice", "explain": "The engine was not sure which account this cost belongs to." },
-    "unmatched_receipt": { "label": "Unmatched receipt", "explain": "Money came in and the engine found no invoice for it." },
-    "rounding_difference": { "label": "Rounding difference", "explain": "The old system's gross amount does not equal net plus VAT." },
-    "overpayment": { "label": "Overpayment", "explain": "A payment was larger than the invoice it paid." },
-    "unexplained_refund": { "label": "Unexplained refund", "explain": "Money went out and the engine found no credit note for it." },
-    "malformed_vat_id": { "label": "VAT ID to fix", "explain": "A partner's VAT ID does not have a valid shape." },
-    "missing_country": { "label": "Missing country", "explain": "A partner has no country. The country decides how VAT is charged." },
-    "possible_duplicate_partner": { "label": "Possible duplicate partner", "explain": "Two partner records may be the same business." },
-    "_default": { "label": "Other question", "explain": "The engine could not decide this on its own." }
+    "uncertain_classification": {
+      "label": "Account choice",
+      "explain": "The engine was not sure which account this cost belongs to."
+    },
+    "unmatched_receipt": {
+      "label": "Unmatched receipt",
+      "explain": "Money came in and the engine found no invoice for it."
+    },
+    "rounding_difference": {
+      "label": "Rounding difference",
+      "explain": "The old system's gross amount does not equal net plus VAT."
+    },
+    "overpayment": {
+      "label": "Overpayment",
+      "explain": "A payment was larger than the invoice it paid."
+    },
+    "unexplained_refund": {
+      "label": "Unexplained refund",
+      "explain": "Money went out and the engine found no credit note for it."
+    },
+    "malformed_vat_id": {
+      "label": "VAT ID to fix",
+      "explain": "A partner's VAT ID does not have a valid shape."
+    },
+    "missing_country": {
+      "label": "Missing country",
+      "explain": "A partner has no country. The country decides how VAT is charged."
+    },
+    "possible_duplicate_partner": {
+      "label": "Possible duplicate partner",
+      "explain": "Two partner records may be the same business."
+    },
+    "_default": {
+      "label": "Other question",
+      "explain": "The engine could not decide this on its own."
+    }
   },
   "queue": {
     "progress": "{answered} of {total} answered. {amount} still open.",
     "noPartner": "No partner",
-    "groupCount": { "one": "{count} question", "other": "{count} questions" },
+    "groupCount": {
+      "one": "{count} question",
+      "other": "{count} questions"
+    },
     "suggested": "Suggested: {option}",
     "noSuggestion": "No suggestion. Pick the option that matches what happened.",
     "noReason": "The engine gave no reason for this suggestion.",
@@ -216,5 +249,22 @@
     "sourceFile": "Source file",
     "sourceRow": "Source row",
     "load": "Load"
+  },
+  "errors": {
+    "signed": "The books are signed. Changes are no longer possible.",
+    "notHandedOver": "The books have not been handed over yet, so this step is not open.",
+    "forbidden": "Your role may not do this.",
+    "notFound": "This question is no longer in the data. Reload the page.",
+    "optionGone": "That option is not available for this question. Reload the page.",
+    "detailRequired": "This answer needs a detail. Fill it in and save again.",
+    "detailInvalid": "The detail does not match a record. Pick one from the list and save again.",
+    "detailUnexpected": "This answer takes no detail. Clear it and save again.",
+    "notConfirmed": "Confirm first, then try again.",
+    "invalid": "Something in the request is missing or not valid. Check it and try again.",
+    "nothingToUndo": "There is nothing left to undo here.",
+    "noneEligible": "None of these can be accepted in bulk any more. Reload the list.",
+    "retry": "Nothing was changed. Check the connection and try again.",
+    "boundaryTitle": "This part of the page could not be shown",
+    "boundaryBody": "The rest of the app still works. Try again, or open another page from the menu."
   }
 }

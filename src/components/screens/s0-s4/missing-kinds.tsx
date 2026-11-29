@@ -29,10 +29,10 @@ export function MissingKinds({ missing }: { missing: MissingFile[] }) {
         </TableHeader>
         <TableBody>
           {kinds.map((k) => (
-            <TableRow key={k} className="h-10">
-              <TableCell className="py-2">{t(`recordKinds.${k}`)}</TableCell>
-              <TableCell className="py-2">{t("s1.missing.notLoaded")}</TableCell>
-              <TableCell className="py-2 font-mono text-[13px]">{fileOf(k) || ""}</TableCell>
+            <TableRow key={k}>
+              <TableCell>{t(`recordKinds.${k}`)}</TableCell>
+              <TableCell>{t("s1.missing.notLoaded")}</TableCell>
+              <TableCell className="font-mono text-[13px]">{fileOf(k) || ""}</TableCell>
             </TableRow>
           ))}
         </TableBody>

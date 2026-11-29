@@ -6,7 +6,8 @@ import { Link } from "react-router-dom";
 import { useAnswers, useArrival, useConfig, useCurrentUser, useEngineData, useFormat, useHandover, useQueue, useWords } from "@/app/data";
 import { pathFor } from "@/app/routes";
 import { usePageTitle } from "@/components/app/placeholder";
-import { Fig, MoneyList, PageSkeleton, Rich, ScreenH1, Section, StatusBadge, StatusBand, StatusSentence, TABLE_WRAP } from "@/components/screens/s5-s9/ui";
+import { PageHeader } from "@/components/app/page-header";
+import { Fig, MoneyList, PageSkeleton, Rich, Section, StatusBadge, TABLE_WRAP } from "@/components/screens/s5-s9/ui";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -92,10 +93,19 @@ export default function OverviewScreen() {
   const sortedCurrencies = (list: typeof receivables) => [...list].sort((a, b) => order.indexOf(a.currency) - order.indexOf(b.currency));
 
   return (
-    <div className="flex flex-col gap-6">
-      <ScreenH1>{t("screens.overview")}</ScreenH1>
-      <StatusBand>
-        <StatusSentence role="status">{t(`s9.headline.${headlineKey}`)}</StatusSentence>
+    <div className="page-stack">
+      <PageHeader
+        title={t("screens.overview")}
+        actions={
+          signed ? (
+            <Button asChild>
+              <Link to={pathFor("signed", { n: 1 })}>{t("actions.openSigned")}</Link>
+            </Button>
+          ) : undefined
+        }
+        status={t(`s9.headline.${headlineKey}`)}
+        statusRole="status"
+      >
         <p className="max-w-[65ch] text-base leading-6">
           {signed
             ? t("status.signedSentence", { date: fmt.date(answers.signedAt!), role: roleOf(answers.signedBy?.role) })
@@ -104,16 +114,8 @@ export default function OverviewScreen() {
               : t("status.notYetSentence")}
           {signed && ` ${progress.open > 0 ? t("s9.signedOpen", { count: progress.open, amount: openMoney }) : t("s9.signedNoneOpen")}`}
         </p>
-        <div className="flex flex-wrap items-center gap-4">
-          {signed ? (
-            <Button asChild>
-              <Link to={pathFor("signed", { n: 1 })}>{t("actions.openSigned")}</Link>
-            </Button>
-          ) : (
-            <p className="text-muted-foreground">{t("s9.nothingSigned")}</p>
-          )}
-        </div>
-      </StatusBand>
+        {!signed && <p className="page-header-meta">{t("s9.nothingSigned")}</p>}
+      </PageHeader>
       {running && (
         <Alert className="border-dashed border-not-final-edge text-not-final">
           <AlertDescription className="flex items-center gap-2 text-not-final">
@@ -124,7 +126,7 @@ export default function OverviewScreen() {
       )}
 
       <Section id="left" title={t("s9.left.title")}>
-        <dl className="grid grid-cols-[minmax(0,14rem)_1fr] gap-x-6 gap-y-2">
+        <dl className="grid grid-cols-[minmax(0,14rem)_1fr] gap-x-6 gap-y-3">
           <dt className="text-muted-foreground">{t("s9.left.questions")}</dt>
           <dd className="tabular-nums">
             {progress.open > 0 ? <Rich text={t("s9.left.questionsValue")} slots={{ n: fmt.count(progress.open), amount: openMoney || t("s59.noAmount") }} /> : t("s9.left.none")}
@@ -152,7 +154,7 @@ export default function OverviewScreen() {
                 <TableBody>
                   {grouped.map((g) => (
                     <Fragment key={g.type}>
-                      <TableRow className="bg-muted/40">
+                      <TableRow className="row-group">
                         <TableCell data-label={t("s9.needs.type")} className="font-semibold whitespace-normal">{questionTypeWords(config.words, g.type).label}</TableCell>
                         <TableCell data-label={t("status.open")} className="text-right tabular-nums font-semibold">{fmt.count(g.items.length)}</TableCell>
                         <TableCell data-label={t("s59.col.amount")} className="text-right tabular-nums font-semibold">{joinMoney(g.bag.list(order), fmt, and) || t("queue.noAmount")}</TableCell>
@@ -160,7 +162,7 @@ export default function OverviewScreen() {
                       </TableRow>
                       {g.items.map((i) => (
                         <TableRow key={i.decision.id}>
-                          <TableCell data-label={t("s9.needs.type")} className="pl-6 whitespace-normal text-muted-foreground">{questionName(i)}</TableCell>
+                          <TableCell data-label={t("s9.needs.type")} className="pl-8 whitespace-normal text-muted-foreground">{questionName(i)}</TableCell>
                           <TableCell />
                           <TableCell data-label={t("s59.col.amount")} className="text-right tabular-nums">
                             {i.amount ? <Fig trace={`decision:${i.decision.id}`} label={questionName(i)}>{fmt.money(i.amount)}</Fig> : t("queue.noAmount")}

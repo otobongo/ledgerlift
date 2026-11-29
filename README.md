@@ -14,6 +14,9 @@ npm install && npm start
 Opens on http://127.0.0.1:5173 with the default customer (`customers/default.json`) and the scrubbed
 sample data in `fixtures/`. The server listens on 127.0.0.1 only and makes no calls outside this machine.
 
+For the built bundle with the same local API (faster first load, as for a recording): `npm run serve` builds,
+then serves on http://127.0.0.1:4173. It takes the same `CUSTOMER` and `DATA_DIR` options.
+
 ```
 npm test          # all tests (domain logic, local server, config, shell), against fixtures/ only
 npm run typecheck # TypeScript, strict

@@ -100,6 +100,26 @@ describe("other records", () => {
   });
 });
 
+describe("a question's partner", () => {
+  it("resolves the partner through the linked invoice when the question names none", () => {
+    const t = trace(data, config, { kind: "decision", id: "D0041" });
+    if (t.kind !== "decision") throw new Error("expected decision");
+    const inv = data.invoices.find((i) => i.id === t.invoices[0])!;
+    expect(t.partners).toEqual([inv.partner_id]);
+    expect(t.partnerVia).toEqual({ [inv.partner_id]: inv.id });
+  });
+
+  it("keeps partners the question names itself, and none for a bank-only question", () => {
+    const named = trace(data, config, { kind: "decision", id: "D0165" });
+    if (named.kind !== "decision") throw new Error("expected decision");
+    expect(named.partners.length).toBe(2);
+    expect(named.partnerVia).toEqual({});
+    const bank = trace(data, config, { kind: "decision", id: "D0114" });
+    if (bank.kind !== "decision") throw new Error("expected decision");
+    expect(bank.partners).toEqual([]);
+  });
+});
+
 describe("a record kind in every currency", () => {
   it("lists all invoices of the kind, each currency kept as its own total", () => {
     const all = trace(data, config, { kind: "total", id: "kind:salesInvoice" });

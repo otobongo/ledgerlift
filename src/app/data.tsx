@@ -2,7 +2,7 @@
 // and the domain results computed from them. Screens use the hooks below and nothing else.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { AnswerDetail } from "@/domain/pickers";
-import { foldAnswers, type AnswersFile, type AnswersState, type EventKind } from "@/domain/answers";
+import { foldAnswers, isOlderAnswers, type AnswersFile, type AnswersState, type EventKind } from "@/domain/answers";
 import { arrivalSummary, type ArrivalSummary } from "@/domain/arrival";
 import { can, roleOf, word, type Capability, type RoleConfig, type UserConfig, type WordVars } from "@/domain/config";
 import { handoverReport, stageStatus, type HandoverReport, type StageStatus } from "@/domain/handover";
@@ -50,6 +50,8 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<EngineData | null>(null);
   const [missing, setMissing] = useState<MissingFile[]>([]);
   const [answersFile, setAnswersFile] = useState<AnswersFile | null>(null);
+  // Responses to writes can arrive in a different order than they were sent: keep the newest answers file held.
+  const setNewestAnswers = useCallback((f: AnswersFile) => setAnswersFile((held) => (held && isOlderAnswers(f, held) ? held : f)), []);
   const [userId, setUserIdState] = useState<string | null>(readStoredUser);
   const [tick, setTick] = useState(0);
 
@@ -117,7 +119,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     userId: userId && config?.users.some((u) => u.id === userId) ? userId : null,
     setUserId,
     reload: () => setTick((t) => t + 1),
-    setAnswersFile,
+    setAnswersFile: setNewestAnswers,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

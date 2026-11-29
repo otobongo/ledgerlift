@@ -50,9 +50,20 @@ export interface AnswerEvent {
 export interface AnswersFile {
   format: 1;
   customer: string;
+  /** Server write counter, +1 on every write. Missing in files written before it existed (read as 0). */
+  rev?: number;
   versions: AnswerVersion[];
   notes: AdvisorNote[];
   events: AnswerEvent[];
+}
+
+/** True when `incoming` is strictly older than `held`: a lower revision, or the same revision with fewer entries. */
+export function isOlderAnswers(incoming: AnswersFile, held: AnswersFile): boolean {
+  const a = incoming.rev ?? 0;
+  const b = held.rev ?? 0;
+  if (a !== b) return a < b;
+  const size = (f: AnswersFile) => f.versions.length + f.events.length + f.notes.length;
+  return size(incoming) < size(held);
 }
 
 export function emptyAnswers(customer: string): AnswersFile {

@@ -1,6 +1,7 @@
 // "Add note" on one figure. The note lands in the finance lead's list. Only roles with the note capability see it.
 import { useState } from "react";
 import { MessageSquare } from "lucide-react";
+import { describeError, type ErrorInfo } from "@/app/errors";
 import { useActions, useAnswers, useCurrentUser, useFormat, useWords } from "@/app/data";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -14,20 +15,20 @@ export function NoteCell({ figure, label }: { figure: string; label: string }) {
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<ErrorInfo | null>(null);
   if (!user?.can("note")) return null;
   const sent = (answers?.notes ?? []).filter((n) => n.figure === figure);
   const last = sent[sent.length - 1];
 
   async function send() {
     setBusy(true);
-    setFailed(false);
+    setFailed(null);
     try {
       await addNote(figure, text.trim());
       setText("");
       setOpen(false);
-    } catch {
-      setFailed(true);
+    } catch (e) {
+      setFailed(describeError(e));
     } finally {
       setBusy(false);
     }
@@ -40,7 +41,7 @@ export function NoteCell({ figure, label }: { figure: string; label: string }) {
         <p className="text-sm text-muted-foreground">{t("s8.noteHint")}</p>
         {failed && (
           <p role="alert" className="text-xs text-failed">
-            {t("s8.noteFailed")}
+            <span>{t("s8.noteFailed")}</span> <span>{t(failed.key)}</span>
           </p>
         )}
         <div className="flex gap-2">

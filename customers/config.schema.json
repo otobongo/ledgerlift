@@ -112,7 +112,20 @@
               "counterpartyName": { "$ref": "#/definitions/fieldAccess" }
             }
           },
-          "questionsAbove": { "$ref": "#/definitions/money", "description": "Overview roles: list questions at or above this amount" }
+          "questionsAbove": { "$ref": "#/definitions/money", "description": "Overview roles: list questions at or above this amount" },
+          "nav": {
+            "type": "array",
+            "description": "Sidebar groups, in order. Each group's label is the word nav.group.<group>; a group without one has no label. Screens not in /screens are left out.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["screens"],
+              "properties": {
+                "group": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9]*$" },
+                "screens": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/screen" }, "uniqueItems": true }
+              }
+            }
+          }
         }
       }
     },

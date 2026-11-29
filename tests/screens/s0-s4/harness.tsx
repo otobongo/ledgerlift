@@ -50,6 +50,8 @@ export interface Options {
 export interface Control {
   /** Write requests answer 500 while true. */
   failPosts: boolean;
+  /** Write requests answer this status and error code while set (takes precedence over failPosts). */
+  failWith: { status: number; error: string } | null;
   file: AnswersFile;
   posts: string[];
 }
@@ -59,7 +61,7 @@ const json = (v: unknown, status = 200) => new Response(JSON.stringify(v), { sta
 export function setup(opts: Options = {}): Control {
   const config = testConfig();
   opts.config?.(config);
-  const ctl: Control = { failPosts: false, file: { ...emptyAnswers(CUSTOMER), ...opts.answers }, posts: [] };
+  const ctl: Control = { failPosts: false, failWith: null, file: { ...emptyAnswers(CUSTOMER), ...opts.answers }, posts: [] };
   window.sessionStorage.clear();
   if (opts.user) window.sessionStorage.setItem("demo-user", opts.user);
   window.matchMedia ??= ((q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false })) as never;
@@ -83,6 +85,7 @@ export function setup(opts: Options = {}): Control {
     const kind = POSTS[url];
     if (method === "POST" && kind) {
       ctl.posts.push(url);
+      if (ctl.failWith) return json({ error: ctl.failWith.error }, ctl.failWith.status);
       if (ctl.failPosts) return json({ error: "server_error" }, 500);
       const body = JSON.parse(String(init?.body));
       const r = applyCommand(ctl.file, { type: kind, ...body } as Command, { config, idx: indexData(data as EngineData), now: new Date(Date.UTC(2026, 10, 28, 10, 0, ++n)).toISOString(), newId: () => `id${++n}` });

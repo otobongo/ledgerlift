@@ -48,3 +48,20 @@
 01:45 erp-build: S2 controls, S5 money out, advisor and owner positions done; writing screen tests
 01:46 erp-build: screen tests added; running full verification
 01:48 erp-build: done. typecheck OK, npm test 31 files / 291 tests OK, python 108 OK, detector [] , npm audit 0
+02:30 eng-fixes: started, read review items
+02:32 eng-fixes: failing tests written (errors, boundary, ordering, plugin, rev)
+02:32 eng-fixes: item 1 (preview hook, serve script, README) and rev counter + isOlderAnswers done
+02:33 eng-fixes: error mapping, boundary, ordering guard implemented; running tests
+02:34 eng-fixes: done. typecheck OK, npm test 39 files / 328 tests OK, detector [], preview /api verified
+02:39 layout: started, read review, decision, craft floor
+02:43 layout: CSS template, tables 12/16 + dense variant, sheet padding done
+02:45 layout: shell built (app bar, role switch, sidebar groups from config, one main), PageHeader added
+02:48 layout: all screens on PageHeader template; Questions header + chip filters + own-scroll list; tests 328/328
+02:50 layout: browser look done (3 roles, 1440x900); note column min width fixed
+02:50 layout: done. typecheck OK, npm test 39 files / 328 tests OK, detector []
+02:54 questions: start, reading screenshots and code
+02:55 questions: read code, checking tests and CSS
+02:56 questions: 5 failing tests written (partner via invoice, panel lead, queue no-amount rows, selected row)
+02:59 questions: partner fix + panel rewrite done (S4 tests green); starting queue list
+02:59 questions: queue rows, S3 options, CSS done; running full checks
+03:02 questions: done. tests green, typecheck clean, detector [], live check at 1440 as finance lead and tax advisor (new words raw until dev-server restart)

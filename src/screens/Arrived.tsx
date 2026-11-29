@@ -2,13 +2,14 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { PageHeading, usePageTitle } from "@/components/app/placeholder";
+import { usePageTitle } from "@/components/app/placeholder";
+import { PageHeader } from "@/components/app/page-header";
 import { useAnswers, useArrival, useCurrentUser, useEngineData, useFormat, useLoadState, useQueue, useWords } from "@/app/data";
 import { pathFor } from "@/app/routes";
 import { nextOpen } from "@/domain/queue";
 import { BalanceCheck, ExportRows, LoadHistory, MonthsLine, WhatCameIn, WhoDecided } from "@/components/screens/s0-s4/arrived-sections";
 import { AccountBalancesSection, OpenItemsSections } from "@/components/screens/s0-s4/positions";
-import { Fact, Facts, QuestionsLink, StatusBand, StatusSentence } from "@/components/screens/s5-s9/ui";
+import { Fact, Facts, QuestionsLink } from "@/components/screens/s5-s9/ui";
 import { MissingKinds } from "@/components/screens/s0-s4/missing-kinds";
 import { Fig, Notice } from "@/components/screens/s0-s4/shared";
 
@@ -25,8 +26,8 @@ export default function ArrivedScreen() {
 
   if (!arrival || !queue) {
     return (
-      <div className="flex flex-col gap-6">
-        <PageHeading>{t("screens.arrived")}</PageHeading>
+      <div className="page-stack">
+        <PageHeader title={t("screens.arrived")} />
         {missing.length ? (
           <MissingKinds missing={missing} />
         ) : (
@@ -55,11 +56,20 @@ export default function ArrivedScreen() {
 
   const unmatched = arrival.bank.unmatched;
   return (
-    <div className="flex flex-col gap-6">
-      <PageHeading>{t("screens.arrived")}</PageHeading>
-      <StatusBand>
+    <div className="page-stack">
+      <PageHeader
+        title={t("screens.arrived")}
+        status={sentence}
+        actions={
+          working && open > 0 && target ? (
+            <Button asChild>
+              <Link to={pathFor("question", { id: target })}>{returning ? t("actions.continueQuestions") : t("actions.startQuestions")}</Link>
+            </Button>
+          ) : undefined
+        }
+      >
         {returning && stoppedTitle && (
-          <p className="text-muted-foreground">
+          <p className="page-header-meta">
             {t("status.returning", { title: stoppedTitle })}{" "}
             {target && (
               <Link className="font-medium text-foreground underline underline-offset-[3px]" to={pathFor("question", { id: target })}>
@@ -67,15 +77,6 @@ export default function ArrivedScreen() {
               </Link>
             )}
           </p>
-        )}
-        <StatusSentence>{sentence}</StatusSentence>
-        {arrival.anyLoadRunning && <Notice tone="notFinal">{t("status.arrived.running")}</Notice>}
-        {working && open > 0 && target && (
-          <div>
-            <Button asChild>
-              <Link to={pathFor("question", { id: target })}>{returning ? t("actions.continueQuestions") : t("actions.startQuestions")}</Link>
-            </Button>
-          </div>
         )}
         <Facts>
           <Fact label={t("s1.fact.unmatched")}>
@@ -93,7 +94,8 @@ export default function ArrivedScreen() {
             </Fact>
           )}
         </Facts>
-      </StatusBand>
+      </PageHeader>
+      {arrival.anyLoadRunning && <Notice tone="notFinal">{t("status.arrived.running")}</Notice>}
 
       {missing.length > 0 && <MissingKinds missing={missing} />}
       <div className="@container">

@@ -16,7 +16,7 @@ const NUM = "text-right tabular-nums";
 export function Disclosure({ title, summary, defaultOpen, children, id, plain }: { title: string; summary?: ReactNode; defaultOpen?: boolean; children: ReactNode; id: string; plain?: boolean }) {
   return (
     <Collapsible defaultOpen={defaultOpen} className={`${plain ? "border-t pt-4" : "surface"} group/disclosure flex flex-col gap-3`}>
-      <CollapsibleTrigger className="flex w-fit items-center gap-2 rounded-sm text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" aria-describedby={summary ? `${id}-summary` : undefined}>
+      <CollapsibleTrigger className="-my-1 flex min-h-9 w-fit items-center gap-2 rounded-sm text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" aria-describedby={summary ? `${id}-summary` : undefined}>
         <ChevronRight aria-hidden className="size-4 shrink-0 transition-transform group-data-[state=open]/disclosure:rotate-90" strokeWidth={1.75} />
         <span className={plain ? "text-base font-semibold" : "text-lg leading-[26px] font-semibold"}>{title}</span>
       </CollapsibleTrigger>
@@ -88,12 +88,12 @@ export function WhatCameIn({ a, children }: { a: ArrivalSummary; children?: Reac
             // One currency: that total. Several: the kind's records in every currency. Partners have no list to open.
             const countRef = single ? `total:kind:${row.kind}:${single.currency}` : row.hasAmount && row.amounts.length > 1 ? `total:kind:${row.kind}` : null;
             return (
-              <TableRow key={l.key} data-kind={row.kind} className="h-10 align-top">
-                <TableCell data-label={t("s1.col.kind")} className="py-2">
+              <TableRow key={l.key} data-kind={row.kind} className="align-top">
+                <TableCell data-label={t("s1.col.kind")} className="min-w-[14ch] whitespace-normal">
                   {l.first && label}
                   {l.sub && <span className={l.first ? "ml-1 text-muted-foreground" : "text-muted-foreground"}>{l.first ? `, ${l.sub.toLowerCase()}` : l.sub}</span>}
                 </TableCell>
-                <TableCell data-label={t("s1.col.loaded")} className={`${NUM} py-2`}>
+                <TableCell data-label={t("s1.col.loaded")} className={NUM}>
                   {l.first &&
                     (countRef ? (
                       <Fig trace={countRef} label={t("s1.label.count", { count: f.count(row.loaded), kind: label })}>
@@ -103,8 +103,8 @@ export function WhatCameIn({ a, children }: { a: ArrivalSummary; children?: Reac
                       <span className="tabular-nums">{f.count(row.loaded)}</span>
                     ))}
                 </TableCell>
-                <TableCell data-label={t("s1.col.currency")} className="py-2">{l.currency ?? ""}</TableCell>
-                <TableCell data-label={t("s1.col.amountLoaded")} className={`${NUM} py-2`}>
+                <TableCell data-label={t("s1.col.currency")}>{l.currency ?? ""}</TableCell>
+                <TableCell data-label={t("s1.col.amountLoaded")} className={NUM}>
                   {l.amount ? (
                     l.trace ? (
                       <Fig trace={l.trace} label={`${label} ${f.money(l.amount)}`}>
@@ -117,7 +117,7 @@ export function WhatCameIn({ a, children }: { a: ArrivalSummary; children?: Reac
                     <span className="text-muted-foreground">{t("s1.noAmount")}</span>
                   )}
                 </TableCell>
-                <TableCell data-label={t("s1.col.note")} className="max-w-[44ch] py-2 text-sm whitespace-normal text-muted-foreground">{l.first ? kindNote(row, a, t, f) : null}</TableCell>
+                <TableCell data-label={t("s1.col.note")} className="max-w-[44ch] min-w-[20ch] text-sm whitespace-normal text-muted-foreground">{l.first ? kindNote(row, a, t, f) : null}</TableCell>
               </TableRow>
             );
           })}
@@ -226,20 +226,20 @@ function LoadRowView({ r, kind }: { r: LoadRow; kind: string }) {
   const f = useFormat();
   const tone = r.state === "finished" ? "verified" : r.state === "failed" ? "failed" : "notFinal";
   return (
-    <TableRow className="h-11">
-      <TableCell data-label={t("s1.col.load")} className="py-2 font-mono text-[13px]">
+    <TableRow>
+      <TableCell data-label={t("s1.col.load")} className="font-mono text-[13px]">
         <Fig trace={`load:${r.load.id}`} label={t("s1.label.load", { load: r.load.id })}>
           {r.load.id}
         </Fig>
       </TableCell>
-      <TableCell data-label={t("s1.col.kind")} className="py-2">{kind}</TableCell>
-      <TableCell data-label={t("s1.col.file")} className="py-2 font-mono text-[13px] break-all">{r.load.file}</TableCell>
-      <TableCell data-label={t("s1.col.status")} className="py-2">
+      <TableCell data-label={t("s1.col.kind")}>{kind}</TableCell>
+      <TableCell data-label={t("s1.col.file")} className="font-mono text-[13px] break-all">{r.load.file}</TableCell>
+      <TableCell data-label={t("s1.col.status")}>
         <StateWord tone={tone}>{t(`status.${r.state}`)}</StateWord>
       </TableCell>
-      <TableCell data-label={t("s1.col.started")} className="py-2 text-sm whitespace-normal tabular-nums">{r.load.started_at ? f.dateTime(r.load.started_at) : t("trace.notInData")}</TableCell>
-      <TableCell data-label={t("s1.col.booked")} className={`${NUM} py-2 whitespace-normal`}>{r.recordsBooked > 0 ? t("s1.loads.booked", { count: r.recordsBooked, n: f.count(r.recordsBooked) }) : t("s1.loads.nothing")}</TableCell>
-      <TableCell data-label={t("s1.col.retry")} className="py-2 text-sm whitespace-normal">
+      <TableCell data-label={t("s1.col.started")} className="text-sm whitespace-normal tabular-nums">{r.load.started_at ? f.dateTime(r.load.started_at) : t("trace.notInData")}</TableCell>
+      <TableCell data-label={t("s1.col.booked")} className={`${NUM} whitespace-normal`}>{r.recordsBooked > 0 ? t("s1.loads.booked", { count: r.recordsBooked, n: f.count(r.recordsBooked) }) : t("s1.loads.nothing")}</TableCell>
+      <TableCell data-label={t("s1.col.retry")} className="text-sm whitespace-normal">
         {r.retryOf && (
           <>
             {t("s1.loads.redid")}{" "}
@@ -293,13 +293,13 @@ export function WhoDecided({ a }: { a: ArrivalSummary }) {
             const ref = decidedRef(r);
             const label = `${t(`s1.area.${r.area}`)}, ${t(`decidedBy.${r.by}`)}`;
             return (
-              <TableRow key={`${r.area}:${r.by}`} className="h-11">
-                <TableCell data-label={t("s1.col.area")} className="py-2">{t(`s1.area.${r.area}`)}</TableCell>
-                <TableCell data-label={t("s1.col.decidedBy")} className="py-2">{t(`decidedBy.${r.by}`)}</TableCell>
-                <TableCell data-label={t("s1.col.count")} className={`${NUM} py-2`}>{f.count(r.count)}</TableCell>
-                <TableCell data-label={t("s1.col.how")} className="py-2 tabular-nums">{t("s1.decided.how", { count: r.count, below: f.count(r.belowReviewLine), above: f.count(r.atOrAbove), line })}</TableCell>
-                <TableCell data-label={t("s1.col.asQuestions")} className={`${NUM} py-2`}>{f.count(r.sentAsQuestions)}</TableCell>
-                <TableCell data-label={t("s1.col.notSent")} className={`${NUM} py-2`}>
+              <TableRow key={`${r.area}:${r.by}`}>
+                <TableCell data-label={t("s1.col.area")}>{t(`s1.area.${r.area}`)}</TableCell>
+                <TableCell data-label={t("s1.col.decidedBy")}>{t(`decidedBy.${r.by}`)}</TableCell>
+                <TableCell data-label={t("s1.col.count")} className={NUM}>{f.count(r.count)}</TableCell>
+                <TableCell data-label={t("s1.col.how")} className="tabular-nums">{t("s1.decided.how", { count: r.count, below: f.count(r.belowReviewLine), above: f.count(r.atOrAbove), line })}</TableCell>
+                <TableCell data-label={t("s1.col.asQuestions")} className={NUM}>{f.count(r.sentAsQuestions)}</TableCell>
+                <TableCell data-label={t("s1.col.notSent")} className={NUM}>
                   {ref && r.notSentForReview > 0 ? (
                     <Fig trace={ref} label={t("s1.label.notSent", { what: label, count: f.count(r.notSentForReview) })}>
                       {f.count(r.notSentForReview)}

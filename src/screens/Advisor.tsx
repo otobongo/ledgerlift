@@ -6,25 +6,24 @@ import { useActions, useAnswers, useArrival, useConfig, useCurrentUser, useEngin
 import { api } from "@/app/api";
 import { pathFor } from "@/app/routes";
 import { usePageTitle } from "@/components/app/placeholder";
+import { EmptyState, PageHeader } from "@/components/app/page-header";
 import { byAmountDesc, changesSinceHandover, vatRows } from "@/components/screens/s5-s9/facts";
 import { ChangesTable, NotChecked, UnreviewedTable } from "@/components/screens/s5-s9/lists";
 import { NoteCell } from "@/components/screens/s5-s9/note-cell";
-import { Fig, PageSkeleton, ScreenH1, Section, ShowAll, StatusBadge, TABLE_WRAP, useLimit } from "@/components/screens/s5-s9/ui";
+import { Fig, PageSkeleton, Section, ShowAll, StatusBadge, TABLE_WRAP, useLimit } from "@/components/screens/s5-s9/ui";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { hasWord } from "@/domain/config";
 import { AccountBalancesTable, OpenItemsSections } from "@/components/screens/s0-s4/positions";
 import { sub } from "@/domain/money";
 
-function JournalDownload() {
-  const t = useWords();
+/** The journal download: the advisor's primary action. The button sits in the title row; its notes below the lead. */
+function useJournalDownload() {
   const config = useConfig();
   const user = useCurrentUser();
   const [state, setState] = useState<"idle" | "preparing" | "failed">("idle");
-  if (!user?.can("exportJournal")) return null;
   async function download() {
     setState("preparing");
     try {
@@ -43,23 +42,7 @@ function JournalDownload() {
       setState("failed");
     }
   }
-  return (
-    <div className="flex max-w-[65ch] flex-col gap-3">
-      <div className="flex flex-wrap items-center gap-3">
-        <Button variant="outline" onClick={download} disabled={state === "preparing"}>
-          <Download aria-hidden />
-          {state === "preparing" ? t("s8.journal.preparing") : state === "failed" ? t("s8.journal.retry") : t("actions.downloadJournal")}
-        </Button>
-        <span className="text-sm text-muted-foreground">{t("s8.journal.short")}</span>
-      </div>
-      {state === "failed" && (
-        <p role="alert" className="text-sm text-failed">
-          {t("s8.journal.failed")}
-        </p>
-      )}
-      <p className="text-sm text-muted-foreground">{t("s8.journal.holds")}</p>
-    </div>
-  );
+  return { allowed: !!user?.can("exportJournal"), state, download };
 }
 
 export default function AdvisorScreen() {
@@ -78,6 +61,7 @@ export default function AdvisorScreen() {
   const vat = useLimit(20);
   const qs = useLimit(20);
   const marked = useRef(false);
+  const journal = useJournalDownload();
 
   const handed = !!answers?.handedOverAt;
   const mayMark = !!user?.can("markOpened");
@@ -93,9 +77,11 @@ export default function AdvisorScreen() {
 
   if (!handed)
     return (
-      <div className="flex max-w-[65ch] flex-col gap-3">
-        <ScreenH1>{t("s8.title")}</ScreenH1>
-        <p>{t("s8.notHanded")}</p>
+      <div className="page-stack">
+        <PageHeader title={t("s8.title")} badge={<StatusBadge tone="notFinal">{t("status.readOnly")}</StatusBadge>} />
+        <EmptyState>
+          <p>{t("s8.notHanded")}</p>
+        </EmptyState>
       </div>
     );
 
@@ -110,32 +96,48 @@ export default function AdvisorScreen() {
   const base = config.currencies.base;
 
   return (
-    <div className="flex flex-col gap-12">
-      <header className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-center gap-3">
-          <ScreenH1>{t("s8.title")}</ScreenH1>
-          <StatusBadge tone="notFinal">{t("status.readOnly")}</StatusBadge>
-        </div>
-        <p className="max-w-[65ch] text-base leading-6">{t("s8.lead", { date: fmt.date(answers.handedOverAt!), time: fmt.time(answers.handedOverAt!) })}</p>
-        {signed && (
-          <Alert className="border-verified-edge bg-verified-surface text-verified">
-            <AlertTitle>{t("status.signed")}</AlertTitle>
-            <AlertDescription className="text-verified">
-              {t("s8.signed", { date: fmt.date(answers.signedAt!) })}{" "}
-              <Link to={pathFor("signed", { n: 1 })} className="underline underline-offset-[3px]">
-                {t("actions.openSigned")}
-              </Link>
-            </AlertDescription>
-          </Alert>
+    <div className="page-stack">
+      <PageHeader
+        title={t("s8.title")}
+        badge={<StatusBadge tone="notFinal">{t("status.readOnly")}</StatusBadge>}
+        actions={
+          journal.allowed ? (
+            <Button onClick={journal.download} disabled={journal.state === "preparing"} aria-describedby="journal-holds">
+              <Download aria-hidden />
+              {journal.state === "preparing" ? t("s8.journal.preparing") : journal.state === "failed" ? t("s8.journal.retry") : t("actions.downloadJournal")}
+            </Button>
+          ) : undefined
+        }
+        status={t("s8.lead", { date: fmt.date(answers.handedOverAt!), time: fmt.time(answers.handedOverAt!) })}
+      >
+        {journal.allowed && (
+          <p id="journal-holds" className="page-header-meta">
+            {t("s8.journal.short")} {t("s8.journal.holds")}
+          </p>
         )}
-        {changes.length > 0 && !signed && (
-          <Alert className="border-changed-edge bg-changed-surface text-changed">
-            <AlertTitle>{t("s8.changed.title", { count: changes.length })}</AlertTitle>
-            <AlertDescription className="text-changed">{t("s8.changed.hint", { date: fmt.date(answers.handedOverAt!) })}</AlertDescription>
-          </Alert>
+        {journal.state === "failed" && (
+          <p role="alert" className="text-failed">
+            {t("s8.journal.failed")}
+          </p>
         )}
-        <JournalDownload />
-      </header>
+      </PageHeader>
+      {signed && (
+        <Alert className="border-verified-edge bg-verified-surface text-verified">
+          <AlertTitle>{t("status.signed")}</AlertTitle>
+          <AlertDescription className="text-verified">
+            {t("s8.signed", { date: fmt.date(answers.signedAt!) })}{" "}
+            <Link to={pathFor("signed", { n: 1 })} className="underline underline-offset-[3px]">
+              {t("actions.openSigned")}
+            </Link>
+          </AlertDescription>
+        </Alert>
+      )}
+      {changes.length > 0 && !signed && (
+        <Alert className="border-changed-edge bg-changed-surface text-changed">
+          <AlertTitle>{t("s8.changed.title", { count: changes.length })}</AlertTitle>
+          <AlertDescription className="text-changed">{t("s8.changed.hint", { date: fmt.date(answers.handedOverAt!) })}</AlertDescription>
+        </Alert>
+      )}
 
       {changes.length > 0 && !signed && (
         <Section id="changed" title={t("s5.changed.title")}>
@@ -222,9 +224,11 @@ export default function AdvisorScreen() {
       </Section>
 
       <Section id="questions" title={t("s8.questions.title")}>
-        <div className="flex items-center gap-2">
-          <Checkbox id="vat-only" checked={vatOnly} onCheckedChange={(v) => setVatOnly(v === true)} />
-          <Label htmlFor="vat-only" className="font-normal">{t("queue.canChangeVat")}</Label>
+        <div className="filter-bar">
+          <label className="filter-chip" data-active={vatOnly}>
+            <Checkbox id="vat-only" checked={vatOnly} onCheckedChange={(v) => setVatOnly(v === true)} />
+            {t("queue.canChangeVat")}
+          </label>
         </div>
         {shownQs.length === 0 ? (
           <div className="flex flex-col items-start gap-2">

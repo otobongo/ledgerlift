@@ -92,7 +92,10 @@ export interface DecisionTrace {
   decision: Decision;
   invoices: string[];
   transactions: string[];
+  /** Partners the question names, then the partners of its linked invoices. */
   partners: string[];
+  /** Partner id to the invoice it was found through, for partners the question does not name itself. */
+  partnerVia: Record<string, string>;
   sourceRows: { file: string; row: number }[];
 }
 
@@ -209,12 +212,23 @@ export function trace(data: EngineData, config: CustomerConfig, ref: TraceRef): 
     case "decision": {
       const d = idx.decision.get(ref.id);
       if (!d) return missing;
+      const invoices = d.references.map((r) => r.invoice).filter((x): x is string => !!x);
+      const partners = d.references.map((r) => r.partner).filter((x): x is string => !!x);
+      const partnerVia: Record<string, string> = {};
+      for (const iid of invoices) {
+        const pid = idx.invoice.get(iid)?.partner_id;
+        if (pid && !partners.includes(pid)) {
+          partners.push(pid);
+          partnerVia[pid] = iid;
+        }
+      }
       return {
         kind: "decision",
         decision: d,
-        invoices: d.references.map((r) => r.invoice).filter((x): x is string => !!x),
+        invoices,
         transactions: d.references.map((r) => r.transaction).filter((x): x is string => !!x),
-        partners: d.references.map((r) => r.partner).filter((x): x is string => !!x),
+        partners,
+        partnerVia,
         sourceRows: d.references.filter((r) => r.file && r.row !== undefined).map((r) => ({ file: r.file!, row: r.row! })),
       };
     }

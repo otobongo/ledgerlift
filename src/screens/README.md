@@ -1,7 +1,7 @@
 # Building a screen
 
 Each file here is one screen. Replace the placeholder; keep the default export and the file name.
-Routes, the role guard, the sidebar, the page frame and the S4 panel container are already in place.
+Routes, the role guard, the app bar, the sidebar, the page column and the S4 panel container are already in place. Each screen stacks its `PageHeader` and its cards in `.page-stack` (24 apart).
 
 | File | Screen | Route | Brief section |
 |---|---|---|---|
@@ -48,7 +48,7 @@ wireframes, and `docs/decisions.md` (Decided).
 ## Components already there
 
 - `Figure` (`components/app/figure.tsx`): every figure is one of these. It opens S4 with `?trace=`.
-- `PageHeading` and `usePageTitle` (`components/app/placeholder.tsx`): one h1 per route, focused on arrival, page title set.
+- `PageHeader` (`components/app/page-header.tsx`): the page template's title row (title left, primary action right, status sentence below), one h1 per route focused on arrival; `EmptyState` for empty and not-yet states. `usePageTitle` (`components/app/placeholder.tsx`) sets the page title.
 - shadcn/ui in `components/ui/` (stone theme; state colours as Tailwind classes `text-failed`, `bg-attention-surface`, `border-verified-edge`, `text-changed`, `text-not-final` and so on).
 
 ## Rules
