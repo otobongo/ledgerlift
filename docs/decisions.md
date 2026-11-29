@@ -237,6 +237,13 @@ Project rules (data access, numbers, git, no external calls, config not code, sc
 - **Why:** not stated.
 - **Rejected:** P1 only.
 
+### 2026-11-29: Move the app to GInspired
+- **Decision:** the app moves from shadcn stone to Otee's GInspired design system, after comparing the queue screen in both on the canvas. GInspired is vendored from Otee's claude.ai design system (tokens and stylesheet, with its version id) because the `@otobongo/ginspired` package is not published; its tokens are mapped onto the existing shadcn components; project overrides live in `ginspired.custom.css` with the header log. Type: an openly licensed twin of Google Sans, self-hosted from npm, because GInspired's stylesheet loads Google Sans from Google's servers at runtime, which the project forbids.
+- **Options considered:** keep shadcn stone; move to GInspired. Source: vendor from claude.ai; publish the package first. Font: self-host an open twin; keep IBM Plex.
+- **Why:** not stated. (The comparison noted GInspired's decided type scale, targets, focus and chip states, and its weaker fit for dense tables.)
+- **Rejected:** shadcn stone as the look; publishing the package first; IBM Plex.
+- **Replaces:** the 2026-11-28 design system decision (shadcn stone) and the brief's IBM Plex assumption.
+
 ## Open
 
 Copied from `CLAUDE.md`, "Open decisions (Otee's to make)", with the ones decided above removed:

@@ -110,7 +110,7 @@ export function ScreenH1({ children, status = false }: { children: ReactNode; st
     <h1
       ref={ref}
       tabIndex={-1}
-      className={cn("font-semibold outline-none", status ? "text-[30px] leading-9 tracking-[-0.02em]" : "text-2xl leading-8 tracking-[-0.01em]")}
+      className={cn("font-semibold outline-none", status ? "text-[length:var(--gi-text-title-phone-size)] leading-[1.2] tracking-[-0.01em]" : "text-2xl leading-8 tracking-[-0.01em]")}
     >
       {children}
     </h1>

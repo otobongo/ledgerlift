@@ -1,0 +1,89 @@
+/* Project-specific overrides of GInspired (vendor/ginspired/). Everything here lives in the "custom" layer, which sits
+   above Tailwind's utilities, so no screen or shadcn component file has to change.
+
+   Change log, one line per change:  date | what | why | upstream: asked
+   2026-11-29 | Body text is the "small" role (14 px), not "body" (16 px); 16 px stays on text-base | Dense work panes: at least 8 queue rows must fit at 1440 x 900 | upstream: asked
+   2026-11-29 | Page titles use the "subtitle" role (22 px), the status headline uses the phone "title" size (28 px), not "title" (36 px) | The title role is too large for a work pane | upstream: asked
+   2026-11-29 | Self-hosted font: Google Sans Flex (and Google Sans Code for ids) from npm; font-family stack in --gi-font-* put first | GInspired's stylesheet loads Google Sans from Google's servers; the app makes no external calls | upstream: asked
+   2026-11-29 | Buttons use the pill shape, cards 16, dialogs 28, text fields 12, checkboxes 4, applied by data-slot | The shadcn components set one radius by size, GInspired sets it by role | upstream: asked
+   2026-11-29 | Focus ring on controls is one 2 px outline with 2 px offset; the shadcn 3 px glow is switched off | GInspired: a 2 px ring 2 px outside the control, and no shadows | upstream: asked
+   2026-11-29 | Disabled controls use GInspired's disabled content and container colours instead of 50 % opacity | GInspired state tokens (38 % and 12 % of on-surface) | upstream: asked
+   2026-11-29 | Controls grow to 44 px on touch screens (pointer: coarse) | GInspired touch target for the web; the dense layout keeps 36 px for mouse | upstream: asked
+   2026-11-29 | Status roles (failed, attention, verified, changed) map to GInspired error, warning, success and info containers; edges equal the fill | GInspired separates by tone, not by line; each state still shows icon and word | upstream: asked
+   2026-11-29 | Brand colours other than GInspired's blue derive their tonal fills with color-mix (src/app/theme.ts) | Second customer keeps its own brand without a blue tonal fill beside it | upstream: asked
+*/
+@layer custom {
+  :root {
+    --gi-font-brand: "Google Sans Flex Variable", "Google Sans", Arial, sans-serif;
+    --gi-font-plain: "Google Sans Flex Variable", "Google Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+
+  /* Shape by role. */
+  [data-slot="button"],
+  [data-slot="sidebar-trigger"] {
+    border-radius: var(--gi-button-shape);
+  }
+  [data-slot="card"] {
+    border-radius: var(--gi-shape-lg);
+  }
+  [data-slot="dialog-content"] {
+    border-radius: var(--gi-shape-xl);
+  }
+  [data-slot="input"],
+  [data-slot="textarea"],
+  [data-slot="select-trigger"] {
+    border-radius: var(--gi-shape-md);
+  }
+  [data-slot="checkbox"] {
+    border-radius: var(--gi-checkbox-shape);
+  }
+  [data-slot="tabs-trigger"] {
+    border-radius: var(--gi-shape-full);
+  }
+
+  /* One focus ring, GInspired's: 2 px outline, 2 px outside; no glow, no shadow. */
+  [data-slot="button"]:focus-visible,
+  [data-slot="input"]:focus-visible,
+  [data-slot="textarea"]:focus-visible,
+  [data-slot="select-trigger"]:focus-visible,
+  [data-slot="checkbox"]:focus-visible,
+  [data-slot="radio-group-item"]:focus-visible,
+  [data-slot="tabs-trigger"]:focus-visible,
+  [data-slot="sidebar-menu-button"]:focus-visible,
+  [data-slot="sidebar-trigger"]:focus-visible,
+  [data-slot="badge"]:focus-visible {
+    outline: var(--gi-focus-width) solid var(--ring);
+    outline-offset: var(--gi-focus-offset);
+    box-shadow: none;
+  }
+
+  /* Disabled: GInspired's disabled colours, not opacity. */
+  [data-slot="button"]:disabled,
+  [data-slot="input"]:disabled,
+  [data-slot="textarea"]:disabled,
+  [data-slot="select-trigger"]:disabled {
+    opacity: 1;
+    color: var(--gi-color-disabled-content);
+  }
+  [data-slot="button"]:disabled:not([data-variant="link"], [data-variant="ghost"]),
+  [data-slot="input"]:disabled,
+  [data-slot="textarea"]:disabled,
+  [data-slot="select-trigger"]:disabled {
+    background-color: var(--gi-color-disabled-container);
+    border-color: transparent;
+  }
+
+  /* Touch screens: 44 px targets. */
+  @media (pointer: coarse) {
+    [data-slot="button"],
+    [data-slot="input"],
+    [data-slot="select-trigger"],
+    [data-slot="tabs-trigger"],
+    [data-slot="sidebar-menu-button"] {
+      min-height: var(--gi-size-target-web);
+    }
+    [data-slot="button"][data-size^="icon"] {
+      min-width: var(--gi-size-target-web);
+    }
+  }
+}

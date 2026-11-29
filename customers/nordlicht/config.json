@@ -60,7 +60,7 @@
     "default": "partner-money",
     "typeOrder": ["uncertain_classification", "unmatched_receipt", "unexplained_refund", "overpayment", "possible_duplicate_partner", "missing_country", "malformed_vat_id", "rounding_difference"]
   },
-  "brand": { "primary": "#1c1917" },
+  "brand": { "primary": "#0b57d0" },
   "data": { "path": "fixtures" },
   "answers": { "path": ".local/answers-nordlicht.json" },
   "words": {}

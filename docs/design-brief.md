@@ -159,6 +159,33 @@ Every screen maps to steps on the flow boards. Nothing outside the flow is drawn
 
 ## 4. Design system on shadcn/ui, stone theme
 
+> **Moved to GInspired on 2026-11-29.** The look moved from shadcn/ui stone to Otee's design system GInspired (vendored in `vendor/ginspired/`, version `1795612407-1cb9`). Structure, behaviour, copy and tests did not change. The rest of this section is kept as history. Overrides are logged in `src/ginspired.custom.css`.
+>
+> | Role | GInspired token | Value |
+> | --- | --- | --- |
+> | `--background`, `--card` | `gi-color-surface` | #FFFFFF |
+> | `--foreground` | `gi-color-on-surface` | #1F1F1F (16.48:1 on surface) |
+> | `--muted`, `--sidebar` | `gi-color-surface-container` | #F0F4F9 |
+> | `--muted-foreground` | `gi-color-on-surface-variant` | #444746 (9.39:1 on surface, 8.51:1 on muted) |
+> | `--accent` | `gi-color-surface-container-high` | #E9EEF6 |
+> | `--popover` | `gi-color-surface-container` | #F0F4F9 |
+> | `--primary`, `--ring` | `gi-color-primary`, or the customer's `brand.primary` | #0B57D0 (6.39:1 on surface) |
+> | `--primary-foreground` | `gi-color-on-primary` | #FFFFFF |
+> | `--secondary`, `--sidebar-accent` | `gi-color-primary-container` | #D3E3FD, text #041E49 (12.57:1) |
+> | `--destructive` | `gi-color-error` | #B3261E (white on it 6.54:1) |
+> | `--border`, `--sidebar-border` | `gi-color-outline-variant` | #C4C7C5 (decorative only) |
+> | `--input` | `gi-color-outline` | #747775 (4.53:1 on surface, 3:1 needed for an edge) |
+> | failed | text `on-error-container` on `error-container`, icon `error` | #8C1D18 on #F9DEDC 7.17:1; icon #B3261E 5.14:1 |
+> | attention | text `warning` on `warning-container`, icon `warning` | #7C5800 on #FFDEA8 5.00:1 |
+> | verified | text and icon `success` on `success-container` | #146C2E on #C4EED0 5.13:1 |
+> | changed | text `on-info-container` on `info-container`, icon `info` | #0040A1 on #DAE2FF 7.25:1; icon #0856CF 5.03:1 |
+> | not final | text `on-surface-variant`, edge `outline` | #444746 / #747775 |
+>
+> Every status text also passes on white (6.5:1 to 9.1:1) and on the surface-container tone (5.8:1 to 8.3:1). Each state still shows icon and word. Edges of status banners equal their fill: GInspired separates by tone, not by line.
+>
+> **Type.** GInspired names Google Sans, which its stylesheet loads from Google's servers. The app makes no external calls, so the font is self-hosted from npm: `@fontsource-variable/google-sans-flex` 5.3.2 (SIL Open Font License 1.1, same family, has tabular figures) for text, and `@fontsource-variable/google-sans-code` 5.3.2 (OFL 1.1) for ids, in place of IBM Plex. Roles map to Tailwind sizes: caption 12 (`text-xs`), small and label 14 (`text-sm`, the body of this dense app), body 16 (`text-base`), lead 18 (`text-lg`), subtitle 22 (`text-2xl`, page titles; GInspired's title role at 36 px is too large for a work pane). Weights are 400 and 500; "semibold" resolves to 500. No shadows; corners by role (pill buttons, 16 cards, 28 dialogs, 12 fields).
+
+
 Base: shadcn/ui stone (Otee's decision). The overrides below exist because the stock values fail a rule; they are not taste.
 
 ### Type

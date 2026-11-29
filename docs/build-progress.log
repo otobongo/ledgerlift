@@ -31,3 +31,5 @@
 00:02 critique-fixes: issue 4 done (sign off in sidebar with status, next line on S5, advisor own state); starting issue 5 narrow screens
 00:03 critique-fixes: issue 5 css + data-labels + countable kinds done; writing tests
 00:04 critique-fixes: all five issues done; 244 tests pass, typecheck clean, detector clean
+00:57 ginspired: vendored bundle.css and tokens.json (font import removed), installed Google Sans Flex and Code, rewrote src/index.css, added src/ginspired.custom.css
+00:57 ginspired: design-brief section 4 note added; 244 tests pass, typecheck clean, detector clean, npm audit 0 vulnerabilities
