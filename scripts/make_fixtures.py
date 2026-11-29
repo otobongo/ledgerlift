@@ -50,6 +50,7 @@ FAKE_BANK_CODE = "00000000"  # not a real German bank code; makes every fake IBA
 PARTNER_LEVEL_TYPES = frozenset({"malformed_vat_id", "missing_country", "possible_duplicate_partner"})
 
 TEMPLATE_MIN = 3  # a word in 3+ distinct free texts linked to 3+ partners is template text
+OPTION_TEMPLATE_MIN = 2  # an option text identical in 2+ questions of a type about 2+ partners is template text
 REDACTED = "redacted"  # what a personal word left in free text is replaced with
 
 EMAIL_LIKE = re.compile(r"[^\s@]+@[^\s@]+")
@@ -826,9 +827,11 @@ def build_context(data, customer_name=None):
     return ctx
 
 
-def _free_texts(data):
+def _free_texts(data, option_texts=None):
     """(text, owner keys) for every free text: decision texts, classification rules, bank
-    references. Owners are partner ids, or "cp:<name>" for a counterparty with no partner."""
+    references. Owners are partner ids, or "cp:<name>" for a counterparty with no partner.
+    When `option_texts` is a dict, it is filled per (decision type, option id, field) with
+    [distinct texts, owner keys, number of questions]."""
     inv_by = by_id(recs(data, "invoices"))
     tx_by = by_id(recs(data, "bank_transactions"))
 
@@ -865,6 +868,16 @@ def _free_texts(data):
                 keys |= tx_owners(tx_by[tid])
         texts = [d.get(k) for k in ("title", "question", "why_suggested")]
         texts += [o.get(k) for o in as_list(d.get("options")) if isinstance(o, dict) for k in ("label", "effect")]
+        if option_texts is not None:
+            for o in as_list(d.get("options")):
+                if not isinstance(o, dict):
+                    continue
+                for k in ("label", "effect"):
+                    if sid(o.get(k)):
+                        slot = option_texts.setdefault((str(d.get("type")), str(o.get("id")), k), [set(), set(), 0])
+                        slot[0].add(o[k])
+                        slot[1].update(keys)
+                        slot[2] += 1
         out += [(x, keys) for x in texts if sid(x)]
     return out
 
@@ -879,7 +892,9 @@ def build_vocab(data, ctx, customer_name=None):
     Safe vocabulary: words of every field that is not personal or free text (ids, codes, account
     names, file names ...), legal forms, the scrubber's own words and fakes, the kept customer
     name, and template words (in TEMPLATE_MIN+ distinct free texts linked to TEMPLATE_MIN+ partners,
-    counted after known names are replaced).
+    counted after known names are replaced), and the words of fixed option texts (a label or
+    effect identical in OPTION_TEMPLATE_MIN+ questions of one type about OPTION_TEMPLATE_MIN+
+    partners).
     """
     forb = {}
 
@@ -930,7 +945,8 @@ def build_vocab(data, ctx, customer_name=None):
     elif orig_customer:
         safe.update(norm_tokens(orig_customer))
     seen = defaultdict(lambda: (set(), set()))
-    for text, owners in _free_texts(data):
+    option_texts = {}
+    for text, owners in _free_texts(data, option_texts):
         t = ctx.subst.apply(text)
         for tok in set(norm_tokens(t)):
             if tok in forb:
@@ -938,6 +954,13 @@ def build_vocab(data, ctx, customer_name=None):
                 seen[tok][1].update(owners)
     safe.update(tok for tok, (texts, owners) in seen.items()
                 if len(texts) >= TEMPLATE_MIN and len(owners) >= TEMPLATE_MIN)
+    # Fixed option vocabulary: the same label or effect, word for word after known names are
+    # replaced, in every question of a type that has OPTION_TEMPLATE_MIN+ questions about
+    # OPTION_TEMPLATE_MIN+ partners. Such a text describes the option, not one partner.
+    for texts, owners, n in option_texts.values():
+        replaced = {ctx.subst.apply(t) for t in texts}
+        if n >= OPTION_TEMPLATE_MIN and len(replaced) == 1 and len(owners) >= OPTION_TEMPLATE_MIN:
+            safe.update(norm_tokens(next(iter(replaced))))
     ctx.forbidden_tokens = {t: c for t, c in forb.items() if t not in safe}
     ctx.safe_count = len(safe)
 
@@ -1659,7 +1682,7 @@ def render_readme(report, cmd):
         f"| `invoices.classification.rule` | A rule naming a known value (partner name ...) gets the fakes inside, and any other quoted term becomes `Term 01` unless it is an account name. A rule naming no known value is kept when {MIN_RULE_PARTNERS}+ partners share it, otherwise replaced whole by `Partner-specific rule 01` |",
         "| `bank_transactions.counterparty_name` | The partner's fake when the name is the partner's name (ignoring case, umlauts, punctuation, legal form), else `Counterparty 001` (`Bank 01` for bank fees) |",
         "| `bank_transactions.reference` | Record ids kept exactly; every other word replaced (`Payment`, `and`, `ref`); a reference without ids becomes `Transfer 001`. \"Reference contains the invoice id\" stays as it was |",
-        "| `decisions.title`, `question`, `why_suggested`, `options[].label`, `options[].effect` | Rebuilt with the fakes above (descriptions, partner and counterparty names); quoted bank texts and VAT IDs replaced by their scrubbed forms; any other personal word (in any spelling: case, umlaut as ue or dropped, genitive s) replaced by `redacted`; record ids, account numbers and amounts kept |",
+        "| `decisions.title`, `question`, `why_suggested`, `options[].label`, `options[].effect` | Rebuilt with the fakes above (descriptions, partner and counterparty names); quoted bank texts and VAT IDs replaced by their scrubbed forms; any other personal word (in any spelling: case, umlaut as ue or dropped, genitive s) replaced by `redacted`, except inside an option text that is the same fixed template in two or more questions about two or more partners; record ids, account numbers and amounts kept |",
         "| Kept texts (`summary.loads[].error`, `classification.model_input`, `fx.rule`, open-items note, `can_see`) | Kept, except that any personal word inside is replaced by `redacted` |",
         "| `summary.customer.users[].name` | Role name plus `(sample)`, for example `Finance Lead (sample)` |",
         "| `summary.customer.name` | Kept (public in the brief) unless `--customer-name` was given |",

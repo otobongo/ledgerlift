@@ -53,7 +53,7 @@ export default function SignOffScreen() {
 
   const openAmount = <MoneyList list={progress.openAmount} />;
   return (
-    <div className="flex max-w-[1120px] flex-col gap-12">
+    <div className="flex flex-col gap-12">
       <header className="flex flex-col gap-3">
         <ScreenH1>{t("s6.title")}</ScreenH1>
         {answers.handedOverAt ? (
@@ -148,7 +148,7 @@ export default function SignOffScreen() {
                 <AlertDescription className="text-failed">{t("s6.dialog.failed")}</AlertDescription>
               </Alert>
             )}
-            <p className="text-xs text-muted-foreground">{t("s6.dialog.recorded", { name: user?.user.name ?? "", role: user?.role.label ?? config.company.name })}</p>
+            <p className="text-sm text-muted-foreground">{t("s6.dialog.recorded", { name: user?.user.name ?? "", role: user?.role.label ?? config.company.name })}</p>
             <DialogFooter className="items-center sm:justify-between">
               <span className="text-sm text-muted-foreground">{ticked ? "" : t("s6.dialog.tickFirst")}</span>
               <span className="flex gap-2">

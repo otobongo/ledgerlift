@@ -45,7 +45,7 @@ describe("app shell", () => {
     expect(await screen.findByRole("heading", { level: 1, name: "Sign in" })).toBeInTheDocument();
     expect(screen.getByText("Demo: switch user")).toBeInTheDocument();
     expect(screen.getByLabelText(/Finance Lead \(sample\)/)).toBeInTheDocument();
-    expect(screen.getByLabelText(/Owner \(sample\) \(Managing director\)/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Owner \(sample\), Managing director/)).toBeInTheDocument();
   });
 
   it("the finance lead lands on What arrived, with stage statuses in the sidebar", async () => {

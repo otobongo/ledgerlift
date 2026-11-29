@@ -262,6 +262,33 @@ def dget(obj, *path):
     return obj
 
 
+class OptionTemplateWords(Base):
+    """Option texts that are the same fixed template in every question of a type (two or more
+    questions about two or more partners) are not personal: a word in them that also occurs in a
+    personal field must not be replaced by `redacted`."""
+
+    def test_shared_option_effect_keeps_a_word_that_is_also_in_a_description(self):
+        data = syn.build()
+        data["invoices"][0]["description"] = "Service contract"
+        effect = "Validated against the EU VIES service."
+        for d in syn.decisions_of(data, "malformed_vat_id"):
+            d["options"][0]["effect"] = effect
+        r = self.run_ok(data, "--full")
+        effects = [o["effect"] for d in r.data["decisions"] if d["type"] == "malformed_vat_id" for o in d["options"]]
+        self.assertIn(effect, effects)
+        self.assertFalse(any(mf.REDACTED in o.get(k, "") for d in r.data["decisions"] for o in d["options"] for k in ("label", "effect")))
+        self.assert_safe(r, syn.planted_runs(data))
+
+    def test_option_text_in_one_question_only_is_still_scrubbed(self):
+        data = syn.build()
+        data["invoices"][0]["description"] = "Service contract"
+        d = next(d for d in syn.decisions_of(data, "malformed_vat_id"))
+        d["options"][0]["effect"] = "Validated against the EU VIES service."
+        r = self.run_ok(data, "--full")
+        out = next(x for x in r.data["decisions"] if x["id"] == d["id"])
+        self.assertEqual(out["options"][0]["effect"], f"Validated against the EU VIES {mf.REDACTED}.")
+
+
 class LeakDecisionTextHandled(Base):
     """Forms the script is expected to catch (replace, or refuse)."""
 

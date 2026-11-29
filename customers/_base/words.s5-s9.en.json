@@ -9,6 +9,10 @@
     "no": "No",
     "showAll": "Show all {count}",
     "labelValue": "{label}: {value}",
+    "fact": {
+      "answered": "Questions answered",
+      "handOver": "Hand-over"
+    },
     "rows": "{n} rows",
     "notCheckedHint": "The engine output does not hold these, so this app cannot check them. The advisor is told the same.",
     "status": {
@@ -34,6 +38,7 @@
       "kind": "Kind"
     },
     "l": {
+      "answeredQuestions": "questions answered",
       "debits": "debits",
       "credits": "credits",
       "difference": "Difference",
@@ -63,6 +68,9 @@
       "questions": "{answered} answered, {open} open, {amount} still open.",
       "vatNone": "No open question can change VAT.",
       "vat": "{n} open questions can change VAT. They are marked for the advisor.",
+      "modelBookings": "Model bookings",
+      "approximateMatches": "Approximate payment matches",
+      "unreviewedNote": "Each is listed with how sure the engine was.",
       "unreviewed": "Model bookings: {model}. Approximate payment matches: {approximate}. Each is listed with how sure the engine was."
     },
     "u": {

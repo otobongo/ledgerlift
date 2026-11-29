@@ -1,9 +1,9 @@
 // The check table shared by S5 (before hand-over) and S7 (as signed). One row per check from useHandover().
 import { useFormat, useWords } from "@/app/data";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { sub, type Money } from "@/domain/money";
+import { abs, sub, type Money } from "@/domain/money";
 import type { Check, HandoverReport } from "@/domain/handover";
-import { Fig, MoneyList, QuestionsLink, Rich, StatusBadge, TABLE_WRAP, type Tone } from "./ui";
+import { Fact, Facts, Fig, MoneyList, QuestionsLink, Rich, StatusBadge, TABLE_WRAP, type Tone } from "./ui";
 
 function statusWord(t: (k: string) => string, c: Check): string {
   if (c.id === "booksBalance") return c.status === "verified" ? t("status.balanced") : t("status.notBalanced");
@@ -49,7 +49,7 @@ function Found({ check: c }: { check: Check }) {
             matched: fmt.count(n("matched")),
             unmatched: <Fig trace="total:bank-unmatched" label={t("s59.l.bankUnmatched")}>{fmt.count(n("unmatched"))}</Fig>,
             moneyIn: <MoneyList list={ml("unmatchedIn")} trace={trace} label={t("s59.l.bankUnmatchedIn")} empty={t("s59.none")} />,
-            moneyOut: <MoneyList list={ml("unmatchedOut")} trace={trace} label={t("s59.l.bankUnmatchedOut")} empty={t("s59.none")} />,
+            moneyOut: <MoneyList list={ml("unmatchedOut").map(abs)} trace={trace} label={t("s59.l.bankUnmatchedOut")} empty={t("s59.none")} />,
           }}
         />
       );
@@ -77,13 +77,17 @@ function Found({ check: c }: { check: Check }) {
     }
     case "unreviewed":
       return (
-        <Rich
-          text={t("s59.found.unreviewed")}
-          slots={{
-            model: <Fig trace="total:unreviewed-model" label={t("s59.l.modelBookings")}>{fmt.count(n("model"))}</Fig>,
-            approximate: <Fig trace="total:approximate-matches" label={t("s59.l.approxMatches")}>{fmt.count(n("approximate"))}</Fig>,
-          }}
-        />
+        <div className="flex flex-col gap-1">
+          <Facts>
+            <Fact label={t("s59.found.modelBookings")}>
+              <Fig trace="total:unreviewed-model" label={t("s59.l.modelBookings")}>{fmt.count(n("model"))}</Fig>
+            </Fact>
+            <Fact label={t("s59.found.approximateMatches")}>
+              <Fig trace="total:approximate-matches" label={t("s59.l.approxMatches")}>{fmt.count(n("approximate"))}</Fig>
+            </Fact>
+          </Facts>
+          <p className="text-muted-foreground">{t("s59.found.unreviewedNote")}</p>
+        </div>
       );
   }
 }

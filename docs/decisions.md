@@ -244,6 +244,18 @@ Project rules (data access, numbers, git, no external calls, config not code, sc
 - **Rejected:** shadcn stone as the look; publishing the package first; IBM Plex.
 - **Replaces:** the 2026-11-28 design system decision (shadcn stone) and the brief's IBM Plex assumption.
 
+### 2026-11-29: Readability and layout pass
+- **Decision:** run the readability and layout pass from the orchestrator's Impeccable evaluation ("unreadable and bare"): table header hierarchy and right-aligned tabular numbers; openable figures in primary color with the underline only on hover and focus; tonal page surface with white section cards and a status band; two columns on wide screens for arrival and hand-over; facts as label and value pairs; larger sidebar items and the demo switch as one compact menu. Refinement within GInspired; no KPI tiles, charts or colored side stripes.
+- **Options considered:** run it now; not now.
+- **Why:** Otee: the screens were "unreadable and bare".
+
+### 2026-11-29: ERP review: positions, pickers, payment status, scope
+- **Decision:** (1) "Positions" means all three views, with amounts: open item positions per customer and supplier (invoices, credit notes and overpayments netted, per currency), account balances from the postings (balance sheet and profit and loss accounts), and the posting lines behind each invoice; shown per role within who-sees-what. (2) Answers that need a second choice get pickers: a searchable list of the partner's open invoices or credit notes, and a VAT ID field, saved with the answer. (3) The engine's payment status per invoice is shown, except "overdue", which shows as open with a note that overdue is not checked here. (4) Build items 1 to 9 of the plan in `docs/erp-design-review.md`.
+- **Options considered:** positions: open items, balance sheet, line items (Otee chose all three); pickers or reword; payment status shown without overdue, all as the engine says, or not shown; plan items 1 to 9, all 20, or read first.
+- **Why:** not stated.
+- **Rejected:** rewording the options; showing "overdue"; all 20 items.
+- **Replaces:** the 2026-11-28 left-out entry for a trial balance per account (account balances are now shown; per month stays out).
+
 ## Open
 
 Copied from `CLAUDE.md`, "Open decisions (Otee's to make)", with the ones decided above removed:

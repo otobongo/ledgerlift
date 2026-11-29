@@ -1,5 +1,6 @@
 // Small pieces the S5 to S9 screens share: status badge, sentences with figures in them, money lists, sections.
 import { Fragment, useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
+import type { LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 import { CircleCheck, CircleX, GitCompare, LoaderCircle, TriangleAlert } from "lucide-react";
 import { Figure } from "@/components/app/figure";
@@ -81,7 +82,7 @@ export function QuestionsLink({ children, label }: { children: ReactNode; label:
     <Link
       to={pathFor("questions")}
       aria-label={t("s59.openQuestions", { label })}
-      className="rounded-sm tabular-nums underline decoration-dotted decoration-1 underline-offset-[3px] hover:bg-muted hover:decoration-solid"
+      className="rounded-sm text-primary tabular-nums no-underline decoration-solid decoration-1 underline-offset-[3px] hover:underline focus-visible:underline"
     >
       {children}
     </Link>
@@ -90,7 +91,7 @@ export function QuestionsLink({ children, label }: { children: ReactNode; label:
 
 export function Section({ id, title, hint, children }: { id: string; title: ReactNode; hint?: ReactNode; children: ReactNode }) {
   return (
-    <section aria-labelledby={id} className="flex flex-col gap-3">
+    <section aria-labelledby={id} className="surface flex flex-col gap-4">
       <div className="flex flex-col gap-1">
         <h2 id={id} className="text-lg leading-[26px] font-semibold">
           {title}
@@ -117,9 +118,63 @@ export function ScreenH1({ children, status = false }: { children: ReactNode; st
   );
 }
 
+/** The top band of S1, S5 and S9: one white card with the status sentence, its primary action and up to three facts. */
+export function StatusBand({ children }: { children: ReactNode }) {
+  return <div className="surface flex flex-col gap-4">{children}</div>;
+}
+
+/** The one large sentence of a screen (the phone "title" size, 28 px). */
+export function StatusSentence({ children, role }: { children: ReactNode; role?: "status" }) {
+  return (
+    <p {...(role ? { role } : {})} className="max-w-[40ch] text-[length:var(--gi-text-title-phone-size)] leading-[1.2] font-medium tracking-[-0.01em]">
+      {children}
+    </p>
+  );
+}
+
+/** Inline label and value pairs, at most three, under a status sentence. */
+export function Facts({ children }: { children: ReactNode }) {
+  return <dl className="m-0 flex flex-wrap gap-x-8 gap-y-2">{children}</dl>;
+}
+export function Fact({ label, children }: { label: ReactNode; children: ReactNode }) {
+  return (
+    <div className="fact">
+      <dt>{label}</dt>
+      <dd>{children}</dd>
+    </div>
+  );
+}
+
+/** Stacked label and value rows inside a section card. */
+export function FactRows({ children }: { children: ReactNode }) {
+  return <dl className="m-0 flex flex-col">{children}</dl>;
+}
+export function FactRow({ label, children }: { label: ReactNode; children: ReactNode }) {
+  return (
+    <div className="fact-row">
+      <dt>{label}</dt>
+      <dd>{children}</dd>
+    </div>
+  );
+}
+
+/** A compact list with one icon per item. The icon is decoration; the words carry the meaning. */
+export function IconList({ items }: { items: { key: string; Icon: LucideIcon; content: ReactNode }[] }) {
+  return (
+    <ul className="flex max-w-[65ch] flex-col gap-3">
+      {items.map(({ key, Icon, content }) => (
+        <li key={key} className="flex items-start gap-3">
+          <Icon aria-hidden className="mt-0.5 size-5 shrink-0 text-muted-foreground" strokeWidth={1.75} />
+          <span>{content}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function PageSkeleton() {
   return (
-    <div className="flex max-w-[1120px] flex-col gap-4" aria-busy="true">
+    <div className="flex flex-col gap-4" aria-busy="true">
       <Skeleton className="h-8 w-64" />
       <Skeleton className="h-5 w-full max-w-prose" />
       <Skeleton className="h-48 w-full" />
@@ -146,4 +201,5 @@ export function ShowAll({ total, limit, onClick }: { total: number; limit: numbe
   );
 }
 
-export const TABLE_WRAP = "rounded-lg border";
+/** Tables sit directly in their section card: no second border (never a card in a card). */
+export const TABLE_WRAP = "";

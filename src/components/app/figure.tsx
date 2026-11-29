@@ -12,7 +12,7 @@ export function Figure({ trace, label, children, className }: { trace: string; l
       data-figure
       aria-label={label}
       className={cn(
-        "rounded-sm underline decoration-dotted decoration-1 underline-offset-[3px] hover:bg-muted hover:decoration-solid tabular-nums",
+        "rounded-sm text-primary tabular-nums no-underline decoration-solid decoration-1 underline-offset-[3px] hover:underline focus-visible:underline",
         className,
       )}
       onClick={() => {

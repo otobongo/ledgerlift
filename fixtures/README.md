@@ -39,7 +39,7 @@ the same fake in this run, so joins and mentions across files still line up.
 | `invoices.classification.rule` | A rule naming a known value (partner name ...) gets the fakes inside, and any other quoted term becomes `Term 01` unless it is an account name. A rule naming no known value is kept when 3+ partners share it, otherwise replaced whole by `Partner-specific rule 01` |
 | `bank_transactions.counterparty_name` | The partner's fake when the name is the partner's name (ignoring case, umlauts, punctuation, legal form), else `Counterparty 001` (`Bank 01` for bank fees) |
 | `bank_transactions.reference` | Record ids kept exactly; every other word replaced (`Payment`, `and`, `ref`); a reference without ids becomes `Transfer 001`. "Reference contains the invoice id" stays as it was |
-| `decisions.title`, `question`, `why_suggested`, `options[].label`, `options[].effect` | Rebuilt with the fakes above (descriptions, partner and counterparty names); quoted bank texts and VAT IDs replaced by their scrubbed forms; any other personal word (in any spelling: case, umlaut as ue or dropped, genitive s) replaced by `redacted`; record ids, account numbers and amounts kept |
+| `decisions.title`, `question`, `why_suggested`, `options[].label`, `options[].effect` | Rebuilt with the fakes above (descriptions, partner and counterparty names); quoted bank texts and VAT IDs replaced by their scrubbed forms; any other personal word (in any spelling: case, umlaut as ue or dropped, genitive s) replaced by `redacted`, except inside an option text that is the same fixed template in two or more questions about two or more partners; record ids, account numbers and amounts kept |
 | Kept texts (`summary.loads[].error`, `classification.model_input`, `fx.rule`, open-items note, `can_see`) | Kept, except that any personal word inside is replaced by `redacted` |
 | `summary.customer.users[].name` | Role name plus `(sample)`, for example `Finance Lead (sample)` |
 | `summary.customer.name` | Kept (public in the brief) unless `--customer-name` was given |
@@ -54,7 +54,6 @@ Values replaced in this output, per field:
 | `bank_transactions.counterparty_iban` | 31 |
 | `bank_transactions.counterparty_name` | 37 |
 | `bank_transactions.reference` | 16 |
-| `decisions.options.effect` | 2 |
 | `decisions.title` | 23 |
 | `decisions.why_suggested` | 5 |
 | `invoices.classification.rule` | 2 |

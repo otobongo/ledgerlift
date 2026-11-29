@@ -11,6 +11,15 @@
    2026-11-29 | Controls grow to 44 px on touch screens (pointer: coarse) | GInspired touch target for the web; the dense layout keeps 36 px for mouse | upstream: asked
    2026-11-29 | Status roles (failed, attention, verified, changed) map to GInspired error, warning, success and info containers; edges equal the fill | GInspired separates by tone, not by line; each state still shows icon and word | upstream: asked
    2026-11-29 | Brand colours other than GInspired's blue derive their tonal fills with color-mix (src/app/theme.ts) | Second customer keeps its own brand without a blue tonal fill beside it | upstream: asked
+   2026-11-29 | Page canvas is surface-container-low; each screen section is one white "surface" card (radius 16, padding 24, hairline outline-variant at 60 %, no shadow), never nested | Work panes read as grouped blocks instead of one bare white page; GInspired separates by tone | upstream: asked
+   2026-11-29 | Table headers are a quiet label (13 px, weight 500, on-surface-variant, 0.01em); cells 14 px regular; rows separated by a half-strength hairline (table.tsx, data-slot rule below) | Headers were the same weight as the cells and the dense rows had no air | upstream: asked
+   2026-11-29 | An openable figure (Figure button) has no underline at rest, uses the primary colour, and underlines (solid, 1 px, offset 3 px) on hover and keyboard focus | The dotted underline on every number made tables look noisy; the colour still marks it as openable | upstream: asked
+   2026-11-29 | Sidebar items are 44 px pills (full radius) with primary-container for the current page and a 13 px trailing status label; the questions count is centred on the row | GInspired navigation pill and 44 px web target | upstream: asked
+   2026-11-29 | Content max width 1280 px; label and value pairs (".fact", ".fact-row") and the status band are project patterns | S1, S5 and S9 state facts as short pairs under one status sentence | upstream: asked
+   2026-11-29 | Table header rows stick to the top of the page or the side panel while the body scrolls; the table wrapper clips sideways instead of scrolling from 1024 px up, so sticky applies (below 1024 px it still scrolls sideways) | ERP review 1.2: with hundreds of rows the header was lost after one screen | upstream: asked
+   2026-11-29 | Data table group and total rows (".row-group", ".row-subtotal", ".row-total"): group row on surface-container-low, subtotal 500 weight, total 600 weight with a full-strength top rule | ERP review 1.6: accountants look for subtotals per group and a grand total per currency | upstream: asked
+   2026-11-29 | Payment status chip (".status-chip"): a quiet outlined word, 12 px, full radius, no colour fill | Payment status is a category, not an alarm; the overdue note carries the caveat in words | upstream: asked
+   2026-11-29 | Sortable column header button (".sort-head"): inherits the header label style, icon after the word | ERP review 1.3: sortable amount and date columns | upstream: asked
 */
 @layer custom {
   :root {
@@ -73,6 +82,93 @@
     border-color: transparent;
   }
 
+  /* Page canvas and surfaces. */
+  [data-slot="sidebar-inset"],
+  .app-canvas {
+    background: var(--gi-color-surface-container-low);
+  }
+  .page {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+  }
+  .surface {
+    background: var(--gi-color-surface);
+    color: var(--gi-color-on-surface);
+    border-radius: var(--gi-shape-lg);
+    border: var(--gi-stroke-hairline) solid color-mix(in srgb, var(--gi-color-outline-variant) 60%, transparent);
+    padding: var(--gi-space-24);
+  }
+  @media (max-width: 767px) {
+    .surface {
+      padding: var(--gi-space-16);
+    }
+  }
+
+  /* Label and value pairs: inline in the status band, stacked as rows in lists. */
+  .fact {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--gi-space-8);
+  }
+  .fact > dt {
+    color: var(--gi-color-on-surface-variant);
+  }
+  .fact > dd {
+    margin: 0;
+    font-weight: var(--gi-font-weight-medium);
+    font-variant-numeric: tabular-nums;
+  }
+  .fact-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 var(--gi-space-16);
+    padding-block: var(--gi-space-8);
+  }
+  .fact-row + .fact-row {
+    border-top: var(--gi-stroke-hairline) solid color-mix(in srgb, var(--gi-color-outline-variant) 50%, transparent);
+  }
+  .fact-row > dt {
+    color: var(--gi-color-on-surface-variant);
+  }
+  .fact-row > dd {
+    margin: 0;
+    font-weight: var(--gi-font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  /* Table rows: half-strength hairline. */
+  [data-slot="table-row"] {
+    border-color: color-mix(in srgb, var(--gi-color-outline-variant) 50%, transparent);
+  }
+
+  /* Sidebar: 44 px pills; the current page uses the primary container. */
+  [data-slot="sidebar-menu-button"] {
+    height: var(--gi-size-target-web);
+    border-radius: var(--gi-nav-indicator-shape);
+    padding-inline: var(--gi-space-16);
+  }
+  [data-slot="sidebar-menu-button"][data-active="true"] {
+    background: var(--gi-color-primary-container);
+    color: var(--gi-color-on-primary-container);
+    font-weight: var(--gi-font-weight-medium);
+  }
+  [data-slot="sidebar-menu-button"]:not([data-active="true"]):hover {
+    background: color-mix(in srgb, var(--gi-color-on-surface) 8%, transparent);
+    color: var(--gi-color-on-surface);
+  }
+  [data-slot="sidebar-menu-button"][data-active="true"] .nav-status {
+    color: var(--gi-color-on-primary-container);
+  }
+  [data-slot="sidebar-menu-badge"] {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
   /* Touch screens: 44 px targets. */
   @media (pointer: coarse) {
     [data-slot="button"],
@@ -85,5 +181,64 @@
     [data-slot="button"][data-size^="icon"] {
       min-width: var(--gi-size-target-web);
     }
+  }
+
+  /* Sticky table headers (ERP review 1.2). The wrapper clips sideways from 1024 px so the header sticks to the page
+     scroller (or the side panel's), not to the wrapper. */
+  @media (min-width: 1024px) {
+    [data-slot="table-container"] {
+      overflow-x: clip;
+    }
+  }
+  @media (min-width: 768px) {
+    [data-slot="table-header"] [data-slot="table-head"] {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: var(--gi-color-surface);
+      box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--gi-color-outline-variant) 60%, transparent);
+    }
+  }
+
+  /* Group, subtotal and total rows in data tables. */
+  [data-slot="table-row"].row-group,
+  [data-slot="table-row"].row-group:hover {
+    background: var(--gi-color-surface-container-low);
+  }
+  [data-slot="table-row"].row-subtotal [data-slot="table-cell"] {
+    font-weight: var(--gi-font-weight-medium);
+  }
+  [data-slot="table-row"].row-total {
+    border-top: var(--gi-stroke-hairline) solid var(--gi-color-outline-variant);
+  }
+  [data-slot="table-row"].row-total [data-slot="table-cell"] {
+    font-weight: 600;
+  }
+
+  /* Payment status: an outlined word. */
+  .status-chip {
+    display: inline-flex;
+    align-items: center;
+    border: var(--gi-stroke-hairline) solid var(--gi-color-outline-variant);
+    border-radius: 9999px;
+    padding: 0 var(--gi-space-8);
+    font-size: 12px;
+    line-height: 20px;
+    font-weight: var(--gi-font-weight-medium);
+    color: var(--gi-color-on-surface-variant);
+    white-space: nowrap;
+  }
+
+  /* Sortable header: a button that looks like the header label. */
+  .sort-head {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gi-space-4);
+    font: inherit;
+    color: inherit;
+    border-radius: var(--gi-shape-xs, 4px);
+  }
+  .sort-head:hover {
+    color: var(--gi-color-on-surface);
   }
 }

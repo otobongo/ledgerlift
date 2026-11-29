@@ -1,5 +1,6 @@
 // Browser side of the local API. Same origin only; JSON in, JSON out.
 import type { AnswersFile, EventKind } from "@/domain/answers";
+import type { AnswerDetail } from "@/domain/pickers";
 import type { CustomerConfig } from "@/domain/config";
 import type { EngineData } from "@/domain/types";
 
@@ -39,7 +40,7 @@ export const api = {
   /** Data is redacted on the server for the demo user's role (masked fields listed in `_masked`, hidden ones absent). */
   data: <K extends keyof EngineData>(key: K, userId: string) => request<EngineData[K]>(`/api/data/${DATA_ENDPOINTS[key]}`, { user: userId }),
   answers: () => request<AnswersFile>("/api/answers"),
-  answer: (b: { decisionId: string; optionId: string; userId: string; note?: string }) => post("/api/answers", b),
+  answer: (b: { decisionId: string; optionId: string; userId: string; note?: string; detail?: AnswerDetail }) => post("/api/answers", b),
   bulk: (b: { decisionIds: string[]; userId: string }) => post("/api/answers/bulk", b),
   undo: (b: { decisionId?: string; bulkId?: string; userId: string }) => post("/api/answers/undo", b),
   note: (b: { figure: string; text: string; userId: string }) => post("/api/notes", b),

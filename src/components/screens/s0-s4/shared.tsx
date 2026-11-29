@@ -133,5 +133,5 @@ export function SectionHeading({ children, id, className }: { children: ReactNod
 }
 
 export function Label2({ children }: { children: ReactNode }) {
-  return <span className="text-xs leading-4 font-medium text-muted-foreground">{children}</span>;
+  return <span className="text-[13px] leading-5 font-medium text-muted-foreground">{children}</span>;
 }

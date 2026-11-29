@@ -16,6 +16,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { hasWord } from "@/domain/config";
+import { AccountBalancesTable, OpenItemsSections } from "@/components/screens/s0-s4/positions";
 import { sub } from "@/domain/money";
 
 function JournalDownload() {
@@ -109,7 +110,7 @@ export default function AdvisorScreen() {
   const base = config.currencies.base;
 
   return (
-    <div className="flex max-w-[1120px] flex-col gap-12">
+    <div className="flex flex-col gap-12">
       <header className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-3">
           <ScreenH1>{t("s8.title")}</ScreenH1>
@@ -167,6 +168,12 @@ export default function AdvisorScreen() {
             </TableBody>
           </Table>
         </div>
+      </Section>
+
+      <OpenItemsSections defaultOpen />
+
+      <Section id="accounts" title={t("acc.title")}>
+        <AccountBalancesTable />
       </Section>
 
       <Section id="vat" title={t("s8.vat.title")} hint={t("s8.vat.hint")}>

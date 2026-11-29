@@ -1003,7 +1003,7 @@
       {
         "id": "enter",
         "label": "Enter the correct VAT id",
-        "effect": "Validated against the EU VIES redacted."
+        "effect": "Validated against the EU VIES service."
       },
       {
         "id": "ask_customer",
@@ -1029,7 +1029,7 @@
       {
         "id": "enter",
         "label": "Enter the correct VAT id",
-        "effect": "Validated against the EU VIES redacted."
+        "effect": "Validated against the EU VIES service."
       },
       {
         "id": "ask_customer",

@@ -33,3 +33,18 @@
 00:04 critique-fixes: all five issues done; 244 tests pass, typecheck clean, detector clean
 00:57 ginspired: vendored bundle.css and tokens.json (font import removed), installed Google Sans Flex and Code, rewrote src/index.css, added src/ginspired.custom.css
 00:57 ginspired: design-brief section 4 note added; 244 tests pass, typecheck clean, detector clean, npm audit 0 vulnerabilities
+01:03 readability: started, read craft-floor and shared components
+01:06 readability: ginspired.custom.css canvas, surface, facts, nav pill, log lines added
+01:06 readability: table head/cell, figure, footnote sizes done
+01:07 readability: S1 two-column, band, export rows pairs done
+01:09 readability: S5, S9, sidebar user menu done, running tests
+01:10 readability: 244 tests pass, typecheck clean; running detector
+01:10 readability: done; 244 tests pass, typecheck clean, detector clean
+01:29 erp-build: start, reading review, decisions, source
+01:31 erp-build: adding shadcn popover and command via CLI
+01:34 erp-build: domain done (positions, pickers, answer detail, server validation), tests green; starting scrubber fix
+01:36 erp-build: scrubber fixed (option template words), 108 python tests OK; starting UI
+01:42 erp-build: S1 layout, currency rows, open items, account balances, S4 panels, S3 pickers done; starting S2 queue controls
+01:45 erp-build: S2 controls, S5 money out, advisor and owner positions done; writing screen tests
+01:46 erp-build: screen tests added; running full verification
+01:48 erp-build: done. typecheck OK, npm test 31 files / 291 tests OK, python 108 OK, detector [] , npm audit 0

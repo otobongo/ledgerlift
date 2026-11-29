@@ -6,6 +6,7 @@ import type { CustomerConfig } from "./config.ts";
 import { can, roleOf } from "./config.ts";
 import { questionAmount, type DataIndex } from "./indexes.ts";
 import { bulkEligibility } from "./rules.ts";
+import { checkDetail, type AnswerDetail } from "./pickers.ts";
 import { PERSONAL_FIELDS, REVEAL_KINDS, fieldAccess } from "./visibility.ts";
 
 export type VersionKind = "answer" | "bulk" | "undo";
@@ -21,6 +22,8 @@ export interface AnswerVersion {
   kind: VersionKind;
   bulkId?: string;
   note?: string;
+  /** The second value some options need: the invoice or credit note chosen, or the VAT ID entered. */
+  detail?: AnswerDetail;
 }
 
 export interface AdvisorNote {
@@ -121,7 +124,7 @@ export function foldAnswers(file: AnswersFile): AnswersState {
 // --- Commands ---
 
 export type Command =
-  | { type: "answer"; decisionId: string; optionId: string; userId: string; note?: string }
+  | { type: "answer"; decisionId: string; optionId: string; userId: string; note?: string; detail?: AnswerDetail }
   | { type: "bulk"; decisionIds: string[]; userId: string }
   | { type: "undo"; decisionId?: string; bulkId?: string; userId: string }
   | { type: "note"; figure: string; text: string; userId: string }
@@ -134,6 +137,10 @@ export type CommandError =
   | "frozen"
   | "unknown_decision"
   | "unknown_option"
+  | "detail_required"
+  | "unexpected_detail"
+  | "unknown_record"
+  | "invalid_detail"
   | "nothing_to_undo"
   | "not_confirmed"
   | "already_signed"
@@ -179,9 +186,12 @@ export function applyCommand(
       const d = ctx.idx.decision.get(cmd.decisionId);
       if (!d) return { ok: false, error: "unknown_decision" };
       if (!d.options.some((o) => o.id === cmd.optionId)) return { ok: false, error: "unknown_option" };
+      const checked = checkDetail(ctx.idx, d, cmd.optionId, cmd.detail);
+      if (!checked.ok) return { ok: false, error: checked.error };
       const prev = state.byDecision.get(d.id)?.optionId ?? null;
       const v: AnswerVersion = { seq: next(), decisionId: d.id, optionId: cmd.optionId, previousOptionId: prev, kind: "answer", ...base };
       if (cmd.note) v.note = cmd.note;
+      if (checked.detail) v.detail = checked.detail;
       return { ok: true, file: { ...file, versions: [...file.versions, v] }, accepted: [d.id] };
     }
     case "bulk": {

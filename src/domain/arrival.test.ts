@@ -98,3 +98,26 @@ describe("arrival summary on the fixtures", () => {
     expect(e.balance).toMatchObject({ balanced: true, matchesEngine: true, debits: money("0", "EUR") });
   });
 });
+
+describe("amounts per currency and bank money in and out", () => {
+  const a = arrivalSummary(fixtures(), testConfig());
+
+  it("counts and sums each kind per currency, never mixing currencies", () => {
+    const sales = a.kinds.find((k) => k.kind === "salesInvoice")!;
+    expect(sales.byCurrency.reduce((n, c) => n + c.count, 0)).toBe(sales.loaded);
+    expect(sales.byCurrency.map((c) => c.amount)).toEqual(sales.amounts);
+    expect(a.kinds.find((k) => k.kind === "customer")!.byCurrency).toEqual([]);
+  });
+
+  it("splits bank movements into money in and money out, out as a positive amount", () => {
+    const d = fixtures();
+    for (const c of a.bank.moneyOut) expect(c.amount.minor > 0n).toBe(true);
+    const n = a.bank.moneyIn.reduce((s, c) => s + c.count, 0) + a.bank.moneyOut.reduce((s, c) => s + c.count, 0);
+    expect(n).toBe(d.bankTransactions.filter((t) => !t.amount.amount.match(/^-?0+(\.0+)?$/)).length);
+    for (const net of a.bank.byCurrency) {
+      const inn = a.bank.moneyIn.find((c) => c.currency === net.currency)?.amount.minor ?? 0n;
+      const out = a.bank.moneyOut.find((c) => c.currency === net.currency)?.amount.minor ?? 0n;
+      expect(inn - out).toBe(net.minor);
+    }
+  });
+});

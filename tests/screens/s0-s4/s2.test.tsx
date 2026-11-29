@@ -142,7 +142,7 @@ describe("S2 calm queue", () => {
     await screen.findByRole("heading", { level: 1, name: "Questions" });
     const form = screen.getByRole("form", { name: "Filter the questions" });
     const controls = within(form).getAllByRole("combobox");
-    expect(controls.map((c) => c.getAttribute("aria-label"))).toEqual(["Type", "Partner", "Order"]);
+    expect(controls.map((c) => c.getAttribute("aria-label"))).toEqual(["Type", "Partner", "Group"]);
     expect(within(form).getByRole("checkbox", { name: "Can change VAT" })).toBeInTheDocument();
   });
 

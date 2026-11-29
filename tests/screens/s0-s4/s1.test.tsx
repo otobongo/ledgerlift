@@ -3,6 +3,7 @@
 import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { arrivalSummary } from "../../../src/domain/arrival";
+import { openItemPositions } from "../../../src/domain/positions";
 import { formatMoney } from "../../../src/domain/money";
 import { fixtures, testConfig } from "../../fixtures";
 import { renderAt, setup, version } from "./harness";
@@ -19,18 +20,31 @@ describe("S1 What arrived", () => {
     expect(screen.getByRole("link", { name: "Start questions" }).getAttribute("href")).toMatch(/^\/questions\/D\d+$/);
   });
 
-  it("shows what came in per kind with counts and amounts per currency, each amount a figure", async () => {
+  it("shows what came in with one row per kind and currency, each invoice amount a figure, never two currencies in a cell", async () => {
     setup({ user: "finance-lead" });
     renderAt("/arrived");
     await screen.findByText("What came in");
     const a = arrivalSummary(fixtures(), testConfig());
     const table = screen.getAllByRole("table")[0]!;
+    const rows = within(table).getAllByRole("row").slice(1);
     for (const k of a.kinds) {
-      const row = within(table).getByText(k.kind === "salesInvoice" ? "Sales invoices" : k.kind === "supplierInvoice" ? "Supplier invoices" : k.kind === "creditNote" ? "Credit notes" : k.kind === "bankTransaction" ? "Bank transactions" : k.kind === "customer" ? "Customers" : "Suppliers").closest("tr")!;
-      for (const m of k.amounts) expect(within(row).getByRole("button", { name: `Open source of ${money(m)}` })).toBeInTheDocument();
-      if (!k.hasAmount) expect(within(row).getByText("No amount")).toBeInTheDocument();
+      const name = k.kind === "salesInvoice" ? "Sales invoices" : k.kind === "supplierInvoice" ? "Supplier invoices" : k.kind === "creditNote" ? "Credit notes" : k.kind === "bankTransaction" ? "Bank transactions" : k.kind === "customer" ? "Customers" : "Suppliers";
+      const mine = rows.filter((r) => r.getAttribute("data-kind") === k.kind);
+      expect(within(mine[0]!).getByText(name)).toBeInTheDocument();
+      if (k.kind === "bankTransaction") {
+        expect(mine).toHaveLength(a.bank.moneyIn.length + a.bank.moneyOut.length);
+        for (const c of [...a.bank.moneyIn, ...a.bank.moneyOut]) expect(mine.some((r) => within(r).queryByText(c.currency) && within(r).queryByText(formatMoney(c.amount, "en-GB", { code: false })))).toBe(true);
+      } else if (!k.hasAmount) {
+        expect(mine).toHaveLength(1);
+        expect(within(mine[0]!).getByText("No amount")).toBeInTheDocument();
+      } else {
+        expect(mine).toHaveLength(k.byCurrency.length);
+        for (const c of k.byCurrency) expect(within(table).getByRole("button", { name: `Open source of ${name} ${money(c.amount)}` })).toBeInTheDocument();
+      }
     }
+    for (const r of rows) expect(within(r).queryAllByText(/^(EUR|USD)$/).length).toBeLessThanOrEqual(1);
     expect(screen.getByText(/never added together|are never added together/)).toBeInTheDocument();
+    expect(screen.getByText(/no opening balance/)).toBeInTheDocument();
     expect(screen.getByText(/Invoice dates run from/)).toBeInTheDocument();
   });
 
@@ -89,17 +103,19 @@ describe("S1 What arrived", () => {
     expect(screen.getByText("Retried by")).toBeInTheDocument();
   });
 
-  it("lists open balances per partner and the totals leave out credit notes, one click down", async () => {
+  it("lists open items per partner as receivables and payables, netting credit notes and overpayments, one click down", async () => {
     setup({ user: "finance-lead" });
     renderAt("/arrived");
-    const a = arrivalSummary(fixtures(), testConfig());
-    const trigger = await screen.findByRole("button", { name: /Open balances per customer and supplier/ });
-    // The totals sit in view without opening anything.
-    for (const m of a.openTotals.receivables) expect(screen.getAllByRole("button", { name: `Open source of ${money(m)}` }).length).toBeGreaterThan(0);
+    const pos = openItemPositions(fixtures(), ["EUR", "USD"]);
+    const trigger = await screen.findByRole("button", { name: /Receivables: customers owe you/ });
+    expect(screen.getByRole("button", { name: /Payables: you owe suppliers/ })).toBeInTheDocument();
+    // The net balance per currency sits in view without opening anything.
+    for (const m of pos.receivables.totals) expect(screen.getAllByText(money(m)).length).toBeGreaterThan(0);
     await userEvent.click(trigger);
-    const first = a.openBalances[0]!;
-    expect(screen.getAllByRole("button", { name: `Open source of ${money(first.openAmount)}` }).length).toBeGreaterThan(0);
-    expect(screen.getByText(/open credit notes? (is|are) left out of the totals/)).toBeInTheDocument();
+    const first = pos.receivables.partners[0]!;
+    expect(screen.getAllByRole("button", { name: `Open source of Balance ${first.currency}` }).length).toBeGreaterThan(0);
+    for (const m of pos.receivables.totals) expect(screen.getByText(`Total ${m.currency}`)).toBeInTheDocument();
+    expect(screen.getByText(/Credit notes and overpayments take off what is open/)).toBeInTheDocument();
   });
 
   it("says the books balance, with the debits and credits as figures", async () => {

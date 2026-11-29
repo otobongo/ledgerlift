@@ -17,7 +17,7 @@ import {
 import { useConfig, useCurrentUser, useFormat, useStages, useWords } from "@/app/data";
 import { NAV_SCREENS, pathFor } from "@/app/routes";
 import type { Screen } from "@/domain/config";
-import { DemoUserSwitch } from "./demo-user-switch";
+import { SidebarUserMenu } from "./demo-user-switch";
 
 const ICONS: Partial<Record<Screen, typeof FileStack>> = {
   arrived: FileStack,
@@ -54,7 +54,7 @@ export function AppSidebar() {
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader>
-        <span className="truncate px-2 text-sm font-semibold" title={config.company.name}>
+        <span className="truncate px-2 text-base font-medium" title={config.company.name}>
           {config.company.shortName ?? config.company.name}
         </span>
       </SidebarHeader>
@@ -73,7 +73,7 @@ export function AppSidebar() {
                       <NavLink to={to} aria-current={active ? "page" : undefined}>
                         <Icon aria-hidden className="size-5" strokeWidth={1.75} />
                         <span>{t(`screens.${s}`)}</span>
-                        {word && <span className="ml-auto text-xs text-muted-foreground group-data-[collapsible=icon]:hidden">{word}</span>}
+                        {word && <span className="nav-status ml-auto text-[13px] font-normal text-muted-foreground group-data-[collapsible=icon]:hidden">{word}</span>}
                       </NavLink>
                     </SidebarMenuButton>
                     {s === "questions" && stages && (
@@ -90,13 +90,12 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
-      <SidebarFooter className="group-data-[collapsible=icon]:hidden">
-        <p className="px-2 text-xs text-muted-foreground">
-          {t("app.signedInAs", { name: user.user.name })} · {user.role.label}
-        </p>
-        <div className="px-2 pb-2">
-          <DemoUserSwitch compact />
-        </div>
+      <SidebarFooter>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarUserMenu />
+          </SidebarMenuItem>
+        </SidebarMenu>
       </SidebarFooter>
     </Sidebar>
   );

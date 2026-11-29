@@ -59,14 +59,14 @@ describe("bulk accept", () => {
   });
 
   it("skips questions already answered and refuses when none is eligible", () => {
-    const f = run(start(), { type: "answer", decisionId: "D0117", optionId: "assign_invoice", userId: FL });
+    const f = run(start(), { type: "answer", decisionId: "D0117", optionId: "assign_invoice", userId: FL, detail: { kind: "invoice", value: "RE-2026-00244" } });
     expect(applyCommand(f, { type: "bulk", decisionIds: ["D0117", "D0001"], userId: FL }, ctx())).toEqual({ ok: false, error: "none_eligible" });
   });
 
   it("undo of a bulk action goes back one version for each question it still holds", () => {
     let f = run(start(), { type: "bulk", decisionIds: ["D0117", "D0124"], userId: FL });
     const bulkId = f.versions[0]!.bulkId!;
-    f = run(f, { type: "answer", decisionId: "D0124", optionId: "assign_invoice", userId: FL });
+    f = run(f, { type: "answer", decisionId: "D0124", optionId: "assign_invoice", userId: FL, detail: { kind: "invoice", value: "RE-2026-00244" } });
     f = run(f, { type: "undo", bulkId, userId: FL });
     const s = foldAnswers(f);
     expect(s.byDecision.get("D0117")!.optionId).toBeNull();
@@ -136,5 +136,33 @@ describe("hand-over, notes and sign-off", () => {
     const f = start();
     applyCommand(f, { type: "answer", decisionId: "D0038", optionId: "6300", userId: FL }, ctx());
     expect(f.versions).toHaveLength(0);
+  });
+});
+
+describe("answers with a second value", () => {
+  it("saves the chosen invoice with the version and keeps it through later answers", () => {
+    const f = run(start(), { type: "answer", decisionId: "D0117", optionId: "assign_invoice", userId: FL, detail: { kind: "invoice", value: "RE-2026-00244" } });
+    expect(f.versions[0]).toMatchObject({ optionId: "assign_invoice", detail: { kind: "invoice", value: "RE-2026-00244" } });
+    const g = run(f, { type: "answer", decisionId: "D0117", optionId: "leave_open", userId: FL });
+    expect(g.versions[1]!.detail).toBeUndefined();
+    expect(foldAnswers(g).byDecision.get("D0117")!.versions[0]!.detail?.value).toBe("RE-2026-00244");
+  });
+
+  it("refuses a missing value, an unknown id and a malformed VAT ID, and writes nothing", () => {
+    const f = start();
+    expect(applyCommand(f, { type: "answer", decisionId: "D0117", optionId: "assign_invoice", userId: FL }, ctx())).toEqual({ ok: false, error: "detail_required" });
+    expect(applyCommand(f, { type: "answer", decisionId: "D0114", optionId: "pick_credit_note", userId: FL, detail: { kind: "creditNote", value: "RE-9999-99999" } }, ctx())).toEqual({ ok: false, error: "unknown_record" });
+    expect(applyCommand(f, { type: "answer", decisionId: "D0167", optionId: "enter", userId: FL, detail: { kind: "vatId", value: "DE00043" } }, ctx())).toEqual({ ok: false, error: "invalid_detail" });
+    expect(f.versions).toHaveLength(0);
+  });
+
+  it("stores a VAT ID normalised", () => {
+    const f = run(start(), { type: "answer", decisionId: "D0167", optionId: "enter", userId: FL, detail: { kind: "vatId", value: "de 123 456 789" } });
+    expect(f.versions[0]!.detail).toEqual({ kind: "vatId", value: "DE123456789" });
+  });
+
+  it("bulk accept skips a suggestion that needs a choice", () => {
+    const r = applyCommand(start(), { type: "bulk", decisionIds: ["D0114"], userId: FL }, ctx());
+    expect(r).toEqual({ ok: false, error: "none_eligible" });
   });
 });

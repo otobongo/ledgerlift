@@ -99,8 +99,10 @@ export function Shell() {
         {!withSidebar && user && <DemoUserMenu />}
       </header>
       <main id="main" className="flex-1 p-4 md:p-6 xl:p-8">
-        <MissingFiles />
-        <Outlet />
+        <div className="page">
+          <MissingFiles />
+          <Outlet />
+        </div>
       </main>
       <TraceSheet />
     </>
@@ -114,7 +116,7 @@ export function Shell() {
           <SidebarInset>{content}</SidebarInset>
         </SidebarProvider>
       ) : (
-        <div className="flex min-h-svh flex-col">{content}</div>
+        <div className="app-canvas flex min-h-svh flex-col">{content}</div>
       )}
       <Toaster />
     </TooltipProvider>

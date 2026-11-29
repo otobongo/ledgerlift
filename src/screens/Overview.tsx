@@ -1,14 +1,14 @@
 // S9 Managing director overview: did the move work, what needs you, then the details. One compact page,
 // no personal data: partner names stay out of the "needs you" list, only the type and the amount.
+import { AccountTypeTotals } from "@/components/screens/s0-s4/positions";
 import { Fragment } from "react";
 import { Link } from "react-router-dom";
 import { useAnswers, useArrival, useConfig, useCurrentUser, useEngineData, useFormat, useHandover, useQueue, useWords } from "@/app/data";
 import { pathFor } from "@/app/routes";
 import { usePageTitle } from "@/components/app/placeholder";
-import { Fig, MoneyList, PageSkeleton, Rich, ScreenH1, Section, StatusBadge, TABLE_WRAP } from "@/components/screens/s5-s9/ui";
+import { Fig, MoneyList, PageSkeleton, Rich, ScreenH1, Section, StatusBadge, StatusBand, StatusSentence, TABLE_WRAP } from "@/components/screens/s5-s9/ui";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { questionTypeWords, type CustomerConfig } from "@/domain/config";
 import { MoneyBag, fromJson } from "@/domain/money";
@@ -92,12 +92,10 @@ export default function OverviewScreen() {
   const sortedCurrencies = (list: typeof receivables) => [...list].sort((a, b) => order.indexOf(a.currency) - order.indexOf(b.currency));
 
   return (
-    <div className="flex max-w-[880px] flex-col gap-10">
-      <header className="flex flex-col gap-3">
-        <ScreenH1>{t("screens.overview")}</ScreenH1>
-        <p role="status" className="max-w-[40ch] text-[30px] leading-9 font-semibold tracking-[-0.02em]">
-          {t(`s9.headline.${headlineKey}`)}
-        </p>
+    <div className="flex flex-col gap-6">
+      <ScreenH1>{t("screens.overview")}</ScreenH1>
+      <StatusBand>
+        <StatusSentence role="status">{t(`s9.headline.${headlineKey}`)}</StatusSentence>
         <p className="max-w-[65ch] text-base leading-6">
           {signed
             ? t("status.signedSentence", { date: fmt.date(answers.signedAt!), role: roleOf(answers.signedBy?.role) })
@@ -106,24 +104,24 @@ export default function OverviewScreen() {
               : t("status.notYetSentence")}
           {signed && ` ${progress.open > 0 ? t("s9.signedOpen", { count: progress.open, amount: openMoney }) : t("s9.signedNoneOpen")}`}
         </p>
-        {running && (
-          <Alert className="border-dashed border-not-final-edge text-not-final">
-            <AlertDescription className="flex items-center gap-2 text-not-final">
-              <StatusBadge tone="notFinal">{t("status.notFinal")}</StatusBadge>
-              {t("s9.running")}
-            </AlertDescription>
-          </Alert>
-        )}
         <div className="flex flex-wrap items-center gap-4">
           {signed ? (
             <Button asChild>
               <Link to={pathFor("signed", { n: 1 })}>{t("actions.openSigned")}</Link>
             </Button>
           ) : (
-            <p className="text-sm text-muted-foreground">{t("s9.nothingSigned")}</p>
+            <p className="text-muted-foreground">{t("s9.nothingSigned")}</p>
           )}
         </div>
-      </header>
+      </StatusBand>
+      {running && (
+        <Alert className="border-dashed border-not-final-edge text-not-final">
+          <AlertDescription className="flex items-center gap-2 text-not-final">
+            <StatusBadge tone="notFinal">{t("status.notFinal")}</StatusBadge>
+            {t("s9.running")}
+          </AlertDescription>
+        </Alert>
+      )}
 
       <Section id="left" title={t("s9.left.title")}>
         <dl className="grid grid-cols-[minmax(0,14rem)_1fr] gap-x-6 gap-y-2">
@@ -180,8 +178,6 @@ export default function OverviewScreen() {
         )}
       </Section>
 
-      <Separator />
-
       <Section id="details" title={t("s9.details.title")}>
         <dl className="grid grid-cols-[minmax(0,14rem)_1fr] gap-x-6 gap-y-3">
           <dt className="text-muted-foreground">{t("checks.questions")}</dt>
@@ -220,6 +216,8 @@ export default function OverviewScreen() {
           <dt className="text-muted-foreground">{t("checks.loadsFinished")}</dt>
           <dd>{loadsLine}</dd>
         </dl>
+        <h3 className="text-base font-semibold">{t("acc.ownerTitle")}</h3>
+        <AccountTypeTotals />
       </Section>
     </div>
   );

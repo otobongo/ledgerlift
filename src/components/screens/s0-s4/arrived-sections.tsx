@@ -3,20 +3,22 @@ import { ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { useConfig, useCurrentUser, useFormat, useWords } from "@/app/data";
+import { useConfig, useFormat, useWords } from "@/app/data";
 import { hasWord, type CustomerConfig } from "@/domain/config";
-import { showField } from "@/domain/visibility";
 import type { ArrivalSummary, DecidedByRow, KindRow, LoadRow } from "@/domain/arrival";
-import { Amounts, Fig, Notice, PlainMoney, SectionHeading, StateWord, fill } from "./shared";
+import { Fig, Notice, PlainMoney, SectionHeading, StateWord, fill } from "./shared";
+import type { Money } from "@/domain/money";
+import { FactRow, FactRows } from "@/components/screens/s5-s9/ui";
 
 const NUM = "text-right tabular-nums";
 
-function Disclosure({ title, summary, defaultOpen, children, id }: { title: string; summary?: ReactNode; defaultOpen?: boolean; children: ReactNode; id: string }) {
+/** A collapsible section. `plain` drops the section card, for a disclosure inside another section (no cards in cards). */
+export function Disclosure({ title, summary, defaultOpen, children, id, plain }: { title: string; summary?: ReactNode; defaultOpen?: boolean; children: ReactNode; id: string; plain?: boolean }) {
   return (
-    <Collapsible defaultOpen={defaultOpen} className="group/disclosure flex flex-col gap-3">
+    <Collapsible defaultOpen={defaultOpen} className={`${plain ? "border-t pt-4" : "surface"} group/disclosure flex flex-col gap-3`}>
       <CollapsibleTrigger className="flex w-fit items-center gap-2 rounded-sm text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" aria-describedby={summary ? `${id}-summary` : undefined}>
         <ChevronRight aria-hidden className="size-4 shrink-0 transition-transform group-data-[state=open]/disclosure:rotate-90" strokeWidth={1.75} />
-        <span className="text-lg leading-[26px] font-semibold">{title}</span>
+        <span className={plain ? "text-base font-semibold" : "text-lg leading-[26px] font-semibold"}>{title}</span>
       </CollapsibleTrigger>
       {summary && (
         <div id={`${id}-summary`} className="ml-6 text-sm text-muted-foreground">
@@ -47,62 +49,105 @@ function kindNote(row: KindRow, a: ArrivalSummary, t: ReturnType<typeof useWords
   return parts.join(" ");
 }
 
-export function WhatCameIn({ a }: { a: ArrivalSummary }) {
+export function WhatCameIn({ a, children }: { a: ArrivalSummary; children?: ReactNode }) {
   const t = useWords();
   const f = useFormat();
+  // One row per kind and currency (ERP review 1.4): the kind, its count and its note only on the first row; the
+  // currency in its own column; bare amounts. Bank movements as money in and money out, never a net figure.
+  type Line = { key: string; row: KindRow; first: boolean; sub?: string; currency: string | null; amount: Money | null; trace: string | null };
+  const lines: Line[] = [];
+  for (const row of a.kinds) {
+    const parts: Omit<Line, "key" | "row" | "first">[] =
+      row.kind === "bankTransaction"
+        ? [
+            ...a.bank.moneyIn.map((c) => ({ sub: t("s1.col.moneyIn"), currency: c.currency, amount: c.amount, trace: null })),
+            ...a.bank.moneyOut.map((c) => ({ sub: t("s1.col.moneyOut"), currency: c.currency, amount: c.amount, trace: null })),
+          ]
+        : row.byCurrency.map((c) => ({ currency: c.currency, amount: c.amount, trace: `total:kind:${row.kind}:${c.currency}` }));
+    if (!parts.length) parts.push({ currency: null, amount: null, trace: null });
+    parts.forEach((p, i) => lines.push({ key: `${row.kind}:${p.sub ?? ""}:${p.currency ?? ""}`, row, first: i === 0, ...p }));
+  }
   return (
-    <section aria-labelledby="s1-came-in" className="flex flex-col gap-3">
+    <section aria-labelledby="s1-came-in" className="surface flex flex-col gap-4">
       <SectionHeading id="s1-came-in">{t("s1.cameIn.title")}</SectionHeading>
       <Table className="stack-table">
         <TableHeader>
           <TableRow>
-            <TableHead className="text-xs">{t("s1.col.kind")}</TableHead>
-            <TableHead className={`${NUM} text-xs`}>{t("s1.col.loaded")}</TableHead>
-            <TableHead className={`${NUM} text-xs`}>{t("s1.col.amount")}</TableHead>
-            <TableHead className="text-xs">{t("s1.col.note")}</TableHead>
+            <TableHead>{t("s1.col.kind")}</TableHead>
+            <TableHead className={`${NUM}`}>{t("s1.col.loaded")}</TableHead>
+            <TableHead>{t("s1.col.currency")}</TableHead>
+            <TableHead className={`${NUM}`}>{t("s1.col.amountLoaded")}</TableHead>
+            <TableHead>{t("s1.col.note")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
-          {a.kinds.map((row) => {
+          {lines.map((l) => {
+            const row = l.row;
             const label = t(`recordKinds.${row.kind}`);
-            const refFor = (m: { currency: string }) => `total:kind:${row.kind}:${m.currency}`;
             const single = row.amounts.length === 1 ? row.amounts[0]! : null;
             // One currency: that total. Several: the kind's records in every currency. Partners have no list to open.
-            const countRef = single ? refFor(single) : row.hasAmount && row.amounts.length > 1 ? `total:kind:${row.kind}` : null;
+            const countRef = single ? `total:kind:${row.kind}:${single.currency}` : row.hasAmount && row.amounts.length > 1 ? `total:kind:${row.kind}` : null;
             return (
-              <TableRow key={row.kind} className="h-10 align-top">
-                <TableCell data-label={t("s1.col.kind")} className="py-2">{label}</TableCell>
+              <TableRow key={l.key} data-kind={row.kind} className="h-10 align-top">
+                <TableCell data-label={t("s1.col.kind")} className="py-2">
+                  {l.first && label}
+                  {l.sub && <span className={l.first ? "ml-1 text-muted-foreground" : "text-muted-foreground"}>{l.first ? `, ${l.sub.toLowerCase()}` : l.sub}</span>}
+                </TableCell>
                 <TableCell data-label={t("s1.col.loaded")} className={`${NUM} py-2`}>
-                  {countRef ? (
-                    <Fig trace={countRef} label={t("s1.label.count", { count: f.count(row.loaded), kind: label })}>
-                      {f.count(row.loaded)}
-                    </Fig>
+                  {l.first &&
+                    (countRef ? (
+                      <Fig trace={countRef} label={t("s1.label.count", { count: f.count(row.loaded), kind: label })}>
+                        {f.count(row.loaded)}
+                      </Fig>
+                    ) : (
+                      <span className="tabular-nums">{f.count(row.loaded)}</span>
+                    ))}
+                </TableCell>
+                <TableCell data-label={t("s1.col.currency")} className="py-2">{l.currency ?? ""}</TableCell>
+                <TableCell data-label={t("s1.col.amountLoaded")} className={`${NUM} py-2`}>
+                  {l.amount ? (
+                    l.trace ? (
+                      <Fig trace={l.trace} label={`${label} ${f.money(l.amount)}`}>
+                        {f.money(l.amount, { code: false })}
+                      </Fig>
+                    ) : (
+                      <span className="tabular-nums">{f.money(l.amount, { code: false })}</span>
+                    )
                   ) : (
-                    <span className="tabular-nums">{f.count(row.loaded)}</span>
+                    <span className="text-muted-foreground">{t("s1.noAmount")}</span>
                   )}
                 </TableCell>
-                <TableCell data-label={t("s1.col.amount")} className={`${NUM} py-2`}>
-                  {row.hasAmount ? <Amounts list={row.amounts} trace={refFor} empty={t("s1.noAmount")} /> : <span className="text-muted-foreground">{t("s1.noAmount")}</span>}
-                </TableCell>
-                <TableCell data-label={t("s1.col.note")} className="max-w-[44ch] py-2 text-sm whitespace-normal text-muted-foreground">{kindNote(row, a, t, f)}</TableCell>
+                <TableCell data-label={t("s1.col.note")} className="max-w-[44ch] py-2 text-sm whitespace-normal text-muted-foreground">{l.first ? kindNote(row, a, t, f) : null}</TableCell>
               </TableRow>
             );
           })}
         </TableBody>
       </Table>
-      <p className="max-w-[65ch] text-sm text-muted-foreground">
-        {fill(t("s1.rowsLine"), {
-          read: f.count(a.rows.read),
-          dups: (
-            <Fig trace="total:duplicates-removed" label={t("s1.label.duplicates", { count: f.count(a.rows.duplicatesRemoved) })}>
-              {f.count(a.rows.duplicatesRemoved)}
-            </Fig>
-          ),
-          versions: f.count(a.rows.keptAsVersions),
-          rejected: f.count(a.rows.rejected),
-        })}
+      <p className="max-w-[72ch] text-sm text-muted-foreground">
+        {t("s1.currencyNote")} {t("s1.bankNoBalance")}
       </p>
-      <p className="text-sm text-muted-foreground">{t("s1.currencyNote")}</p>
+      {children}
+    </section>
+  );
+}
+
+/** Export rows as label and value rows: read, removed as duplicates, kept as earlier versions, rejected. */
+export function ExportRows({ a }: { a: ArrivalSummary }) {
+  const t = useWords();
+  const f = useFormat();
+  return (
+    <section aria-labelledby="s1-rows" className="surface flex flex-col gap-2">
+      <SectionHeading id="s1-rows">{t("s1.rows.title")}</SectionHeading>
+      <FactRows>
+        <FactRow label={t("s1.rows.read")}>{f.count(a.rows.read)}</FactRow>
+        <FactRow label={t("s1.rows.dups")}>
+          <Fig trace="total:duplicates-removed" label={t("s1.label.duplicates", { count: f.count(a.rows.duplicatesRemoved) })}>
+            {f.count(a.rows.duplicatesRemoved)}
+          </Fig>
+        </FactRow>
+        <FactRow label={t("s1.rows.versions")}>{f.count(a.rows.keptAsVersions)}</FactRow>
+        <FactRow label={t("s1.rows.rejected")}>{f.count(a.rows.rejected)}</FactRow>
+      </FactRows>
     </section>
   );
 }
@@ -118,129 +163,51 @@ export function MonthsLine({ a }: { a: ArrivalSummary }) {
   );
 }
 
-// --- Open balances ---
-
-export function OpenBalances({ a }: { a: ArrivalSummary }) {
-  const t = useWords();
-  const f = useFormat();
-  const config = useConfig() as unknown as CustomerConfig;
-  const user = useCurrentUser();
-  const nameOf = (name: string | null) => {
-    if (name === null) return t("trace.notInData");
-    const s = showField(config, user?.roleId ?? "", "partnerName", name);
-    return s.access === "hide" ? t("fields.hidden") : s.text;
-  };
-  const groups = [
-    { type: "customer", rows: a.openBalances.filter((r) => r.partnerType === "customer"), totals: a.openTotals.receivables, ref: "open-receivables" },
-    { type: "supplier", rows: a.openBalances.filter((r) => r.partnerType === "supplier"), totals: a.openTotals.payables, ref: "open-payables" },
-  ];
-  const creditCount = a.openBalances.reduce((n, r) => n + r.openCreditNotes, 0);
-  return (
-    <Disclosure
-      id="s1-open"
-      title={t("s1.open.title")}
-      summary={
-        <div className="flex flex-col gap-1">
-          {groups.map((g) => (
-            <p key={g.type}>
-              {t(`s1.open.total.${g.type}`)} <Amounts list={g.totals} trace={(m) => `total:${g.ref}:${m.currency}`} empty={t("s1.open.nothing")} className="justify-start" />
-            </p>
-          ))}
-        </div>
-      }
-    >
-      <div className="flex flex-col gap-3">
-        <p className="text-sm text-muted-foreground">{t("s1.open.hint")}</p>
-        <Table className="stack-table">
-          <TableHeader>
-            <TableRow>
-              <TableHead className="text-xs">{t("s1.col.partner")}</TableHead>
-              <TableHead className="text-xs">{t("s1.col.currency")}</TableHead>
-              <TableHead className={`${NUM} text-xs`}>{t("s1.col.openInvoices")}</TableHead>
-              <TableHead className={`${NUM} text-xs`}>{t("s1.col.openAmount")}</TableHead>
-            </TableRow>
-          </TableHeader>
-          {groups.map((g) => (
-            <TableBody key={g.type}>
-              <TableRow className="bg-muted/50 hover:bg-muted/50">
-                <TableCell colSpan={4} className="py-1.5 text-xs font-medium text-muted-foreground">
-                  {t(`recordKinds.${g.type}`)}
-                </TableCell>
-              </TableRow>
-              {g.rows.length === 0 && (
-                <TableRow>
-                  <TableCell colSpan={4} className="py-2 text-sm text-muted-foreground">
-                    {t("s1.open.nothing")}
-                  </TableCell>
-                </TableRow>
-              )}
-              {g.rows.map((r) => (
-                <TableRow key={`${r.partnerId}:${r.currency}`} className="h-10">
-                  <TableCell data-label={t("s1.col.partner")} className="max-w-[28ch] truncate py-2" title={nameOf(r.partnerName)}>
-                    <Fig trace={`partner:${r.partnerId}`} label={t("s1.label.partner", { name: nameOf(r.partnerName) })}>
-                      {nameOf(r.partnerName)}
-                    </Fig>
-                  </TableCell>
-                  <TableCell data-label={t("s1.col.currency")} className="py-2">{r.currency}</TableCell>
-                  <TableCell data-label={t("s1.col.openInvoices")} className={`${NUM} py-2`}>{f.count(r.openInvoices)}</TableCell>
-                  <TableCell data-label={t("s1.col.openAmount")} className={`${NUM} py-2`}>
-                    <Fig trace={`partner:${r.partnerId}`} label={f.money(r.openAmount)}>
-                      {f.money(r.openAmount)}
-                    </Fig>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          ))}
-        </Table>
-        {creditCount > 0 && (
-          <p className="text-sm text-muted-foreground">
-            {t("s1.open.credits", { count: creditCount })} <span className="tabular-nums">{a.openTotals.openCreditNotes.map((m) => f.money(m)).join(", ")}</span>
-          </p>
-        )}
-      </div>
-    </Disclosure>
-  );
-}
-
 // --- Load history ---
 
 function loadKindLabel(t: ReturnType<typeof useWords>, words: CustomerConfig["words"], kind: string): string {
   return t(hasWord(words, `loadKinds.${kind}`) ? `loadKinds.${kind}` : "loadKinds._default");
 }
 
-export function LoadHistory({ a, defaultOpen }: { a: ArrivalSummary; defaultOpen: boolean }) {
+/** The failed load in words: what failed, what it booked, whether the retry finished. One click down, inside Load history. */
+function LoadStory({ a }: { a: ArrivalSummary }) {
   const t = useWords();
   const f = useFormat();
-  const config = useConfig();
   const failed = a.failedLoad;
+  if (!failed) return null;
+  return (
+    <Notice tone="failed" title={t("s1.loads.failedTitle", { load: failed.load.id })}>
+      <p>
+        {t(failed.bookedNothing ? "s1.loads.failedBody" : "s1.loads.failedBodyBooked", {
+          load: failed.load.id,
+          step: failed.load.failed_step ?? t("trace.notInData"),
+          rows: failed.rowsBeforeFailure === null ? t("trace.notInData") : f.count(failed.rowsBeforeFailure),
+          file: failed.load.file,
+        })}{" "}
+        {failed.retry && t(failed.retryFinished ? "s1.loads.retryFinished" : "s1.loads.retryNotFinished", { retry: failed.retry.id })}
+      </p>
+      {failed.load.error && <p className="mt-1 font-mono text-[13px] leading-5">{failed.load.error}</p>}
+    </Notice>
+  );
+}
+
+export function LoadHistory({ a, defaultOpen }: { a: ArrivalSummary; defaultOpen: boolean }) {
+  const t = useWords();
+  const config = useConfig();
   return (
     <Disclosure id="s1-loads" title={t("s1.loads.title")} defaultOpen={defaultOpen}>
       <div className="flex flex-col gap-4">
-        {failed && (
-          <Notice tone="failed" title={t("s1.loads.failedTitle", { load: failed.load.id })}>
-            <p>
-              {t(failed.bookedNothing ? "s1.loads.failedBody" : "s1.loads.failedBodyBooked", {
-                load: failed.load.id,
-                step: failed.load.failed_step ?? t("trace.notInData"),
-                rows: failed.rowsBeforeFailure === null ? t("trace.notInData") : f.count(failed.rowsBeforeFailure),
-                file: failed.load.file,
-              })}{" "}
-              {failed.retry && t(failed.retryFinished ? "s1.loads.retryFinished" : "s1.loads.retryNotFinished", { retry: failed.retry.id })}
-            </p>
-            {failed.load.error && <p className="mt-1 font-mono text-[13px] leading-5">{failed.load.error}</p>}
-          </Notice>
-        )}
+        <LoadStory a={a} />
         <Table className="stack-table">
           <TableHeader>
             <TableRow>
-              <TableHead className="text-xs">{t("s1.col.load")}</TableHead>
-              <TableHead className="text-xs">{t("s1.col.kind")}</TableHead>
-              <TableHead className="text-xs">{t("s1.col.file")}</TableHead>
-              <TableHead className="text-xs">{t("s1.col.status")}</TableHead>
-              <TableHead className="text-xs">{t("s1.col.started")}</TableHead>
-              <TableHead className={`${NUM} text-xs`}>{t("s1.col.booked")}</TableHead>
-              <TableHead className="text-xs">{t("s1.col.retry")}</TableHead>
+              <TableHead>{t("s1.col.load")}</TableHead>
+              <TableHead>{t("s1.col.kind")}</TableHead>
+              <TableHead>{t("s1.col.file")}</TableHead>
+              <TableHead>{t("s1.col.status")}</TableHead>
+              <TableHead>{t("s1.col.started")}</TableHead>
+              <TableHead className={`${NUM}`}>{t("s1.col.booked")}</TableHead>
+              <TableHead>{t("s1.col.retry")}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -259,7 +226,7 @@ function LoadRowView({ r, kind }: { r: LoadRow; kind: string }) {
   const f = useFormat();
   const tone = r.state === "finished" ? "verified" : r.state === "failed" ? "failed" : "notFinal";
   return (
-    <TableRow className="h-10">
+    <TableRow className="h-11">
       <TableCell data-label={t("s1.col.load")} className="py-2 font-mono text-[13px]">
         <Fig trace={`load:${r.load.id}`} label={t("s1.label.load", { load: r.load.id })}>
           {r.load.id}
@@ -308,18 +275,17 @@ export function WhoDecided({ a }: { a: ArrivalSummary }) {
   const config = useConfig();
   const line = f.confidence(config.thresholds.reviewLine);
   return (
-    <section aria-labelledby="s1-decided" className="flex flex-col gap-3">
+    <section aria-labelledby="s1-decided" className="surface flex flex-col gap-4">
       <SectionHeading id="s1-decided">{t("s1.decided.title")}</SectionHeading>
       <Table className="stack-table">
         <TableHeader>
           <TableRow>
-            <TableHead className="text-xs">{t("s1.col.area")}</TableHead>
-            <TableHead className="text-xs">{t("s1.col.decidedBy")}</TableHead>
-            <TableHead className={`${NUM} text-xs`}>{t("s1.col.count")}</TableHead>
-            <TableHead className={`${NUM} text-xs`}>{t("s1.col.below", { line })}</TableHead>
-            <TableHead className={`${NUM} text-xs`}>{t("s1.col.above", { line })}</TableHead>
-            <TableHead className={`${NUM} text-xs`}>{t("s1.col.asQuestions")}</TableHead>
-            <TableHead className={`${NUM} text-xs`}>{t("s1.col.notSent")}</TableHead>
+            <TableHead>{t("s1.col.area")}</TableHead>
+            <TableHead>{t("s1.col.decidedBy")}</TableHead>
+            <TableHead className={`${NUM}`}>{t("s1.col.count")}</TableHead>
+            <TableHead>{t("s1.col.how")}</TableHead>
+            <TableHead className={`${NUM}`}>{t("s1.col.asQuestions")}</TableHead>
+            <TableHead className={`${NUM}`}>{t("s1.col.notSent")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -327,12 +293,11 @@ export function WhoDecided({ a }: { a: ArrivalSummary }) {
             const ref = decidedRef(r);
             const label = `${t(`s1.area.${r.area}`)}, ${t(`decidedBy.${r.by}`)}`;
             return (
-              <TableRow key={`${r.area}:${r.by}`} className="h-10">
+              <TableRow key={`${r.area}:${r.by}`} className="h-11">
                 <TableCell data-label={t("s1.col.area")} className="py-2">{t(`s1.area.${r.area}`)}</TableCell>
                 <TableCell data-label={t("s1.col.decidedBy")} className="py-2">{t(`decidedBy.${r.by}`)}</TableCell>
                 <TableCell data-label={t("s1.col.count")} className={`${NUM} py-2`}>{f.count(r.count)}</TableCell>
-                <TableCell data-label={t("s1.col.below", { line })} className={`${NUM} py-2`}>{f.count(r.belowReviewLine)}</TableCell>
-                <TableCell data-label={t("s1.col.above", { line })} className={`${NUM} py-2`}>{f.count(r.atOrAbove)}</TableCell>
+                <TableCell data-label={t("s1.col.how")} className="py-2 tabular-nums">{t("s1.decided.how", { count: r.count, below: f.count(r.belowReviewLine), above: f.count(r.atOrAbove), line })}</TableCell>
                 <TableCell data-label={t("s1.col.asQuestions")} className={`${NUM} py-2`}>{f.count(r.sentAsQuestions)}</TableCell>
                 <TableCell data-label={t("s1.col.notSent")} className={`${NUM} py-2`}>
                   {ref && r.notSentForReview > 0 ? (
@@ -360,7 +325,7 @@ export function BalanceCheck({ a }: { a: ArrivalSummary }) {
   const f = useFormat();
   const diff = { currency: a.balance.debits.currency, minor: a.balance.debits.minor - a.balance.credits.minor };
   return (
-    <section aria-labelledby="s1-balance" className="flex flex-col gap-2">
+    <section aria-labelledby="s1-balance" className="surface flex flex-col gap-2">
       <SectionHeading id="s1-balance">{t("checks.booksBalance")}</SectionHeading>
       <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
         {fill(t("s1.balance.line"), {

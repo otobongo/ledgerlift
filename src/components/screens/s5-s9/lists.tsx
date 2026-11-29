@@ -1,7 +1,7 @@
 // Lists the screens share: "Not checked here", the changes since hand-over, and the engine decisions that were
 // never sent for review (with how sure each one is).
 import { Link } from "react-router-dom";
-import { Cpu, EqualApproximately } from "lucide-react";
+import { Copy, Cpu, EqualApproximately, FileText, Receipt, Scale, type LucideIcon } from "lucide-react";
 import { useArrival, useConfig, useEngineData, useFormat, useWords } from "@/app/data";
 import { pathFor } from "@/app/routes";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -10,17 +10,27 @@ import type { EngineData } from "@/domain/types";
 import type { ChangeRow } from "./facts";
 import { MaskedField } from "./masked-field";
 import { NoteCell } from "./note-cell";
-import { Fig, Rich, ShowAll, TABLE_WRAP, useLimit } from "./ui";
+import { Fig, IconList, Rich, ShowAll, TABLE_WRAP, useLimit } from "./ui";
+
+/** One icon per kind of thing that is not checked here. */
+const NOT_CHECKED_ICONS: Record<string, LucideIcon> = {
+  openingBalances: Scale,
+  filedVatReturns: Receipt,
+  originalDocuments: FileText,
+  removedDuplicates: Copy,
+};
 
 export function NotChecked({ report }: { report: HandoverReport }) {
   const t = useWords();
   const fmt = useFormat();
   const arrival = useArrival();
   return (
-    <ul className="flex max-w-[65ch] list-disc flex-col gap-1.5 pl-5">
-      {report.notChecked.map((k) => (
-        <li key={k}>
-          {k === "removedDuplicates" && arrival ? (
+    <IconList
+      items={report.notChecked.map((k) => ({
+        key: k,
+        Icon: NOT_CHECKED_ICONS[k] ?? FileText,
+        content:
+          k === "removedDuplicates" && arrival ? (
             <Rich
               text={t("s59.labelValue")}
               slots={{
@@ -35,10 +45,9 @@ export function NotChecked({ report }: { report: HandoverReport }) {
             />
           ) : (
             t(`notChecked.${k}`)
-          )}
-        </li>
-      ))}
-    </ul>
+          ),
+      }))}
+    />
   );
 }
 

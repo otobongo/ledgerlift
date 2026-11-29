@@ -1,6 +1,7 @@
 // The data layer for screens: config, the six engine files, the answers file, the current user,
 // and the domain results computed from them. Screens use the hooks below and nothing else.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import type { AnswerDetail } from "@/domain/pickers";
 import { foldAnswers, type AnswersFile, type AnswersState, type EventKind } from "@/domain/answers";
 import { arrivalSummary, type ArrivalSummary } from "@/domain/arrival";
 import { can, roleOf, word, type Capability, type RoleConfig, type UserConfig, type WordVars } from "@/domain/config";
@@ -218,7 +219,7 @@ export function useStages(): StageStatus | null {
 // --- Writes. Each returns the server's response and refreshes the answers state. ---
 
 export interface Actions {
-  answer: (decisionId: string, optionId: string, note?: string) => Promise<CommandResponse>;
+  answer: (decisionId: string, optionId: string, note?: string, detail?: AnswerDetail) => Promise<CommandResponse>;
   bulkAccept: (decisionIds: string[]) => Promise<CommandResponse>;
   undo: (target: { decisionId: string } | { bulkId: string }) => Promise<CommandResponse>;
   addNote: (figure: string, text: string) => Promise<CommandResponse>;
@@ -240,7 +241,7 @@ export function useActions(): Actions {
       return userId;
     };
     return {
-      answer: (decisionId, optionId, note) => run(api.answer({ decisionId, optionId, userId: uid(), ...(note ? { note } : {}) })),
+      answer: (decisionId, optionId, note, detail) => run(api.answer({ decisionId, optionId, userId: uid(), ...(note ? { note } : {}), ...(detail ? { detail } : {}) })),
       bulkAccept: (decisionIds) => run(api.bulk({ decisionIds, userId: uid() })),
       undo: (target) => run(api.undo({ ...target, userId: uid() })),
       addNote: (figure, text) => run(api.note({ figure, text, userId: uid() })),

@@ -1,11 +1,13 @@
 // S2 the queue: filters, groups by partner (money first), rows, bulk accept with blocked rows and reasons.
 import { useMemo, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ChevronRight, MessageSquare, TriangleAlert } from "lucide-react";
+import { Check, ChevronRight, ChevronsUpDown, MessageSquare, TriangleAlert } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useActions, useConfig, useCurrentUser, useEngineData, useFormat, useQueue, useWords } from "@/app/data";
 import { pathFor, TRACE_PARAM } from "@/app/routes";
 import { questionTypeWords, type CustomerConfig } from "@/domain/config";
@@ -19,6 +21,7 @@ export const BLOCK_KEY: Record<string, string> = {
   changesVat: "s2.block.changesVat",
   aboveLimit: "queue.aboveLimit",
   noSuggestion: "queue.noBulkSuggestion",
+  needsChoice: "s2.block.needsChoice",
   noAmount: "s2.block.noAmount",
   otherCurrency: "s2.block.otherCurrency",
 };
@@ -64,6 +67,7 @@ export function QueueList({ selectedId, heading, failedIds, notice }: { selected
   const search = useListSearch();
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [open, setOpen] = useState<Set<string>>(new Set());
+  const [closed, setClosed] = useState<Set<string>>(new Set());
   const [busy, setBusy] = useState(false);
   const [bulkError, setBulkError] = useState(false);
   const [done, setDone] = useState<string | null>(null);
@@ -104,8 +108,16 @@ export function QueueList({ selectedId, heading, failedIds, notice }: { selected
     setParams(next, { replace: true });
   };
 
-  const types = [...new Set(queue.items.map((i) => i.decision.type))];
-  const partners = [...new Set(queue.items.map((i) => i.partnerId).filter((x): x is string => !!x))].map((id) => ({ id, name: partnerName(id) })).sort((a, b) => a.name.localeCompare(b.name));
+  // Type filter: only types that occur, with their question count. Partner filter: partners with questions, open count.
+  const typeCount = new Map<string, number>();
+  for (const i of queue.items) typeCount.set(i.decision.type, (typeCount.get(i.decision.type) ?? 0) + 1);
+  const types = [...typeCount.keys()];
+  const partnerIds = [...new Set(queue.items.map((i) => i.partnerId).filter((x): x is string => !!x))];
+  const partners = partnerIds
+    .map((id) => ({ id, name: partnerName(id), type: data?.partners.find((p) => p.id === id)?.type ?? "customer", open: queue.items.filter((i) => i.partnerId === id && !i.answered).length }))
+    .sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
+  const nameCount = new Map<string, number>();
+  for (const p of partners) nameCount.set(p.name, (nameCount.get(p.name) ?? 0) + 1);
   const { progress } = queue;
   const eligible = filtered.filter((i) => i.bulk.eligible);
   const chosen = [...picked].filter((id) => eligible.some((i) => i.decision.id === id));
@@ -138,48 +150,63 @@ export function QueueList({ selectedId, heading, failedIds, notice }: { selected
     links[Math.min(links.length - 1, Math.max(0, i + (e.key === "ArrowDown" ? 1 : -1)))]?.focus();
   };
 
-  const groupName = (g: QueueGroup) => (g.kind === "partner" ? partnerName(g.partnerId) : g.type ? questionTypeWords(config.words, g.type).label : t("queue.noPartner"));
+  const groupName = (g: QueueGroup) => {
+    if (g.kind !== "partner") return g.type ? questionTypeWords(config.words, g.type).label : t("queue.noPartner");
+    const name = partnerName(g.partnerId);
+    return (nameCount.get(name) ?? 0) > 1 ? `${name}, ${g.partnerId}` : name;
+  };
+  const groupKeys = groups.filter((g) => g.kind !== "all").map((g) => g.key);
+  const collapseAll = () => {
+    setClosed(new Set(groupKeys));
+    setOpen(new Set());
+  };
+  const expandAll = () => {
+    setClosed(new Set());
+    setOpen(new Set(groupKeys));
+  };
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="surface flex flex-col gap-4">
       {heading}
       <p className="text-sm">{t("queue.progress", { answered: f.count(progress.answered), total: f.count(progress.total), amount: moneyText(f, progress.openAmount, t("queue.noAmount")) })}</p>
       <div className="flex flex-wrap items-center gap-3">
         {target && progress.open > 0 && (
           <Button asChild size="sm">
-            <Link to={`${pathFor("question", { id: target })}${search}`}>{t("actions.continueQuestions")}</Link>
+            <Link to={`${pathFor("question", { id: target })}${search}`}>{selectedId ? t("s2.nextOpen") : t("actions.continueQuestions")}</Link>
           </Button>
         )}
       </div>
 
       <form className="flex flex-wrap items-center gap-2" onSubmit={(e) => e.preventDefault()} aria-label={t("s2.filters")}>
-        <select aria-label={t("s2.filter.type")} className={SELECT} value={typeFilter} onChange={(e) => setParam("type", e.target.value)}>
+        <select aria-label={t("s2.filter.type")} className={cn(SELECT, "max-w-none")} value={typeFilter} onChange={(e) => setParam("type", e.target.value)}>
           <option value="">{t("s2.filter.allTypes")}</option>
-          {types.map((ty) => (
-            <option key={ty} value={ty}>
-              {questionTypeWords(config.words, ty).label}
-            </option>
-          ))}
+          {types.map((ty) => {
+            const label = questionTypeWords(config.words, ty).label;
+            return (
+              <option key={ty} value={ty} label={`${label} (${f.count(typeCount.get(ty) ?? 0)})`}>
+                {label}
+              </option>
+            );
+          })}
         </select>
-        <select aria-label={t("s2.filter.partner")} className={SELECT} value={partnerFilter} onChange={(e) => setParam("partner", e.target.value)}>
-          <option value="">{t("s2.filter.allPartners")}</option>
-          {partners.map((p) => (
-            <option key={p.id} value={p.id}>
-              {p.name}
-            </option>
-          ))}
-        </select>
-        <label className="flex items-center gap-1.5 text-xs">
+        <PartnerFilter partners={partners} value={partnerFilter} collides={(name) => (nameCount.get(name) ?? 0) > 1} onChange={(v) => setParam("partner", v)} />
+        <label className="flex items-center gap-1.5 text-sm">
           <Checkbox checked={vatFilter} onCheckedChange={(c) => setParam("vat", c === true ? "1" : "")} />
           {t("queue.canChangeVat")}
         </label>
-        <select aria-label={t("s2.filter.order")} className={cn(SELECT, "ml-auto")} value={order} onChange={(e) => setParam("order", e.target.value === config.ranking.default ? "" : e.target.value)}>
-          {(["partner-money", "money", "type"] as const).map((o) => (
-            <option key={o} value={o}>
-              {t(`queue.orders.${o}`)}
-            </option>
-          ))}
-        </select>
+        <label className="ml-auto flex items-center gap-1.5 text-sm" title={t("s2.groupBy.note")}>
+          <span className="text-muted-foreground">{t("s2.groupBy.label")}</span>
+          <select aria-label={t("s2.groupBy.label")} aria-describedby="s2-order-note" className={cn(SELECT, "max-w-none")} value={order} onChange={(e) => setParam("order", e.target.value === config.ranking.default ? "" : e.target.value)}>
+            {(["partner-money", "type", "money"] as const).map((o) => (
+              <option key={o} value={o}>
+                {t(`s2.groupBy.${o}`)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <span id="s2-order-note" className="sr-only">
+          {t("s2.groupBy.note")}
+        </span>
         {anyFilter && filtered.length > 0 && (
           <Button type="button" variant="ghost" size="xs" onClick={clear}>
             {t("actions.clearFilters")}
@@ -241,16 +268,37 @@ export function QueueList({ selectedId, heading, failedIds, notice }: { selected
       {queue.items.length === 0 && <p className="py-4">{t("s2.none")}</p>}
 
       {canBulk && eligible.length > 0 && chosen.length === 0 && (
-        <p className="text-xs">
+        <p className="text-sm">
           <button type="button" className="rounded-sm underline underline-offset-[3px]" onClick={() => setPicked(new Set(eligible.map((i) => i.decision.id)))}>
             {t("s2.selectEligible", { count: eligible.length })}
           </button>
         </p>
       )}
 
+      {groupKeys.length > 1 && (
+        <div className="flex gap-3 text-sm">
+          <button type="button" className="rounded-sm underline underline-offset-[3px]" onClick={collapseAll}>
+            {t("s2.collapseAll")}
+          </button>
+          <button type="button" className="rounded-sm underline underline-offset-[3px]" onClick={expandAll}>
+            {t("s2.expandAll")}
+          </button>
+        </div>
+      )}
+
       <div onKeyDown={onKeyDown} className="flex flex-col gap-6">
         {groups.map((g) => {
-          const collapsed = g.openCount === 0 && !open.has(g.key) && !g.items.some((i) => i.decision.id === selectedId) && g.kind !== "all";
+          const holdsSelected = g.items.some((i) => i.decision.id === selectedId);
+          const collapsed = g.kind !== "all" && !holdsSelected && (closed.has(g.key) || (g.openCount === 0 && !open.has(g.key)));
+          const toggle = () => {
+            if (collapsed) {
+              setClosed((s) => new Set([...s].filter((k) => k !== g.key)));
+              setOpen((s) => new Set([...s, g.key]));
+            } else {
+              setClosed((s) => new Set([...s, g.key]));
+              setOpen((s) => new Set([...s].filter((k) => k !== g.key)));
+            }
+          };
           const name = groupName(g);
           return (
             <section key={g.key} aria-label={name} className="flex flex-col">
@@ -259,13 +307,13 @@ export function QueueList({ selectedId, heading, failedIds, notice }: { selected
                   <h2 className="min-w-0 truncate text-sm font-semibold" title={name}>
                     {name}
                   </h2>
-                  <p className="shrink-0 text-xs text-muted-foreground tabular-nums">
-                    {t("queue.groupCount", { count: g.items.length })} · {moneyText(f, g.open.length ? g.open : g.total, t("queue.noAmount"))}
-                    {collapsed || g.openCount === 0 ? (
-                      <button type="button" className="ml-2 rounded-sm underline underline-offset-[3px]" aria-expanded={!collapsed} onClick={() => setOpen((s) => new Set(collapsed ? [...s, g.key] : [...s].filter((k) => k !== g.key)))}>
+                  <p className="shrink-0 text-[13px] text-muted-foreground tabular-nums">
+                    {t("queue.groupCount", { count: g.items.length })} · {moneyText(f, g.open.length ? g.open : g.total, t("queue.noAmount"))} · {t("s2.groupProgress", { answered: f.count(g.items.length - g.openCount), total: f.count(g.items.length) })}
+                    {!holdsSelected && (
+                      <button type="button" className="ml-2 rounded-sm underline underline-offset-[3px]" aria-expanded={!collapsed} onClick={toggle}>
                         {collapsed ? t("s2.show") : t("s2.hide")}
                       </button>
-                    ) : null}
+                    )}
                   </p>
                 </div>
               )}
@@ -315,7 +363,7 @@ function Row({ item, selected, canBulk, checked, onCheck, suggestion, failed, se
           className="block rounded-sm px-1 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           <span className="line-clamp-2 text-sm font-medium">{d.title}</span>
-          <span className="mt-0.5 block text-xs text-muted-foreground">{suggestion ? t("queue.suggested", { option: suggestion }) : t("s2.noSuggestionShort")}</span>
+          <span className="mt-0.5 block text-sm text-muted-foreground">{suggestion ? t("queue.suggested", { option: suggestion }) : t("s2.noSuggestionShort")}</span>
         </Link>
         {(item.canChangeVat || item.sharesRecordWith.length > 0 || item.noteCount > 0) && (
           <div className="flex flex-wrap items-center gap-1.5 px-1">
@@ -338,7 +386,7 @@ function Row({ item, selected, canBulk, checked, onCheck, suggestion, failed, se
             )}
           </div>
         )}
-        {item.currencyMismatch && item.amount && <p className="px-1 text-xs text-muted-foreground">{t("s2.currencyNote", { engine: item.engineCurrency ?? "", currency: item.amount.currency })}</p>}
+        {item.currencyMismatch && item.amount && <p className="px-1 text-sm text-muted-foreground">{t("s2.currencyNote", { engine: item.engineCurrency ?? "", currency: item.amount.currency })}</p>}
       </div>
       <div className="flex flex-col items-end gap-1 text-sm">
         {item.amount ? (
@@ -354,5 +402,56 @@ function Row({ item, selected, canBulk, checked, onCheck, suggestion, failed, se
         </span>
       </div>
     </li>
+  );
+}
+
+/** S2 partner filter: a searchable list grouped into customers and suppliers, with the id and open count on each. */
+function PartnerFilter({ partners, value, collides, onChange }: { partners: { id: string; name: string; type: string; open: number }[]; value: string; collides: (name: string) => boolean; onChange: (v: string) => void }) {
+  const t = useWords();
+  const f = useFormat();
+  const [isOpen, setIsOpen] = useState(false);
+  const chosen = partners.find((p) => p.id === value) ?? null;
+  const label = (p: { name: string; id: string }) => (collides(p.name) ? `${p.name}, ${p.id}` : p.name);
+  const groups = [
+    { key: "customers", list: partners.filter((p) => p.type !== "supplier") },
+    { key: "suppliers", list: partners.filter((p) => p.type === "supplier") },
+  ].filter((g) => g.list.length);
+  const pick = (v: string) => {
+    onChange(v);
+    setIsOpen(false);
+  };
+  return (
+    <Popover open={isOpen} onOpenChange={setIsOpen}>
+      <PopoverTrigger asChild>
+        <Button type="button" variant="outline" size="sm" role="combobox" aria-expanded={isOpen} aria-label={t("s2.filter.partner")} className="h-8 max-w-[16rem] justify-between gap-1.5 rounded-md px-2 text-xs font-normal">
+          <span className="truncate">{chosen ? label(chosen) : t("s2.filter.allPartners")}</span>
+          <ChevronsUpDown aria-hidden className="size-3.5 shrink-0 opacity-60" strokeWidth={1.75} />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent className="w-[min(22rem,calc(100vw-2rem))] p-0" align="start">
+        <Command label={t("s2.filter.partnerSearch")}>
+          <CommandInput placeholder={t("s2.filter.partnerSearch")} />
+          <CommandList>
+            <CommandEmpty>{t("s2.filter.partnerEmpty")}</CommandEmpty>
+            <CommandGroup>
+              <CommandItem value={`__all ${t("s2.filter.allPartners")}`} onSelect={() => pick("")}>
+                <Check aria-hidden className={cn(value ? "opacity-0" : "opacity-100")} strokeWidth={1.75} />
+                {t("s2.filter.allPartners")}
+              </CommandItem>
+            </CommandGroup>
+            {groups.map((g) => (
+              <CommandGroup key={g.key} heading={t(`s2.filter.${g.key}`)}>
+                {g.list.map((p) => (
+                  <CommandItem key={p.id} value={`${p.name} ${p.id}`} onSelect={() => pick(p.id)}>
+                    <Check aria-hidden className={cn(value === p.id ? "opacity-100" : "opacity-0")} strokeWidth={1.75} />
+                    <span className="tabular-nums">{t("s2.filter.partnerOption", { name: p.name, id: p.id, count: f.count(p.open) })}</span>
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+            ))}
+          </CommandList>
+        </Command>
+      </PopoverContent>
+    </Popover>
   );
 }

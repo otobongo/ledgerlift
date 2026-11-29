@@ -37,7 +37,7 @@ export function NoteCell({ figure, label }: { figure: string; label: string }) {
     return (
       <div className="flex min-w-60 flex-col gap-2 whitespace-normal">
         <Textarea aria-label={t("s8.noteOn", { label })} value={text} onChange={(e) => setText(e.target.value)} rows={3} />
-        <p className="text-xs text-muted-foreground">{t("s8.noteHint")}</p>
+        <p className="text-sm text-muted-foreground">{t("s8.noteHint")}</p>
         {failed && (
           <p role="alert" className="text-xs text-failed">
             {t("s8.noteFailed")}
@@ -55,7 +55,7 @@ export function NoteCell({ figure, label }: { figure: string; label: string }) {
     );
   return (
     <div className="flex flex-col items-start gap-1">
-      {last && <span className="text-xs text-muted-foreground">{t("s8.noteSent", { date: fmt.dateTime(last.at) })}</span>}
+      {last && <span className="text-sm text-muted-foreground">{t("s8.noteSent", { date: fmt.dateTime(last.at) })}</span>}
       <Button size="xs" variant="ghost" aria-label={t("s8.addNoteOn", { label })} onClick={() => setOpen(true)}>
         <MessageSquare aria-hidden />
         {t("s8.addNote")}

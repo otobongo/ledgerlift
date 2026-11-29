@@ -2,6 +2,7 @@
 import type { CustomerConfig } from "./config.ts";
 import { compare, fromJson } from "./money.ts";
 import type { Decision, MoneyJson } from "./types.ts";
+import { pickerKind } from "./pickers.ts";
 
 /**
  * "Can change VAT": a question can change a VAT amount or VAT treatment when its type is listed in
@@ -13,12 +14,14 @@ export function canChangeVat(decision: Pick<Decision, "type">, config: Pick<Cust
   return config.rules.changesVat.includes(decision.type);
 }
 
-export type BulkBlockReason = "answered" | "noSuggestion" | "changesVat" | "noAmount" | "otherCurrency" | "aboveLimit";
+export type BulkBlockReason = "answered" | "noSuggestion" | "needsChoice" | "changesVat" | "noAmount" | "otherCurrency" | "aboveLimit";
 
 /**
  * Bulk accept: a question can be accepted in bulk only when it is still open, has a suggestion that is
  * one of its options, cannot change VAT, and has an amount at or under thresholds.bulkAcceptLimit in
  * the limit's currency. A question without an amount is blocked (no amount means the size is unknown).
+ * A suggestion that needs a second choice (an invoice, a credit note, a VAT ID) is blocked: bulk accept
+ * cannot make that choice.
  */
 export function bulkEligibility(
   d: Decision,
@@ -30,6 +33,7 @@ export function bulkEligibility(
   const block = (reason: BulkBlockReason) => ({ eligible: false, reason });
   if (answered) return block("answered");
   if (!d.suggested_option || !d.options.some((o) => o.id === d.suggested_option)) return block("noSuggestion");
+  if (pickerKind(d, d.suggested_option)) return block("needsChoice");
   if (canChangeVat(d, config)) return block("changesVat");
   if (!amount) return block("noAmount");
   const limit = fromJson(config.thresholds.bulkAcceptLimit);

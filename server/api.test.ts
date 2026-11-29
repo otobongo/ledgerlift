@@ -252,3 +252,36 @@ describe("journal export", () => {
     expect((await fetch(base + "/api/export/journal.csv")).status).toBe(403);
   });
 });
+
+describe("answers with a second value", () => {
+  it("saves the chosen invoice and returns it in the versions", async () => {
+    const res = await post("/api/answers", { decisionId: "D0117", optionId: "assign_invoice", userId: "finance-lead", detail: { kind: "invoice", value: "RE-2026-00244" } });
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.answers.versions.at(-1)).toMatchObject({ decisionId: "D0117", detail: { kind: "invoice", value: "RE-2026-00244" } });
+    const stored = await (await fetch(base + "/api/answers")).json();
+    expect(stored.versions.at(-1).detail).toEqual({ kind: "invoice", value: "RE-2026-00244" });
+  });
+
+  it("refuses a missing value, an unknown id and a bad VAT ID with 422, writing nothing", async () => {
+    const cases = [
+      [{ decisionId: "D0117", optionId: "assign_invoice", userId: "finance-lead" }, "detail_required"],
+      [{ decisionId: "D0114", optionId: "pick_credit_note", userId: "finance-lead", detail: { kind: "creditNote", value: "RE-9999-99999" } }, "unknown_record"],
+      [{ decisionId: "D0167", optionId: "enter", userId: "finance-lead", detail: { kind: "vatId", value: "DE00043" } }, "invalid_detail"],
+      [{ decisionId: "D0117", optionId: "leave_open", userId: "finance-lead", detail: { kind: "invoice", value: "RE-2026-00244" } }, "unexpected_detail"],
+    ] as const;
+    for (const [body, error] of cases) {
+      const res = await post("/api/answers", body);
+      expect(res.status).toBe(422);
+      expect(await res.json()).toEqual({ error });
+    }
+    expect((await (await fetch(base + "/api/answers")).json()).versions).toHaveLength(0);
+  });
+
+  it("rejects a detail outside the schema with 400", async () => {
+    for (const detail of [{ kind: "account", value: "6300" }, { kind: "invoice", value: "<script>" }, { kind: "invoice", value: "RE-1", extra: 1 }, { kind: "invoice" }]) {
+      const res = await post("/api/answers", { decisionId: "D0117", optionId: "assign_invoice", userId: "finance-lead", detail });
+      expect(res.status).toBe(400);
+    }
+  });
+});

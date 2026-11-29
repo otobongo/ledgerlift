@@ -34,7 +34,7 @@ export default function SignInScreen() {
         <Notice tone="attention">{t("s0.noUsers")}</Notice>
       ) : (
         <>
-          <section className="flex flex-col gap-4" aria-label={t("app.demoSwitch")}>
+          <section className="surface flex flex-col gap-4" aria-label={t("app.demoSwitch")}>
             <DemoUserSwitch />
             {current ? (
               <div className="flex flex-wrap items-center gap-3">
@@ -48,14 +48,14 @@ export default function SignInScreen() {
             )}
           </section>
 
-          <section className="flex flex-col gap-3" aria-labelledby="s0-users">
+          <section className="surface flex flex-col gap-3" aria-labelledby="s0-users">
             <SectionHeading id="s0-users">{t("s0.usersTitle")}</SectionHeading>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="text-xs">{t("s0.col.user")}</TableHead>
-                  <TableHead className="text-xs">{t("s0.col.role")}</TableHead>
-                  <TableHead className="text-xs">{t("s0.col.lands")}</TableHead>
+                  <TableHead>{t("s0.col.user")}</TableHead>
+                  <TableHead>{t("s0.col.role")}</TableHead>
+                  <TableHead>{t("s0.col.lands")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

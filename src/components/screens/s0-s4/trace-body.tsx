@@ -10,6 +10,7 @@ import { MoneyBag, fromJson } from "@/domain/money";
 import type { AccountTrace, DecisionTrace, InvoiceTrace, LoadTrace, PartnerTrace, Trace, TotalTrace, TransactionTrace } from "@/domain/provenance";
 import { AccountingDetail, Block, MONO, Masked, Notes, Row, Rows } from "./trace-parts";
 import { DecidedBadge, Fig, MoneyFig, Notice, fill, moneyText } from "./shared";
+import { InvoicePaymentStatus, PartnerOpenItems } from "./positions";
 
 type RecKind = "invoice" | "transaction" | "partner" | "decision" | "load" | "account";
 
@@ -87,7 +88,7 @@ function InvoiceView({ r, raw }: { r: InvoiceTrace; raw: string }) {
       <Title
         sub={
           <>
-            <PartnerName id={r.invoice.partner_id} /> · <MoneyFig m={fromJson(r.booked.gross)} trace={raw} />
+            <PartnerName id={r.invoice.partner_id} /> · {t("s4.grossWord")} <MoneyFig m={fromJson(r.booked.gross)} trace={raw} />
           </>
         }
       >
@@ -111,15 +112,29 @@ function InvoiceView({ r, raw }: { r: InvoiceTrace; raw: string }) {
         </Block>
       )}
 
+      <Block title={t("s4.payment.title")}>
+        <Rows>
+          <Row label={t("s4.payment.status")}>
+            <InvoicePaymentStatus invoice={r.invoice} />
+          </Row>
+          <Row label={t("s4.payment.paid")}>
+            <span className="tabular-nums">{f.money(fromJson(r.invoice.payment.paid))}</span>
+          </Row>
+          <Row label={t("s4.payment.open")}>
+            <span className="tabular-nums">{f.money(fromJson(r.invoice.payment.open))}</span>
+          </Row>
+        </Rows>
+      </Block>
+
       {r.versions.length > 1 && (
         <Block title={t("trace.versions")}>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="text-xs">{t("s4.col.version")}</TableHead>
-                <TableHead className="text-xs">{t("s1.col.load")}</TableHead>
-                <TableHead className="text-right text-xs">{t("s3.col.amount")}</TableHead>
-                <TableHead className="text-xs">{t("s4.col.marked")}</TableHead>
+                <TableHead>{t("s4.col.version")}</TableHead>
+                <TableHead>{t("s1.col.load")}</TableHead>
+                <TableHead className="text-right">{t("s3.col.gross")}</TableHead>
+                <TableHead>{t("s4.col.marked")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -162,7 +177,7 @@ function InvoiceView({ r, raw }: { r: InvoiceTrace; raw: string }) {
           {r.fx && (
             <>
               <Row label={t("s4.acc.rate")}>{t("s4.acc.rateLine", { rate: r.fx.rate_usd_per_eur, date: f.date(r.fx.rate_date) })}</Row>
-              <Row label={t("s4.acc.ruleText")}>{r.fx.rule}</Row>
+              <Row label={t("s4.acc.fxRuleText")}>{r.fx.rule}</Row>
               <Row label={t("s4.acc.originalBooked")}>{t("s4.acc.originalBookedLine", { original: f.money(fromJson(r.original.gross)), booked: f.money(fromJson(r.booked.gross)) })}</Row>
             </>
           )}
@@ -174,18 +189,20 @@ function InvoiceView({ r, raw }: { r: InvoiceTrace; raw: string }) {
           <Masked label={t("s4.field.bank")} record={`partner:${r.invoice.partner_id}`} dataField="iban" field="iban" value={r.partner?.iban} />
           <Masked label={t("s4.field.email")} record={`partner:${r.invoice.partner_id}`} dataField="email" field="email" value={r.partner?.email} />
         </Rows>
+        <h3 className="mt-2 text-sm font-semibold">{t("s4.postings.title")}</h3>
+        <p className="text-sm text-muted-foreground">{t("s4.postings.hint", { currency: cur })}</p>
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="text-xs">{t("s4.col.account")}</TableHead>
-              <TableHead className="text-xs">{t("journal.accountName")}</TableHead>
-              <TableHead className="text-right text-xs">{t("journal.debit")}</TableHead>
-              <TableHead className="text-right text-xs">{t("journal.credit")}</TableHead>
+              <TableHead>{t("s4.col.account")}</TableHead>
+              <TableHead>{t("journal.accountName")}</TableHead>
+              <TableHead className="text-right">{t("s4.col.debitIn", { currency: cur })}</TableHead>
+              <TableHead className="text-right">{t("s4.col.creditIn", { currency: cur })}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {r.postings.map((p) => (
-              <TableRow key={p.line} className="h-10">
+              <TableRow key={p.line} className="h-9">
                 <TableCell className="py-2">
                   <Fig trace={`account:${p.account}`} label={t("s4.crumb.account", { id: p.account })} className={MONO}>
                     {p.account}
@@ -201,9 +218,9 @@ function InvoiceView({ r, raw }: { r: InvoiceTrace; raw: string }) {
             ))}
           </TableBody>
           <TableFooter>
-            <TableRow className="font-semibold">
+            <TableRow className="row-total">
               <TableCell className="py-2" colSpan={2}>
-                {t("s4.sum")} ({cur})
+                {t("s4.sum")}
               </TableCell>
               <TableCell className="py-2 text-right tabular-nums">{f.money(r.postingTotals.debit, { code: false })}</TableCell>
               <TableCell className="py-2 text-right tabular-nums">{f.money(r.postingTotals.credit, { code: false })}</TableCell>
@@ -284,16 +301,14 @@ function TransactionView({ r, raw }: { r: TransactionTrace; raw: string }) {
 
 function PartnerView({ r, raw }: { r: PartnerTrace; raw: string }) {
   const t = useWords();
-  const f = useFormat();
   const p = r.partner;
   const rec = `partner:${p.id}`;
   return (
     <>
-      <Title sub={t(`recordKinds.${p.type === "supplier" ? "supplier" : "customer"}`)}>{p.name ?? p.id}</Title>
+      <Title sub={`${t(`s4.partnerType.${p.type === "supplier" ? "supplier" : "customer"}`)}, ${p.id}`}>{p.name ?? p.id}</Title>
       <Block title={t("s4.partner.open")}>
+        <PartnerOpenItems partnerId={p.id} />
         <Rows>
-          <Row label={t("s4.partner.openInvoices")}>{moneyText(f, r.open, t("s1.open.nothing"))}</Row>
-          {r.openCredits.length > 0 && <Row label={t("s4.partner.openCredits")}>{moneyText(f, r.openCredits, "")}</Row>}
           <Row label={t("s4.partner.invoices")}>
             <IdList kind="invoice" ids={r.invoices} />
           </Row>
@@ -378,7 +393,7 @@ function DecisionView({ r, raw }: { r: DecisionTrace; raw: string }) {
           {qa.amount && (
             <Row label={t("s3.col.amount")}>
               <PlainAmount m={fromJson(qa.amount)} />
-              {qa.currencyMismatch && <span className="block text-xs text-muted-foreground">{t("s2.currencyNote", { engine: qa.engineCurrency ?? "", currency: qa.amount.currency })}</span>}
+              {qa.currencyMismatch && <span className="block text-sm text-muted-foreground">{t("s2.currencyNote", { engine: qa.engineCurrency ?? "", currency: qa.amount.currency })}</span>}
             </Row>
           )}
           {d.confidence !== undefined && <Row label={t("s4.acc.confidenceLabel")}>{f.confidence(d.confidence)}</Row>}
@@ -497,8 +512,8 @@ function TotalView({ r }: { r: TotalTrace }) {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="text-xs">{t("s3.col.record")}</TableHead>
-                <TableHead className="text-right text-xs">{t("s3.col.amount")}</TableHead>
+                <TableHead>{t("s3.col.record")}</TableHead>
+                <TableHead className="text-right">{t("s3.col.amount")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

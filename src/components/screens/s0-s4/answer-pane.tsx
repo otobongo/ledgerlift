@@ -11,12 +11,15 @@ import { PageHeading } from "@/components/app/placeholder";
 import { useActions, useAnswers, useConfig, useCurrentUser, useEngineData, useFormat, useWords } from "@/app/data";
 import { pathFor } from "@/app/routes";
 import { answerEffect } from "@/domain/effects";
-import { questionTypeWords, type CustomerConfig } from "@/domain/config";
+import { hasWord, questionTypeWords, type CustomerConfig } from "@/domain/config";
+import { checkDetail, pickerKind, type AnswerDetail } from "@/domain/pickers";
+import { indexData } from "@/domain/indexes";
 import { fromJson } from "@/domain/money";
 import { trace } from "@/domain/provenance";
 import { nextOpen } from "@/domain/queue";
 import { showField } from "@/domain/visibility";
 import { EffectsView } from "./effects-view";
+import { AnswerPicker } from "./answer-picker";
 import { BLOCK_KEY, useFilteredGroups, useListSearch } from "./queue-list";
 import { Fig, MoneyFig, Notice, SectionHeading, useUserName } from "./shared";
 
@@ -38,6 +41,8 @@ export function AnswerPane({ id, setFailed, failed }: { id: string; setFailed: (
   const state = answers?.byDecision.get(id);
   const current = state?.optionId ?? null;
   const [pick, setPick] = useState<string | null>(current);
+  const [detailValue, setDetailValue] = useState<string>(state?.latest?.detail?.value ?? "");
+  const [triedSave, setTriedSave] = useState(false);
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
   const [undoing, setUndoing] = useState(false);
@@ -78,11 +83,19 @@ export function AnswerPane({ id, setFailed, failed }: { id: string; setFailed: (
   const others = (item?.sharesRecordWith ?? []).map((oid) => data.decisions.find((d) => d.id === oid)).filter((d) => !!d);
   const openAfter = (queue?.progress.open ?? 0) - (answered ? 0 : 1);
 
+  const needs = pickerKind(decision, pick);
+  const detail: AnswerDetail | undefined = needs ? { kind: needs, value: detailValue.trim() } : undefined;
+  const detailOk = !needs || checkDetail(indexData(data), decision, pick!, detail).ok;
+
   async function save() {
     if (!pick || saving || readOnly || (answered && !editing)) return;
+    if (!detailOk) {
+      setTriedSave(true);
+      return;
+    }
     setSaving(true);
     try {
-      await actions.answer(id, pick);
+      await actions.answer(id, pick, undefined, detail);
       setFailed(id, false);
       const next = nextOpen(groups, id);
       nav(`${openAfter > 0 && next ? pathFor("question", { id: next }) : pathFor("questions")}${search}`, {
@@ -115,12 +128,15 @@ export function AnswerPane({ id, setFailed, failed }: { id: string; setFailed: (
   const skipTo = nextOpen(groups, id);
   const limitText = f.money(fromJson(config.thresholds.bulkAcceptLimit));
   const bulkReason = user?.can("bulkAccept") && item && !item.answered && !item.bulk.eligible && item.bulk.reason && item.bulk.reason !== "changesVat" ? t(BLOCK_KEY[item.bulk.reason] ?? "s2.block.noAmount", { amount: limitText }) : null;
-  const effects = decision.options.map((o) => o.effect);
+  // An option's effect text can be replaced from the words (s3.optionEffect.<type>.<option>), so a screen never
+  // depends on an engine text that reads wrong.
+  const effectOf = (o: { id: string; effect: string }) => (hasWord(config.words, `s3.optionEffect.${decision.type}.${o.id}`) ? t(`s3.optionEffect.${decision.type}.${o.id}`) : o.effect);
+  const effects = decision.options.map(effectOf);
   const sameEffect = effects.length > 1 && !!effects[0] && effects.every((e) => e === effects[0]);
   const latest = state?.latest ?? null;
 
   return (
-    <article className="flex max-w-[72ch] flex-col gap-6" onKeyDown={onKeyDown}>
+    <article className="surface flex max-w-[72ch] flex-col gap-6" onKeyDown={onKeyDown}>
       <header className="flex flex-col gap-2">
         <p className="text-sm text-muted-foreground">
           {typeWords.label}
@@ -129,6 +145,7 @@ export function AnswerPane({ id, setFailed, failed }: { id: string; setFailed: (
         </p>
         <PageHeading>{decision.title}</PageHeading>
         <p className="text-sm">
+          {item?.amount && <span className="text-muted-foreground">{t("s3.amountAffected")} </span>}
           {item?.amount ? (
             <Fig trace={`decision:${id}`} label={t("s2.label.amount", { amount: f.money(item.amount), title: decision.title })} className="text-base font-medium">
               {f.money(item.amount)}
@@ -161,7 +178,7 @@ export function AnswerPane({ id, setFailed, failed }: { id: string; setFailed: (
             {notes.map((n) => (
               <li key={n.id} className="border-l-2 border-border pl-3 text-sm">
                 <p>{n.text}</p>
-                <p className="text-xs text-muted-foreground">{t("s3.noteBy", { name: userName(n.userId), date: f.date(n.at) })}</p>
+                <p className="text-sm text-muted-foreground">{t("s3.noteBy", { name: userName(n.userId), date: f.date(n.at) })}</p>
               </li>
             ))}
           </ul>
@@ -190,13 +207,16 @@ export function AnswerPane({ id, setFailed, failed }: { id: string; setFailed: (
               <Label htmlFor={`opt-${o.id}`} className="flex flex-col items-start gap-0.5 font-normal">
                 <span className="font-medium">
                   {o.label}
-                  {o.id === decision.suggested_option && <span className="ml-2 text-xs font-normal text-muted-foreground">{t("s3.suggestedTag")}</span>}
+                  {o.id === decision.suggested_option && <span className="ml-2 text-sm font-normal text-muted-foreground">{t("s3.suggestedTag")}</span>}
                 </span>
-                {!sameEffect && <span className="text-sm text-muted-foreground">{o.effect}</span>}
+                {!sameEffect && <span className="text-sm text-muted-foreground">{effectOf(o)}</span>}
               </Label>
             </div>
           ))}
         </RadioGroup>
+        {needs && pick && (
+          <AnswerPicker decision={decision} kind={needs} value={detailValue} onChange={setDetailValue} disabled={locked} showProblem={triedSave} />
+        )}
       </section>
 
       {effect && <EffectsView effect={effect} partnerName={partnerName} />}
@@ -222,9 +242,9 @@ export function AnswerPane({ id, setFailed, failed }: { id: string; setFailed: (
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="text-xs">{t("s3.col.kind")}</TableHead>
-                <TableHead className="text-xs">{t("s3.col.record")}</TableHead>
-                <TableHead className="text-right text-xs">{t("s3.col.amount")}</TableHead>
+                <TableHead>{t("s3.col.kind")}</TableHead>
+                <TableHead>{t("s3.col.record")}</TableHead>
+                <TableHead className="text-right">{t("s3.col.gross")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -307,7 +327,7 @@ export function AnswerPane({ id, setFailed, failed }: { id: string; setFailed: (
           <ul className="text-sm text-muted-foreground">
             {[...(state?.versions ?? [])].reverse().map((v, i, all) => (
               <li key={v.seq}>
-                {t("s3.version", { n: all.length - i, option: v.kind === "undo" ? t("s3.undone") : optionLabel(v.optionId), name: userName(v.userId), when: f.dateTime(v.at) })}
+                {t("s3.version", { n: all.length - i, option: v.kind === "undo" ? t("s3.undone") : v.detail ? t("s3.versionDetail", { line: optionLabel(v.optionId), detail: v.detail.value }) : optionLabel(v.optionId), name: userName(v.userId), when: f.dateTime(v.at) })}
               </li>
             ))}
           </ul>
@@ -321,7 +341,7 @@ export function AnswerPane({ id, setFailed, failed }: { id: string; setFailed: (
               <Button size="sm" variant="outline" onClick={() => void undo()} disabled={undoing}>
                 {t("actions.undo")}
               </Button>
-              <span className="self-center text-xs text-muted-foreground">{t("s3.undoHint")}</span>
+              <span className="self-center text-sm text-muted-foreground">{t("s3.undoHint")}</span>
             </div>
           )}
         </section>
@@ -346,7 +366,7 @@ export function AnswerPane({ id, setFailed, failed }: { id: string; setFailed: (
               </Button>
             )}
           </div>
-          <p className="text-xs text-muted-foreground">{pick ? t("s3.keyHint") : t("s3.pickFirst")}</p>
+          <p className="text-sm text-muted-foreground">{!pick ? t("s3.pickFirst") : needs && !detailOk ? t("s3.picker.required") : t("s3.keyHint")}</p>
         </div>
       )}
     </article>

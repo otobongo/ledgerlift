@@ -22,9 +22,9 @@ export function MissingKinds({ missing }: { missing: MissingFile[] }) {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="text-xs">{t("s1.col.kind")}</TableHead>
-            <TableHead className="text-xs">{t("s1.col.loaded")}</TableHead>
-            <TableHead className="text-xs">{t("s1.col.file")}</TableHead>
+            <TableHead>{t("s1.col.kind")}</TableHead>
+            <TableHead>{t("s1.col.loaded")}</TableHead>
+            <TableHead>{t("s1.col.file")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>

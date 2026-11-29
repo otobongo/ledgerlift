@@ -22,6 +22,8 @@ export interface KindRow {
   withTwoVersions: number | null;
   /** Original amounts per currency; empty for partners (no amount). */
   amounts: Money[];
+  /** Records and amount per currency, in display order (empty for partners). */
+  byCurrency: { currency: string; count: number; amount: Money }[];
   hasAmount: boolean;
 }
 
@@ -71,12 +73,33 @@ export interface ArrivalSummary {
   failedLoad: { load: Load; retry: Load | null; retryFinished: boolean; bookedNothing: boolean; rowsBeforeFailure: number | null } | null;
   anyLoadRunning: boolean;
   balance: { debits: Money; credits: Money; balanced: boolean; matchesEngine: boolean };
-  bank: { byCurrency: Money[]; loaded: number; matched: number; unmatched: number; unmatchedIn: Money[]; unmatchedOut: Money[] };
+  bank: {
+    byCurrency: Money[];
+    /** Money in and money out per currency over every movement; out as a positive amount. No opening balance in the data. */
+    moneyIn: { currency: string; count: number; amount: Money }[];
+    moneyOut: { currency: string; count: number; amount: Money }[];
+    loaded: number;
+    matched: number;
+    unmatched: number;
+    unmatchedIn: Money[];
+    unmatchedOut: Money[];
+  };
   openBalances: OpenBalanceRow[];
   /** Open totals per direction and currency. Invoices only: open credit notes are listed separately. */
   openTotals: { receivables: Money[]; payables: Money[]; openCreditNotes: Money[] };
   months: { first: string | null; last: string | null; list: { month: string; invoices: number }[] };
   decidedBy: DecidedByRow[];
+}
+
+/** Count and sum per currency, in display order. */
+function perCurrency(list: (Money | { amount: string; currency: string })[], order: string[]): { currency: string; count: number; amount: Money }[] {
+  const bag = new MoneyBag();
+  const counts = new Map<string, number>();
+  for (const m of list) {
+    bag.add(m);
+    counts.set(m.currency, (counts.get(m.currency) ?? 0) + 1);
+  }
+  return bag.list(order).map((amount) => ({ currency: amount.currency, count: counts.get(amount.currency) ?? 0, amount }));
 }
 
 function loadState(l: Load): LoadState {
@@ -103,14 +126,15 @@ export function arrivalSummary(data: EngineData, config: Pick<CustomerConfig, "t
       versionRows: list.reduce((n, i) => n + i.history.length, 0),
       withTwoVersions: list.filter((i) => i.history.length > 1).length,
       amounts: bag.list(order),
+      byCurrency: perCurrency(list.map((i) => i.original.gross), order),
       hasAmount: true,
     });
   }
   const bankBag = new MoneyBag();
   for (const t of data.bankTransactions) bankBag.add(t.amount);
-  kinds.push({ kind: "bankTransaction", loaded: data.bankTransactions.length, versionRows: null, withTwoVersions: null, amounts: bankBag.list(order), hasAmount: true });
+  kinds.push({ kind: "bankTransaction", loaded: data.bankTransactions.length, versionRows: null, withTwoVersions: null, amounts: bankBag.list(order), byCurrency: perCurrency(data.bankTransactions.map((t) => t.amount), order), hasAmount: true });
   for (const [kind, type] of [["customer", "customer"], ["supplier", "supplier"]] as const) {
-    kinds.push({ kind, loaded: data.partners.filter((p) => p.type === type).length, versionRows: null, withTwoVersions: null, amounts: [], hasAmount: false });
+    kinds.push({ kind, loaded: data.partners.filter((p) => p.type === type).length, versionRows: null, withTwoVersions: null, amounts: [], byCurrency: [], hasAmount: false });
   }
 
   const totalsBags = new Map<string, MoneyBag>();
@@ -183,8 +207,11 @@ export function arrivalSummary(data: EngineData, config: Pick<CustomerConfig, "t
   const inBag = new MoneyBag();
   const outBag = new MoneyBag();
   for (const t of unmatched) (fromJson(t.amount).minor >= 0n ? inBag : outBag).add(t.amount);
+  const amounts = data.bankTransactions.map((t) => fromJson(t.amount));
   const bank = {
     byCurrency: bankBag.list(order),
+    moneyIn: perCurrency(amounts.filter((m) => m.minor > 0n), order),
+    moneyOut: perCurrency(amounts.filter((m) => m.minor < 0n).map((m) => ({ currency: m.currency, minor: -m.minor })), order),
     loaded: data.bankTransactions.length,
     matched: data.bankTransactions.length - unmatched.length,
     unmatched: unmatched.length,

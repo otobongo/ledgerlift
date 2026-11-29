@@ -5,7 +5,11 @@
     "pick": "Pick a user to continue.",
     "signedInAs": "Signed in as {name}, {role}. Opens {screen}.",
     "usersTitle": "Users in this customer config",
-    "col": { "user": "User", "role": "Role", "lands": "Lands on" },
+    "col": {
+      "user": "User",
+      "role": "Role",
+      "lands": "Lands on"
+    },
     "whoAndWhen": "Every saved answer and note carries the user's name and the time."
   },
   "s1": {
@@ -14,10 +18,15 @@
       "failedAndRetried": "One load failed, booked nothing, and its retry finished.",
       "failedNotRetried": "One load failed and booked nothing. It has not been retried yet.",
       "running": "A load is still running.",
-      "waiting": { "one": "{count} question is waiting for you.", "other": "{count} questions are waiting for you." },
+      "waiting": {
+        "one": "{count} question is waiting for you.",
+        "other": "{count} questions are waiting for you."
+      },
       "noneWaiting": "All questions are answered."
     },
-    "cameIn": { "title": "What came in" },
+    "cameIn": {
+      "title": "What came in"
+    },
     "col": {
       "kind": "Kind",
       "loaded": "Loaded",
@@ -39,12 +48,19 @@
       "below": "Below review line {line}",
       "above": "At or above {line}",
       "asQuestions": "Sent to you as questions",
-      "notSent": "Not sent for review"
+      "notSent": "Not sent for review",
+      "how": "How sure",
+      "moneyIn": "Money in",
+      "moneyOut": "Money out",
+      "amountLoaded": "Amount (gross)"
     },
     "noAmount": "No amount",
     "note": {
       "bank": "{matched} matched, {unmatched} not matched.",
-      "versions": { "one": "{n} invoice has two versions. Both kept.", "other": "{n} invoices have two versions. Both kept." },
+      "versions": {
+        "one": "{n} invoice has two versions. Both kept.",
+        "other": "{n} invoices have two versions. Both kept."
+      },
       "minus": "Shown with a minus sign."
     },
     "label": {
@@ -59,16 +75,36 @@
     },
     "rowsLine": "{read} export rows were read. {dups} were removed as duplicates, {versions} were kept as earlier versions of an invoice, and {rejected} were rejected.",
     "currencyNote": "EUR and USD are never added together.",
+    "rows": {
+      "title": "Export rows",
+      "read": "Rows read",
+      "dups": "Removed as duplicates",
+      "versions": "Kept as earlier versions of an invoice",
+      "rejected": "Rejected"
+    },
+    "fact": {
+      "unmatched": "Bank transactions not matched",
+      "open": "Questions open"
+    },
     "months": {
       "none": "No invoice dates in the data.",
-      "line": { "one": "All invoices are dated {first}.", "other": "Invoice dates run from {first} to {last}. {count} months have invoices." }
+      "line": {
+        "one": "All invoices are dated {first}.",
+        "other": "Invoice dates run from {first} to {last}. {count} months have invoices."
+      }
     },
     "open": {
       "title": "Open balances per customer and supplier",
-      "total": { "customer": "Customers owe you", "supplier": "You owe suppliers" },
+      "total": {
+        "customer": "Customers owe you",
+        "supplier": "You owe suppliers"
+      },
       "nothing": "Nothing open",
       "hint": "To compare with the old system. Each row opens the invoices behind it.",
-      "credits": { "one": "{count} open credit note is left out of the totals:", "other": "{count} open credit notes are left out of the totals:" }
+      "credits": {
+        "one": "{count} open credit note is left out of the totals:",
+        "other": "{count} open credit notes are left out of the totals:"
+      }
     },
     "loads": {
       "title": "Load history",
@@ -77,15 +113,25 @@
       "failedBodyBooked": "It stopped at the step {step} after {rows} rows of {file}.",
       "retryFinished": "Its retry, {retry}, finished.",
       "retryNotFinished": "Its retry, {retry}, has not finished.",
-      "booked": { "one": "{n} record", "other": "{n} records" },
+      "booked": {
+        "one": "{n} record",
+        "other": "{n} records"
+      },
       "nothing": "Nothing",
       "redid": "Redid",
       "retriedBy": "Retried by"
     },
-    "area": { "classification": "Account choices", "bankMatch": "Payment matches" },
+    "area": {
+      "classification": "Account choices",
+      "bankMatch": "Payment matches"
+    },
     "decided": {
       "title": "Who decided and how sure",
-      "note": "The last column lists decisions the engine made without asking you. The tax advisor gets the same list, with how sure each one is."
+      "note": "The last column lists decisions the engine made without asking you. The tax advisor gets the same list, with how sure each one is.",
+      "how": {
+        "one": "{below} below, {above} at or above {line}",
+        "other": "{below} below, {above} at or above {line}"
+      }
     },
     "balance": {
       "line": "Debits {debits}, credits {credits}.",
@@ -96,35 +142,69 @@
       "title": "A data file is missing or unreadable",
       "body": "{files} could not be read. Nothing from it is shown until it is back. Ask the data owner to send it again.",
       "notLoaded": "Not loaded"
-    }
+    },
+    "bankNoBalance": "Bank: money in and money out of all movements. The data has no opening balance, so no bank balance is shown."
   },
   "s2": {
     "filters": "Filter the questions",
-    "filter": { "type": "Type", "allTypes": "All types", "partner": "Partner", "allPartners": "All partners", "order": "Order" },
+    "filter": {
+      "type": "Type",
+      "allTypes": "All types",
+      "partner": "Partner",
+      "allPartners": "All partners",
+      "order": "Order",
+      "partnerSearch": "Search partner by name or id",
+      "partnerEmpty": "No partner matches.",
+      "customers": "Customers",
+      "suppliers": "Suppliers",
+      "partnerOption": "{name}, {id}, {count} open"
+    },
     "currencyNote": "The engine labels this amount {engine}; the invoice is in {currency}.",
     "clearSelection": "Clear selection",
-    
     "none": "There are no questions in the data.",
     "block": {
       "changesVat": "Can change VAT. Answer one at a time.",
       "noAmount": "No amount, so the size is unknown. Answer one at a time.",
-      "otherCurrency": "In a currency the limit does not cover. Answer one at a time."
+      "otherCurrency": "In a currency the limit does not cover. Answer one at a time.",
+      "needsChoice": "Needs a choice (an invoice, a credit note or a VAT ID): answer it on its own."
     },
     "bulkDone": {
       "one": "Accepted {count} suggestion. Recorded as one bulk action by {name} on {date} at {time}.",
       "other": "Accepted {count} suggestions. Recorded as one bulk action by {name} on {date} at {time}."
     },
-    "bulkSkipped": { "one": "{count} stayed open.", "other": "{count} stayed open." },
+    "bulkSkipped": {
+      "one": "{count} stayed open.",
+      "other": "{count} stayed open."
+    },
     "bulkFailed": "The suggestions were not accepted. Nothing was saved.",
-    "selectEligible": { "one": "Select the {count} that can be accepted", "other": "Select the {count} that can be accepted" },
-    "selected": { "one": "{count} selected", "other": "{count} selected" },
+    "selectEligible": {
+      "one": "Select the {count} that can be accepted",
+      "other": "Select the {count} that can be accepted"
+    },
+    "selected": {
+      "one": "{count} selected",
+      "other": "{count} selected"
+    },
     "show": "Show",
     "hide": "Hide",
     "select": "Select {title}",
     "noSuggestionShort": "No suggestion",
-    "label": { "amount": "{amount} on {title}" },
+    "label": {
+      "amount": "{amount} on {title}"
+    },
     "savedBy": "By {name} on {date} at {time}.",
-    "pickPrompt": "Pick a question from the list to see it here."
+    "pickPrompt": "Pick a question from the list to see it here.",
+    "groupBy": {
+      "label": "Group",
+      "partner-money": "Partner",
+      "type": "Type",
+      "money": "None",
+      "note": "Most money first in every group."
+    },
+    "groupProgress": "{answered} of {total} answered",
+    "collapseAll": "Collapse all",
+    "expandAll": "Expand all",
+    "nextOpen": "Next open question"
   },
   "s3": {
     "sameEffect": "Each option: {effect}",
@@ -138,8 +218,17 @@
     "touches": "This record has a second question",
     "touchesHint": "Open it first, or save this one anyway. Both stay possible.",
     "records": "Records it touches",
-    "col": { "kind": "Kind", "record": "Record", "amount": "Amount" },
-    "kind": { "invoice": "Invoice", "transaction": "Bank transaction", "partner": "Partner" },
+    "col": {
+      "kind": "Kind",
+      "record": "Record",
+      "amount": "Amount",
+      "gross": "Gross"
+    },
+    "kind": {
+      "invoice": "Invoice",
+      "transaction": "Bank transaction",
+      "partner": "Partner"
+    },
     "saveFailed": "The answer was not saved.",
     "saveFailedBody": "Your pick is still selected and the question stays open.",
     "readOnly": "You can read this question. Only the finance lead answers it.",
@@ -149,8 +238,14 @@
     "undoHint": "Undo goes back one version.",
     "keyHint": "Ctrl or Cmd + Enter saves and opens the next question.",
     "pickFirst": "Pick an option to see what it changes.",
-    "vat": { "can": "This question can change VAT. Answer it on its own." },
-    "label": { "invoice": "Invoice {id}", "transaction": "Bank transaction {id}", "partner": "{name}" },
+    "vat": {
+      "can": "This question can change VAT. Answer it on its own."
+    },
+    "label": {
+      "invoice": "Invoice {id}",
+      "transaction": "Bank transaction {id}",
+      "partner": "{name}"
+    },
     "move": {
       "account": "{invoice} moves from {from} to {to}. Amount {amount}.",
       "accountSame": "{invoice} stays on {account}.",
@@ -164,7 +259,49 @@
       "country": "The country of {partner} changes from {from} to the one you pick.",
       "merge": "Open balances combine: {parts} become {combined}.",
       "mergeKeep": "Both partners stay as they are."
-    }
+    },
+    "amountAffected": "Amount affected",
+    "optionEffect": {
+      "malformed_vat_id": {
+        "enter": "The VAT ID you enter is checked for its format and saved with the answer."
+      }
+    },
+    "picker": {
+      "invoice": {
+        "label": "Invoice this receipt settles",
+        "placeholder": "Choose an open invoice",
+        "search": "Search by invoice, partner or amount",
+        "empty": "No open invoice matches.",
+        "samePartner": "This partner",
+        "others": "Other open invoices",
+        "none": "There are no open sales invoices to choose from."
+      },
+      "creditNote": {
+        "label": "Credit note this refund belongs to",
+        "placeholder": "Choose an open credit note",
+        "search": "Search by credit note, partner or amount",
+        "empty": "No open credit note matches.",
+        "samePartner": "This partner",
+        "others": "Open credit notes",
+        "none": "There are no open credit notes to choose from."
+      },
+      "option": "{id}, {date}, open {open}",
+      "difference": "difference {amount}",
+      "sameAmount": "same amount",
+      "required": "Choose one before saving.",
+      "chosen": "Chosen: {id}",
+      "vatId": {
+        "label": "Correct VAT ID",
+        "hint": "Country prefix, then the number, for example {example}.",
+        "problem": {
+          "empty": "Enter the VAT ID.",
+          "format": "This is not a VAT ID format. Check the letters and digits.",
+          "country": "The prefix does not match the partner's country {country}."
+        }
+      },
+      "openAmount": "open {amount}"
+    },
+    "versionDetail": "{line} ({detail})"
   },
   "s4": {
     "openSource": "Open source of {label}",
@@ -209,8 +346,16 @@
       "person": "A person chose this account.",
       "other": "This account was chosen by {by}."
     },
-    "invoice": { "title": "Invoice {id} booked to {account}" },
-    "col": { "version": "Version", "marked": "Marked", "account": "Account" },
+    "invoice": {
+      "title": "Invoice {id} booked to {account}"
+    },
+    "col": {
+      "version": "Version",
+      "marked": "Marked",
+      "account": "Account",
+      "debitIn": "Debit ({currency})",
+      "creditIn": "Credit ({currency})"
+    },
     "acc": {
       "decidedBy": "Decided by",
       "decided": "{by}, confidence {value}, review line {line}",
@@ -232,9 +377,15 @@
       "ruleText": "Rule text",
       "originalBooked": "Original and booked",
       "originalBookedLine": "{original} and {booked}, never added together",
-      "bankMatch": "Bank match"
+      "bankMatch": "Bank match",
+      "fxRuleText": "Exchange rate rule"
     },
-    "field": { "bank": "Partner bank", "email": "Partner e-mail", "vatId": "VAT ID", "contact": "Contact person" },
+    "field": {
+      "bank": "Partner bank",
+      "email": "Partner e-mail",
+      "vatId": "VAT ID",
+      "contact": "Contact person"
+    },
     "tx": {
       "title": "Bank transaction {id}",
       "matched": "This payment was matched to {invoices}. The match was {band}.",
@@ -258,9 +409,17 @@
       "city": "City",
       "flags": "Flags from the engine"
     },
-    "decision": { "status": "Status" },
-    "load": { "title": "Load {id}", "finished": "Finished", "failedAt": "It stopped at the step {step} after {rows} rows." },
-    "account": { "lines": "Posting lines" },
+    "decision": {
+      "status": "Status"
+    },
+    "load": {
+      "title": "Load {id}",
+      "finished": "Finished",
+      "failedAt": "It stopped at the step {step} after {rows} rows."
+    },
+    "account": {
+      "lines": "Posting lines"
+    },
     "total": {
       "eachCurrency": "each currency",
       "openReceivables": "{amount} is still open on customer invoices. It is made of {records} records.",
@@ -273,10 +432,96 @@
       "bankUnmatched": "{count} bank transactions are not matched to any invoice."
     },
     "leavesOut": {
-      "openCreditNotes": "{count} open credit notes, {amount}.",
-      "otherCurrencies": "{count} invoices open in another currency, {amount}.",
+      "openCreditNotes": {
+        "one": "{count} open credit note, {amount}.",
+        "other": "{count} open credit notes, {amount}."
+      },
+      "otherCurrencies": {
+        "one": "{count} invoice open in another currency, {amount}.",
+        "other": "{count} invoices open in another currency, {amount}."
+      },
       "bankMovements": "{count} bank transactions. Only invoice postings are counted.",
       "bankFees": "{count} bank fees, {amount}."
-    }
+    },
+    "partnerType": {
+      "customer": "Customer",
+      "supplier": "Supplier"
+    },
+    "payment": {
+      "title": "Payment",
+      "status": "Status",
+      "paid": "Paid",
+      "open": "Open amount"
+    },
+    "postings": {
+      "title": "Posting lines",
+      "hint": "The lines this invoice booked. Debit and credit are in {currency}."
+    },
+    "grossWord": "Gross"
+  },
+  "pos": {
+    "title": "Open items: receivables and payables",
+    "hint": "One row per partner and currency. Credit notes and overpayments take off what is open.",
+    "receivable": "Receivables: customers owe you",
+    "payable": "Payables: you owe suppliers",
+    "nothing": "No open items.",
+    "col": {
+      "partner": "Partner",
+      "currency": "Currency",
+      "invoices": "Invoices open",
+      "credits": "Credit notes and overpayments",
+      "balance": "Balance",
+      "document": "Document",
+      "kind": "Type",
+      "date": "Date",
+      "due": "Due",
+      "status": "Status",
+      "amount": "Open amount"
+    },
+    "kind": {
+      "invoice": "Invoice",
+      "creditNote": "Credit note",
+      "overpayment": "Overpayment"
+    },
+    "status": {
+      "paid": "Paid",
+      "partiallyPaid": "Partially paid",
+      "open": "Open",
+      "overpaid": "Overpaid",
+      "openCredit": "Open credit"
+    },
+    "overdueNote": "Overdue is not checked here: the data has no single reference date. Invoices the engine marks overdue show as open.",
+    "subtotal": "Total {currency}",
+    "partnerBalance": "Balance {currency}",
+    "showAll": "Show all {count}",
+    "showTop": "Showing the {shown} largest of {count}.",
+    "items": {
+      "one": "{n} open item",
+      "other": "{n} open items"
+    },
+    "sortBy": "Sort by {column}"
+  },
+  "acc": {
+    "title": "Account balances",
+    "hint": "From every posting line, read-only. Balance is debit minus credit; no months.",
+    "col": {
+      "account": "Account",
+      "name": "Name",
+      "debit": "Debit ({currency})",
+      "credit": "Credit ({currency})",
+      "balance": "Balance ({currency})",
+      "type": "Type"
+    },
+    "type": {
+      "asset": "Assets",
+      "liability": "Liabilities",
+      "revenue": "Revenue",
+      "expense": "Expenses",
+      "unknown": "Not in the chart of accounts"
+    },
+    "subtotal": "Total {type}",
+    "total": "All accounts",
+    "ownerTitle": "Account totals by type",
+    "ownerHint": "Totals from every posting line, in {currency}."
   }
 }

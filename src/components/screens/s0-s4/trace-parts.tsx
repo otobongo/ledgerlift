@@ -96,7 +96,7 @@ export function Masked({ label, record, dataField, field, value }: { label: stri
           {failed && <span className="text-failed">{t("s4.revealFailed")}</span>}
         </span>
       )}
-      {s.access === "mask" && <span className="block text-xs text-muted-foreground">{t("s4.visibleTo", { roles: visible })}</span>}
+      {s.access === "mask" && <span className="block text-sm text-muted-foreground">{t("s4.visibleTo", { roles: visible })}</span>}
     </Row>
   );
 }
@@ -134,7 +134,7 @@ export function Notes({ figure }: { figure: string }) {
           {notes.map((n) => (
             <li key={n.id} className="border-l-2 border-border pl-3 text-sm">
               <p>{n.text}</p>
-              <p className="text-xs text-muted-foreground">{t("s3.noteBy", { name: name(n.userId), date: f.date(n.at) })}</p>
+              <p className="text-sm text-muted-foreground">{t("s3.noteBy", { name: name(n.userId), date: f.date(n.at) })}</p>
             </li>
           ))}
         </ul>
@@ -149,7 +149,7 @@ export function Notes({ figure }: { figure: string }) {
             <Button size="sm" onClick={() => void send()} disabled={!text.trim() || state === "sending"} className="min-w-[7rem]">
               {state === "sending" ? t("status.saving") : t("actions.sendNote")}
             </Button>
-            <span className="text-xs text-muted-foreground">{t("s4.notes.hint")}</span>
+            <span className="text-sm text-muted-foreground">{t("s4.notes.hint")}</span>
           </div>
           {state === "sent" && <Notice tone="changed">{t("s4.notes.sent", { date: f.date(sentAt) })}</Notice>}
           {state === "failed" && (

@@ -45,7 +45,7 @@ export default function SignedScreen() {
   const noteWho = (id: string) => config.users.find((u) => u.id === id)?.name ?? id;
 
   return (
-    <div className="flex max-w-[1120px] flex-col gap-12">
+    <div className="flex flex-col gap-12">
       <header className="flex flex-col gap-3">
         <ScreenH1>{t("screens.signed")}</ScreenH1>
         <div className="flex flex-wrap items-center gap-3">
@@ -104,10 +104,10 @@ export default function SignedScreen() {
         {answers.notesAfterSignOff.length === 0 ? (
           <p className="text-muted-foreground">{t("s7.notes.none")}</p>
         ) : (
-          <ul className="flex max-w-[80ch] flex-col divide-y rounded-lg border">
+          <ul className="flex max-w-[80ch] flex-col divide-y">
             {answers.notesAfterSignOff.map((note) => (
               <li key={note.id} className="flex flex-col gap-1 p-4">
-                <p className="text-xs font-medium text-muted-foreground">
+                <p className="text-[13px] font-medium text-muted-foreground">
                   {t("queue.fromAdvisor")}: {noteWho(note.userId)}, {fmt.dateTime(note.at)}
                 </p>
                 <p>{note.text}</p>
