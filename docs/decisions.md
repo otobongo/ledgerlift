@@ -19,7 +19,7 @@ Project rules (data access, numbers, git, no external calls, config not code, sc
 - **Rejected:** rename; replace.
 
 ### 2026-11-27: Keep the orchestrator's two commits
-- **Decision:** keep `7171dd0` (`main`) and `9c02c64` (`feat/role-agents`) as they are. The agent log records that the orchestrator made them.
+- **Decision:** keep `7171dd0` (`main`) and `9c02c64` (`feat/role-agents`) as they are. (On 2026-11-30 Otobong had the branch commits reworded; `9c02c64` is now `fb54733`.) The agent log records that the orchestrator made them.
 - **Options considered:** keep; redo them under Otobong's hand.
 - **Why:** not stated.
 - **Rejected:** redo.
