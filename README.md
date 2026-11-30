@@ -5,27 +5,58 @@ where every number came from, and the hand-over to the tax advisor. One customer
 
 ## Run it
 
-Needs [Node](https://nodejs.org) 20.19 or newer (tested on 22) and npm. From a clone or an unpacked download, in the project folder:
+You need [Node](https://nodejs.org) 20.19 or newer (tested on 22). No account, key or database.
 
 ```
+git clone https://github.com/otobongo/ledgerlift.git
+cd ledgerlift
 npm install && npm start
 ```
 
-No account, key, database or other setup is needed. Everything the app uses is in the repository or comes from npm.
-If port 5173 is taken, the next free one is used: open the address it prints. Stop with Ctrl+C.
+Open the address it prints, normally http://127.0.0.1:5173. Pick a person on the start page. Stop with Ctrl+C.
 
-Opens on http://127.0.0.1:5173 with the default customer (`customers/default.json`) and the scrubbed
-sample data in `fixtures/`. The server listens on 127.0.0.1 only and makes no calls outside this machine.
+It starts on a scrubbed sample (35 invoices, 30 questions). No customer data is in this repository.
 
-For the built bundle with the same local API (faster first load, as for a recording): `npm run serve` builds,
-then serves on http://127.0.0.1:4173. It takes the same `CUSTOMER` and `DATA_DIR` options.
+**With the full data**, point `DATA_DIR` at your own `engine-output/` folder:
 
 ```
-npm test          # all tests (domain logic, local server, config, shell), against fixtures/ only
-npm run typecheck # TypeScript, strict
+DATA_DIR=/path/to/engine-output npm start
 ```
 
-## Options
+**The second customer**, same code and different settings:
+
+```
+CUSTOMER=brandt-voss npm start
+```
+
+**The tests:**
+
+```
+npm test
+```
+
+**To start over**, stop the app and delete the `.local/` folder.
+
+## Documents
+
+| Document | What |
+|---|---|
+| [Customer document](docs/customer-document.md) | Press release and FAQ, written before the build |
+| [Design rationale](docs/design-rationale.md) | The journey, key screens, what was tried and rejected, a new customer's own version |
+| [Agent log](docs/agent-log.md) | How agents were used, what they got wrong, transcripts in `docs/transcripts/` |
+| [What we would measure](docs/what-we-would-measure.md) | How we would know it works after launch |
+| [Left out](docs/left-out.md) | What is not here, and why |
+| [Decisions](docs/decisions.md) | Every decision with its date and options |
+| [New customer](docs/new-customer.md) | Set up the next customer through configuration |
+
+## A new customer
+
+The steps are in `docs/new-customer.md`. In short: copy `customers/brandt-voss/` to `customers/<new-id>/`, change `id`,
+company, users, roles, thresholds, brand and `words` overrides, then `CUSTOMER=<new-id> npm start`. Try the second
+example with `CUSTOMER=brandt-voss npm start`. Every user-facing word lives in
+`customers/_base/words*.en.json` (all files merged; a key in two files stops start-up), overridable per customer under `words`. No code changes.
+
+## More options
 
 | Variable | What it does |
 |---|---|
@@ -46,14 +77,8 @@ fields arrive masked, hidden fields are left out, and revealing one value is rec
 
 On Windows (PowerShell, not tested) set options first: `$env:CUSTOMER="brandt-voss"; npm start`.
 
-To start over on the sample, stop the app and delete `.local/`.
-
-## A new customer
-
-The steps are in `docs/new-customer.md`. In short: copy `customers/brandt-voss/` to `customers/<new-id>/`, change `id`,
-company, users, roles, thresholds, brand and `words` overrides, then `CUSTOMER=<new-id> npm start`. Try the second
-example with `CUSTOMER=brandt-voss npm start`. Every user-facing word lives in
-`customers/_base/words*.en.json` (all files merged; a key in two files stops start-up), overridable per customer under `words`. No code changes.
+`npm run serve` builds first and serves on http://127.0.0.1:4173 (faster first load). `npm run typecheck` checks the types.
+The server listens on 127.0.0.1 only and makes no calls outside this machine. If port 5173 is taken, the next free one is used.
 
 ## Layout
 
@@ -65,15 +90,3 @@ example with `CUSTOMER=brandt-voss npm start`. Every user-facing word lives in
 | `src/app/` | Data layer (hooks), routes, shell |
 | `src/screens/` | One file per screen. See `src/screens/README.md` |
 | `fixtures/` | Scrubbed sample of the engine output (see `fixtures/README.md`) |
-
-## Documents
-
-| Document | What |
-|---|---|
-| [Customer document](docs/customer-document.md) | Press release and FAQ, written before the build |
-| [Design rationale](docs/design-rationale.md) | The journey, key screens, what was tried and rejected, a new customer's own version |
-| [Agent log](docs/agent-log.md) | How agents were used, what they got wrong, transcripts in `docs/transcripts/` |
-| [What we would measure](docs/what-we-would-measure.md) | How we would know it works after launch |
-| [Left out](docs/left-out.md) | What is not here, and why |
-| [Decisions](docs/decisions.md) | Every decision with its date and options |
-| [New customer](docs/new-customer.md) | Set up the next customer through configuration |
