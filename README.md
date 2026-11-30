@@ -5,11 +5,14 @@ where every number came from, and the hand-over to the tax advisor. One customer
 
 ## Run it
 
-Needs Node 20.19 or newer.
+Needs [Node](https://nodejs.org) 20.19 or newer (tested on 22) and npm. From a clone or an unpacked download, in the project folder:
 
 ```
 npm install && npm start
 ```
+
+No account, key, database or other setup is needed. Everything the app uses is in the repository or comes from npm.
+If port 5173 is taken, the next free one is used: open the address it prints. Stop with Ctrl+C.
 
 Opens on http://127.0.0.1:5173 with the default customer (`customers/default.json`) and the scrubbed
 sample data in `fixtures/`. The server listens on 127.0.0.1 only and makes no calls outside this machine.
@@ -41,10 +44,15 @@ Start-up warns when `DATA_DIR` is set but answers would still go to the local sa
 The server redacts the data by the demo user's role (header `X-Demo-User`, resolved from config): masked
 fields arrive masked, hidden fields are left out, and revealing one value is recorded in the answers file.
 
+On Windows (PowerShell, not tested) set options first: `$env:CUSTOMER="brandt-voss"; npm start`.
+
+To start over on the sample, stop the app and delete `.local/`.
+
 ## A new customer
 
-Copy `customers/nordlicht/` to `customers/<new-id>/`, change `id`, company, users, roles, thresholds,
-brand and `words` overrides, then `CUSTOMER=<new-id> npm start`. Every user-facing word lives in
+The steps are in `docs/new-customer.md`. In short: copy `customers/brandt-voss/` to `customers/<new-id>/`, change `id`,
+company, users, roles, thresholds, brand and `words` overrides, then `CUSTOMER=<new-id> npm start`. Try the second
+example with `CUSTOMER=brandt-voss npm start`. Every user-facing word lives in
 `customers/_base/words*.en.json` (all files merged; a key in two files stops start-up), overridable per customer under `words`. No code changes.
 
 ## Layout
@@ -57,3 +65,15 @@ brand and `words` overrides, then `CUSTOMER=<new-id> npm start`. Every user-faci
 | `src/app/` | Data layer (hooks), routes, shell |
 | `src/screens/` | One file per screen. See `src/screens/README.md` |
 | `fixtures/` | Scrubbed sample of the engine output (see `fixtures/README.md`) |
+
+## Documents
+
+| Document | What |
+|---|---|
+| [Customer document](docs/customer-document.md) | Press release and FAQ, written before the build |
+| [Design rationale](docs/design-rationale.md) | The journey, key screens, what was tried and rejected, a new customer's own version |
+| [Agent log](docs/agent-log.md) | How agents were used, what they got wrong, transcripts in `docs/transcripts/` |
+| [What we would measure](docs/what-we-would-measure.md) | How we would know it works after launch |
+| [Left out](docs/left-out.md) | What is not here, and why |
+| [Decisions](docs/decisions.md) | Every decision with its date and options |
+| [New customer](docs/new-customer.md) | Set up the next customer through configuration |

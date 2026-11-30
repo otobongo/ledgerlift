@@ -1,6 +1,6 @@
 # What we would measure
 
-Draft for Otobong to edit and own. Source: section 6 of `personas/product-manager.md`.
+Source: section 6 of `personas/product-manager.md`.
 
 **No baseline exists.** Every target below is a hypothesis, to be replaced once the first five to ten migrations give real numbers.
 
