@@ -130,30 +130,33 @@ function paymentsRow(a: ArrivalSummary): SummaryRow {
   return row([say("payments.matched", { matched: n(matched), loaded: all }, matched), say("payments.unmatched", { unmatched: n(unmatched, { trace: "total:bank-unmatched", label: "unmatched" }) }, unmatched)], false);
 }
 
-function sureRow(a: ArrivalSummary): SummaryRow {
+/** `mine`: the reader answers the questions, so they are "your questions"; another role reads "the questions". */
+function sureRow(a: ArrivalSummary, mine: boolean): SummaryRow {
   const find = (area: string, by: string) => a.decidedBy.find((r) => r.area === area && r.by === by);
   const rule = find("classification", "rule")?.count ?? 0;
   const model = find("classification", "model");
   const person = find("classification", "person")?.count ?? 0;
   const approx = find("bankMatch", "approximate");
+  const guessed = model?.count ?? 0;
 
-  const slots = { rule: clause("sure.rule", rule), model: clause("sure.model", model?.count ?? 0) };
-  const answer = [person ? say("sure.withPerson", { ...slots, person: clause("sure.person", person) }) : say("sure.decided", slots)];
-
-  if (model?.count) {
-    const { count, sentAsQuestions: sent, notSentForReview: notSent, belowNotSent: below } = model;
+  const total = rule + guessed + person;
+  const answer = [say(person ? "sure.totalPerson" : "sure.total", { total: n(total) }, total), rule ? say("sure.rule", { n: n(rule) }, rule) : say("sure.ruleNone")];
+  const who = mine ? "Yours" : "";
+  if (model && guessed) {
+    const { sentAsQuestions: sent, notSentForReview: notSent, belowNotSent: below } = model;
     const figure = { trace: "total:unreviewed-model", label: "unreviewedModel" };
-    if (count === 1) {
-      answer.push(say(sent ? "sure.oneSent" : notSent ? "sure.oneNotSent" : "sure.oneBelow"));
+    if (guessed === 1) {
+      answer.push(say(sent ? `sure.oneSent${who}` : notSent ? `sure.oneNotSent${who}` : "sure.oneBelow"));
     } else {
-      const parts = [clause("sure.sent", sent), ...(notSent ? [clause("sure.notSent", notSent, figure)] : []), ...(below ? [clause("sure.below", below)] : [])];
+      const parts = [clause(`sure.sent${who}`, sent), ...(notSent ? [clause(`sure.notSent${who}`, notSent, figure)] : []), ...(below ? [clause("sure.below", below)] : [])];
       const [first, second, third] = parts;
-      const of = n(count);
-      if (third) answer.push(say("sure.ofThree", { model: of, first: first!, second: second!, third }));
-      else if (second) answer.push(say("sure.ofTwo", { model: of, first: first!, second }));
-      else answer.push(say("sure.ofOne", { model: of, first: first! }));
+      const of = n(guessed);
+      if (third) answer.push(say("sure.guessThree", { model: of, first: first!, second: second!, third }));
+      else if (second) answer.push(say("sure.guessTwo", { model: of, first: first!, second }));
+      else answer.push(say("sure.guessOne", { model: of, first: first! }));
     }
-  }
+  } else answer.push(say("sure.guessNone"));
+  if (person) answer.push(say("sure.person", { n: n(person) }, person));
   // Bookings by a rule or a person under the review line, so an Attention status is never unexplained.
   const ruleBelow = a.decidedBy.filter((r) => r.area === "classification" && r.by !== "model").reduce((s, r) => s + r.belowReviewLine, 0);
   if (ruleBelow) answer.push(say("sure.ruleBelow", { n: n(ruleBelow) }, ruleBelow));
@@ -180,6 +183,6 @@ function leftRow(p: QueueProgress): SummaryRow {
 
 /** The Summary tab's rows, in order. `progress` is null for a role without the questions screen: no last row. */
 export function migrationSummary(a: ArrivalSummary, progress: QueueProgress | null): SummaryRow[] {
-  const rows = [arrivedRow(a), wrongRow(a), balanceRow(a), paymentsRow(a), sureRow(a)];
+  const rows = [arrivedRow(a), wrongRow(a), balanceRow(a), paymentsRow(a), sureRow(a, progress !== null)];
   return progress ? [...rows, leftRow(progress)] : rows;
 }

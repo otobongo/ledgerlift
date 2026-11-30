@@ -156,28 +156,38 @@ describe("how sure is the system", () => {
   });
   it("normal: rule, model, sent, not sent and approximate", () => {
     const r = sure(d("classification", "rule", 10), d("classification", "model", 5, { belowReviewLine: 2, sentAsQuestions: 2, notSentForReview: 3 }), d("bankMatch", "approximate", 4, { notSentForReview: 4 }));
-    expect(r.text).toBe("10 bookings follow a fixed rule and 5 were decided by the model. Of the 5 decided by the model, 2 are in the questions and 3 were not sent for review. 4 payments were matched on an approximate reference and not sent for review.");
+    expect(r.text).toBe("The system chose an account for each of the 15 invoices. For 10 it followed a set rule. For 5 it made its best guess: 2 of those are in your questions and 3 were booked without asking you. 4 payments were matched on an approximate reference and not sent for review.");
     expect(r.tone).toBe("attention");
   });
+  it("speaks of the questions, not your questions, to a role that does not answer them", () => {
+    const t = row("sure", (a) => void (a.decidedBy = [d("classification", "rule", 10), d("classification", "model", 5, { belowReviewLine: 2, sentAsQuestions: 2, notSentForReview: 3 })]), null).text;
+    expect(t).toContain("For 5 it made its best guess: 2 of those are in the questions and 3 were booked without review.");
+    expect(t).not.toContain("you");
+    const one = (o: Partial<DecidedByRow>) => row("sure", (a) => void (a.decidedBy = [d("classification", "model", 1, o)]), null).text;
+    expect(one({ sentAsQuestions: 1 })).toContain("which is in the questions.");
+    expect(one({ notSentForReview: 1 })).toContain("which was booked without review.");
+    expect(one({})).toContain("which is below the review line but not in the questions.");
+  });
+
   it("zero model and zero approximate is clear", () => {
     expect(sure(d("classification", "rule", 10), d("classification", "model", 0), d("bankMatch", "approximate", 0))).toMatchObject({
-      text: "10 bookings follow a fixed rule and none were decided by the model. No payments were matched on an approximate reference.",
+      text: "The system chose an account for each of the 10 invoices. For 10 it followed a set rule. It made no guesses. No payments were matched on an approximate reference.",
       tone: "verified",
       status: "Clear",
     });
   });
   it("counts bookings a person decided", () => {
-    expect(sure(d("classification", "rule", 1), d("classification", "model", 0), d("classification", "person", 2)).text).toContain("1 booking follows a fixed rule, none were decided by the model and 2 were decided by a person.");
+    expect(sure(d("classification", "rule", 1), d("classification", "model", 0), d("classification", "person", 2)).text).toContain("An account was chosen for each of the 3 invoices. For 1 it followed a set rule. It made no guesses. A person chose 2.");
   });
   it("names bookings below the line that no question covers", () => {
     const r = sure(d("classification", "rule", 3, { belowReviewLine: 1, belowNotSent: 1 }), d("classification", "model", 4, { belowReviewLine: 2, sentAsQuestions: 1, notSentForReview: 2, belowNotSent: 1 }));
-    expect(r.text).toContain("Of the 4 decided by the model, 1 is in the questions, 2 were not sent for review and 1 is below the review line but not in the questions.");
+    expect(r.text).toContain("For 4 it made its best guess: 1 of those is in your questions, 2 were booked without asking you and 1 is below the review line but not in the questions.");
     expect(r.text).toContain("1 booking by a rule or a person is below the review line.");
     expect(r.tone).toBe("attention");
   });
   it("one model booking, and approximate matches that are partly in the questions", () => {
     const r = sure(d("classification", "rule", 0), d("classification", "model", 1, { notSentForReview: 1 }), d("bankMatch", "approximate", 3, { notSentForReview: 1, sentAsQuestions: 2 }));
-    expect(r.text).toBe("No bookings follow a fixed rule and 1 was decided by the model. It was not sent for review. 1 payment was matched on an approximate reference and not sent for review. 2 payments matched on an approximate reference are in the questions.");
+    expect(r.text).toBe("The system chose an account for 1 invoice. The system followed a set rule for none. For 1 it made its best guess, which was booked without asking you. 1 payment was matched on an approximate reference and not sent for review. 2 payments matched on an approximate reference are in the questions.");
     // The trace would list all three, so the figure for one of them does not open it.
     expect(r.answer.find((p) => p.key === "sure.approx")!.slots.n).toEqual({ type: "count", value: 1 });
   });

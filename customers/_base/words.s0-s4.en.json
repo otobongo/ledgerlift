@@ -289,41 +289,54 @@
         }
       },
       "sure": {
-        "decided": "{rule} and {model}.",
-        "withPerson": "{rule}, {model} and {person}.",
-        "ruleNone": "No bookings follow a fixed rule",
+        "total": {
+          "one": "The system chose an account for {total} invoice.",
+          "other": "The system chose an account for each of the {total} invoices."
+        },
+        "totalPerson": {
+          "one": "An account was chosen for {total} invoice.",
+          "other": "An account was chosen for each of the {total} invoices."
+        },
+        "ruleNone": "The system followed a set rule for none.",
         "rule": {
-          "one": "{n} booking follows a fixed rule",
-          "other": "{n} bookings follow a fixed rule"
+          "one": "For {n} it followed a set rule.",
+          "other": "For {n} it followed a set rule."
         },
-        "modelNone": "none were decided by the model",
-        "model": {
-          "one": "{n} was decided by the model",
-          "other": "{n} were decided by the model"
-        },
+        "guessNone": "It made no guesses.",
+        "guessOne": "For {model} it made its best guess: {first}.",
+        "guessTwo": "For {model} it made its best guess: {first} and {second}.",
+        "guessThree": "For {model} it made its best guess: {first}, {second} and {third}.",
         "person": {
-          "one": "{n} was decided by a person",
-          "other": "{n} were decided by a person"
+          "one": "A person chose {n}.",
+          "other": "A person chose {n}."
         },
-        "ofOne": "Of the {model} decided by the model, {first}.",
-        "ofTwo": "Of the {model} decided by the model, {first} and {second}.",
-        "ofThree": "Of the {model} decided by the model, {first}, {second} and {third}.",
-        "sentNone": "none are in the questions",
+        "sentNone": "none of those are in the questions",
         "sent": {
-          "one": "{n} is in the questions",
-          "other": "{n} are in the questions"
+          "one": "{n} of those is in the questions",
+          "other": "{n} of those are in the questions"
+        },
+        "sentYoursNone": "none of those are in your questions",
+        "sentYours": {
+          "one": "{n} of those is in your questions",
+          "other": "{n} of those are in your questions"
         },
         "notSent": {
-          "one": "{n} was not sent for review",
-          "other": "{n} were not sent for review"
+          "one": "{n} was booked without review",
+          "other": "{n} were booked without review"
+        },
+        "notSentYours": {
+          "one": "{n} was booked without asking you",
+          "other": "{n} were booked without asking you"
         },
         "below": {
           "one": "{n} is below the review line but not in the questions",
           "other": "{n} are below the review line but not in the questions"
         },
-        "oneSent": "It is in the questions.",
-        "oneNotSent": "It was not sent for review.",
-        "oneBelow": "It is below the review line but not in the questions.",
+        "oneSent": "For 1 it made its best guess, which is in the questions.",
+        "oneSentYours": "For 1 it made its best guess, which is in your questions.",
+        "oneNotSent": "For 1 it made its best guess, which was booked without review.",
+        "oneNotSentYours": "For 1 it made its best guess, which was booked without asking you.",
+        "oneBelow": "For 1 it made its best guess, which is below the review line but not in the questions.",
         "ruleBelow": {
           "one": "{n} booking by a rule or a person is below the review line.",
           "other": "{n} bookings by a rule or a person are below the review line."

@@ -379,3 +379,11 @@ What they got wrong: _(Otobong to fill in)_
 - **What was wrong, and how it was caught:** hiding the name fields was not enough. A new test that searches every file the managing director can fetch found partner names inside 11 question titles; the server now replaces known partner names in all text with the partner id. Names spelled differently from the partner list are not caught, and the names stay if the partner file is missing. "Every load finished" was not true after a failed load; it now says all data is loaded. Not checked on the full data.
 - **What Otobong changed or overrode:** chose to hide the names.
 - **Transcript:** not exported.
+
+## 2026-11-30, Plain words for who chose the account (orchestrator)
+
+- **Task and agent:** Otobong asked what "bookings follow a fixed rule" and "model" mean; the orchestrator proposed plain words and Otobong said to change it. No sub-agents.
+- **What came back:** 384 of 384 tests, typecheck clean. The summary speaks of set rules and best guesses, "without asking you" for the finance lead and "without review" for other roles. "Model" stays where the exact source is shown.
+- **What was wrong, and how it was caught:** Otobong could not read the line, so neither could a finance lead. The orchestrator also called it an AI model; the data only says model.
+- **What Otobong changed or overrode:** the wording.
+- **Transcript:** not exported.
