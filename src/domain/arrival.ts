@@ -50,6 +50,8 @@ export interface DecidedByRow {
   sentAsQuestions: number;
   /** At or above the review line and not a question: nobody looked at them. */
   notSentForReview: number;
+  /** Under the review line and not a question. */
+  belowNotSent: number;
 }
 
 export interface OpenBalanceRow {
@@ -276,6 +278,7 @@ export function arrivalSummary(data: EngineData, config: Pick<CustomerConfig, "t
       atOrAbove: list.length - below.length,
       sentAsQuestions: sent.length,
       notSentForReview: list.filter((i) => i.classification.confidence >= line && by === "model").length,
+      belowNotSent: below.filter((i) => !sent.includes(i)).length,
     };
   });
   const bankRows = ([
@@ -293,6 +296,7 @@ export function arrivalSummary(data: EngineData, config: Pick<CustomerConfig, "t
       atOrAbove: list.length - below.length,
       sentAsQuestions: list.filter((t) => (t.decision_ids?.length ?? 0) > 0).length,
       notSentForReview: by === "approximate" ? list.filter((t) => !(t.decision_ids?.length ?? 0)).length : 0,
+      belowNotSent: below.filter((t) => !(t.decision_ids?.length ?? 0)).length,
     };
   });
 

@@ -18,6 +18,7 @@
   "roles": {
     "finance_lead": {
       "label": "Finance lead",
+      "purpose": "Check what arrived, answer the open questions, hand over and sign off.",
       "landing": "arrived",
       "screens": ["arrived", "questions", "question", "handover", "signOff", "signed"],
       "nav": [{ "group": "books", "screens": ["arrived", "questions"] }, { "group": "handover", "screens": ["handover", "signOff"] }],
@@ -27,6 +28,7 @@
     },
     "tax_advisor": {
       "label": "Tax advisor",
+      "purpose": "Read the books and trace any figure to its source row. Cannot change the books.",
       "landing": "advisor",
       "screens": ["advisor", "arrived", "question", "signed"],
       "nav": [{ "screens": ["advisor", "arrived"] }],
@@ -36,11 +38,12 @@
     },
     "owner": {
       "label": "Managing director",
+      "purpose": "See whether the move worked and what needs you.",
       "landing": "overview",
       "screens": ["overview", "signed"],
       "capabilities": ["seeTrace"],
       "defaultDepth": "plain",
-      "fields": { "partnerName": "show", "contactPerson": "hide", "email": "hide", "iban": "hide", "vatId": "hide", "counterpartyName": "show" }
+      "fields": { "partnerName": "hide", "contactPerson": "hide", "email": "hide", "iban": "hide", "vatId": "hide", "counterpartyName": "hide" }
     }
   },
   "thresholds": {

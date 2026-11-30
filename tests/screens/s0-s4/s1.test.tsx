@@ -9,6 +9,7 @@ import { fixtures, testConfig } from "../../fixtures";
 import { renderAt, setup, version } from "./harness";
 
 afterEach(() => vi.unstubAllGlobals());
+const openDetails = async () => userEvent.click(await screen.findByRole("tab", { name: "Details" }));
 const money = (m: Parameters<typeof formatMoney>[0]) => formatMoney(m, "en-GB");
 
 describe("S1 What arrived", () => {
@@ -23,6 +24,7 @@ describe("S1 What arrived", () => {
   it("shows what came in with one row per kind and currency, each invoice amount a figure, never two currencies in a cell", async () => {
     setup({ user: "finance-lead" });
     renderAt("/arrived");
+    await openDetails();
     await screen.findByText("What came in");
     const a = arrivalSummary(fixtures(), testConfig());
     const table = screen.getAllByRole("table")[0]!;
@@ -51,6 +53,7 @@ describe("S1 What arrived", () => {
   it("each per-kind count with records behind it is an openable figure, and partners stay plain", async () => {
     setup({ user: "finance-lead" });
     renderAt("/arrived");
+    await openDetails();
     await screen.findByText("What came in");
     const a = arrivalSummary(fixtures(), testConfig());
     const table = screen.getAllByRole("table")[0]!;
@@ -71,6 +74,7 @@ describe("S1 What arrived", () => {
   it("stacks its tables below 768 px: a class for the stacked layout and a column name on every cell", async () => {
     setup({ user: "finance-lead" });
     renderAt("/arrived");
+    await openDetails();
     await screen.findByText("What came in");
     const tables = screen.getAllByRole("table");
     expect(tables.length).toBeGreaterThanOrEqual(2);
@@ -85,6 +89,7 @@ describe("S1 What arrived", () => {
   it("a figure opens its source: duplicates are counted, not listed", async () => {
     setup({ user: "finance-lead" });
     renderAt("/arrived");
+    await openDetails();
     await userEvent.click(await screen.findByRole("button", { name: /Open source of 72 duplicate rows removed/ }));
     const dialog = await screen.findByRole("dialog", { name: "Where this number came from" });
     expect(within(dialog).getByText("72 export rows were removed as duplicates.")).toBeInTheDocument();
@@ -94,6 +99,7 @@ describe("S1 What arrived", () => {
   it("keeps the load history one click down, with the error text and the retry", async () => {
     setup({ user: "finance-lead" });
     renderAt("/arrived");
+    await openDetails();
     expect(await screen.findByText("What came in")).toBeInTheDocument();
     expect(screen.queryByText(/Timed out after 600 s/)).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Load history" }));
@@ -106,11 +112,17 @@ describe("S1 What arrived", () => {
   it("lists open items per partner as receivables and payables, netting credit notes and overpayments, one click down", async () => {
     setup({ user: "finance-lead" });
     renderAt("/arrived");
+    await openDetails();
     const pos = openItemPositions(fixtures(), ["EUR", "USD"]);
     const trigger = await screen.findByRole("button", { name: /Receivables: customers owe you/ });
     expect(screen.getByRole("button", { name: /Payables: you owe suppliers/ })).toBeInTheDocument();
     // The net balance per currency sits in view without opening anything.
     for (const m of pos.receivables.totals) expect(screen.getAllByText(money(m)).length).toBeGreaterThan(0);
+    // The way from the open invoices to the balance, per currency where something comes off; nothing comes off payables.
+    const eur = pos.receivables.steps.find((x) => x.currency === "EUR")!;
+    const steps = screen.getByLabelText("How the EUR balance is made up");
+    for (const m of [eur.invoices, eur.credits, eur.overpaid, eur.balance]) expect(within(steps).getByText(money(m))).toBeInTheDocument();
+    expect(screen.getAllByLabelText(/^How the EUR balance is made up$/)).toHaveLength(1);
     await userEvent.click(trigger);
     const first = pos.receivables.partners[0]!;
     expect(screen.getAllByRole("button", { name: `Open source of Balance ${first.currency}` }).length).toBeGreaterThan(0);
@@ -121,6 +133,7 @@ describe("S1 What arrived", () => {
   it("says the books balance, with the debits and credits as figures", async () => {
     setup({ user: "finance-lead" });
     renderAt("/arrived");
+    await openDetails();
     const a = arrivalSummary(fixtures(), testConfig());
     expect(await screen.findByText("Balanced")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: `Open source of Debits ${money(a.balance.debits)}` })).toBeInTheDocument();

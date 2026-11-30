@@ -92,12 +92,17 @@ describe("reading", () => {
     for (const r of raw) for (const v of [r.iban, r.email, r.contact_person]) expect(text).not.toContain(v);
   });
 
-  it("the managing director receives no personal fields; partner names stay", async () => {
+  it("the managing director receives no personal fields and no partner or counterparty names", async () => {
     const partners = await (await asUser("/api/data/partners", "owner")).json();
-    for (const f of ["contact_person", "email", "iban", "vat_id"]) expect(partners[0]).not.toHaveProperty(f);
-    expect(partners[0].name).toBeTruthy();
+    for (const f of ["name", "contact_person", "email", "iban", "vat_id"]) expect(partners[0]).not.toHaveProperty(f);
     const tx = await (await asUser("/api/data/bank_transactions", "owner")).json();
-    expect(tx.some((t: object) => "counterparty_iban" in t)).toBe(false);
+    expect(tx.some((t: object) => "counterparty_iban" in t || "counterparty_name" in t)).toBe(false);
+    // No file the managing director can fetch holds a partner name in any field.
+    const names: string[] = JSON.parse(fs.readFileSync(path.join(FIXTURES, "partners.json"), "utf8")).map((p: { name: string }) => p.name);
+    for (const file of ["summary", "invoices", "bank_transactions", "decisions", "partners", "accounts"]) {
+      const text = await (await asUser(`/api/data/${file}`, "owner")).text();
+      expect([file, names.filter((n) => text.includes(`"${n}`) || text.includes(` ${n}`))]).toEqual([file, []]);
+    }
   });
 
   it("reveals one field of one record for a role that sees it masked, and records it", async () => {

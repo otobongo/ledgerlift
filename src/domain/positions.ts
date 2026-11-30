@@ -74,6 +74,8 @@ export interface PositionGroup {
   partners: PartnerPosition[];
   /** Balance per currency over every partner in the group. */
   totals: Money[];
+  /** The way from the open invoices (the engine's own figure) to the balance, per currency. Credits and overpayments are negative or zero. */
+  steps: { currency: string; invoices: Money; credits: Money; overpaid: Money; balance: Money }[];
   /** Number of open items in the group. */
   itemCount: number;
 }
@@ -137,7 +139,13 @@ export function openItemPositions(data: EngineData, currencyOrder: string[] = []
     for (const p of partners) p.items.sort((a, b) => a.date.localeCompare(b.date) || a.invoiceId.localeCompare(b.invoiceId));
     const bag = new MoneyBag();
     for (const p of partners) bag.add(p.balance);
-    return { direction, partners, totals: bag.list(currencyOrder), itemCount: partners.reduce((n, p) => n + p.items.length, 0) };
+    const totals = bag.list(currencyOrder);
+    const steps = totals.map((balance) => {
+      const mine = partners.filter((p) => p.currency === balance.currency);
+      const sum = (pick: (p: PartnerPosition) => Money) => mine.reduce((m, p) => add(m, pick(p)), zero(balance.currency));
+      return { currency: balance.currency, invoices: sum((p) => p.invoicesOpen), credits: sum((p) => p.creditsOpen), overpaid: sum((p) => p.overpaid), balance };
+    });
+    return { direction, partners, totals, steps, itemCount: partners.reduce((n, p) => n + p.items.length, 0) };
   };
   return { receivables: group("receivable"), payables: group("payable") };
 }

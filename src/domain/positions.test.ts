@@ -38,6 +38,21 @@ describe("payment status", () => {
 describe("open item positions", () => {
   const pos = openItemPositions(data, order);
 
+  it("shows the steps from open invoices to the balance per currency, and they add up", () => {
+    const pos = openItemPositions(fixtures(), ["EUR", "USD"]);
+    for (const g of [pos.receivables, pos.payables]) {
+      expect(g.steps.map((s) => s.currency)).toEqual(g.totals.map((m) => m.currency));
+      for (const s of g.steps) {
+        expect(s.invoices.minor + s.credits.minor + s.overpaid.minor).toBe(s.balance.minor);
+        expect(s.credits.minor <= 0n && s.overpaid.minor <= 0n).toBe(true);
+      }
+    }
+    // The first step is the engine's own figure, the one the managing director sees.
+    const engine = arrivalSummary(fixtures(), testConfig()).openTotals.receivables;
+    for (const m of engine) expect(pos.receivables.steps.find((s) => s.currency === m.currency)?.invoices).toEqual(m);
+    expect(openItemPositions({ ...fixtures(), invoices: [] }).receivables.steps).toEqual([]);
+  });
+
   it("nets open invoices, open credit notes and overpayments to one balance per partner and currency", () => {
     for (const p of [...pos.receivables.partners, ...pos.payables.partners]) {
       const sum = p.items.reduce((s, i) => s + i.amount.minor, 0n);

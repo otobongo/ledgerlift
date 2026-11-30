@@ -268,9 +268,9 @@
   },
   "s9": {
     "headline": {
-      "signed": "Signed: the books balance and every load finished.",
-      "notYetOpen": "Not yet: the books balance and every load finished, but questions are still open.",
-      "notYetReady": "Not yet: the books balance and every load finished. Sign-off is next.",
+      "signed": "Signed: the books balance and all data is loaded.",
+      "notYetOpen": "Not yet: the books balance and all data is loaded, but questions are still open.",
+      "notYetReady": "Not yet: the books balance and all data is loaded. Sign-off is next.",
       "notBalanced": "Not yet: the books do not balance.",
       "loadNotRedone": "Not yet: a load failed and has not been redone.",
       "running": "Not yet: a load is still running."
@@ -302,16 +302,12 @@
       "title": "What needs you: questions above {amount}",
       "none": "No open questions above {amount}.",
       "type": "Question type",
+      "question": "{type}, question {n}",
       "hint": "Read-only, grouped by type. Names, e-mail addresses and bank details are not shown to this role."
     },
     "details": {
-      "title": "Details",
-      "of": "{a} of {b}",
-      "receivables": "Receivables",
-      "payables": "Payables",
-      "neverAdded": "(currencies are never added)",
-      "bank": "Bank matched",
-      "bankValue": "{a} of {b} transactions, {unmatched} not matched"
+      "title": "The migration in figures",
+      "of": "{a} of {b}"
     }
   }
 }

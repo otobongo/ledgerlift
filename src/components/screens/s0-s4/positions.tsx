@@ -12,6 +12,7 @@ import type { Invoice } from "@/domain/types";
 import { showField } from "@/domain/visibility";
 import { Disclosure } from "./arrived-sections";
 import { Fig } from "./shared";
+import { cn } from "@/lib/utils";
 
 const NUM = "text-right tabular-nums";
 
@@ -199,6 +200,35 @@ function Totals({ list }: { list: Money[] }) {
  * S1 and S8: open items as two collapsible groups, receivables and payables, each header carrying the balance
  * per currency; inside, the partners with the largest balance first and a subtotal per currency.
  */
+/** Open invoices, less credit notes, less overpayments: the engine's figure to the balance. Only where something comes off. */
+function Steps({ group }: { group: PositionGroup }) {
+  const t = useWords();
+  const f = useFormat();
+  const shown = group.steps.filter((s) => s.credits.minor !== 0n || s.overpaid.minor !== 0n);
+  if (!shown.length) return null;
+  return (
+    <div className="mt-3 flex flex-wrap gap-x-12 gap-y-4">
+      {shown.map((s) => (
+        <dl key={s.currency} aria-label={t("pos.steps.label", { currency: s.currency })} className="m-0 grid w-full max-w-sm grid-cols-[1fr_auto] gap-x-6 gap-y-1 tabular-nums">
+          {(
+            [
+              ["invoices", s.invoices],
+              ["credits", s.credits],
+              ["overpaid", s.overpaid],
+              ["balance", s.balance],
+            ] as const
+          ).map(([k, m]) => (
+            <div key={k} className={cn("col-span-2 grid grid-cols-subgrid", k === "balance" && "border-t pt-1 font-medium text-foreground")}>
+              <dt>{t(`pos.steps.${k}`)}</dt>
+              <dd className="text-right">{f.money(m)}</dd>
+            </div>
+          ))}
+        </dl>
+      ))}
+    </div>
+  );
+}
+
 export function OpenItemsSections({ defaultOpen, top = 10 }: { defaultOpen: boolean; top?: number }) {
   const t = useWords();
   const positions = usePositions();
@@ -216,7 +246,7 @@ export function OpenItemsSections({ defaultOpen, top = 10 }: { defaultOpen: bool
         (["receivable", "payable"] as const).map((dir) => {
           const g = dir === "receivable" ? positions.receivables : positions.payables;
           return (
-            <Disclosure key={dir} id={`pos-${dir}`} title={t(`pos.${dir}`)} defaultOpen={defaultOpen} plain summary={<Totals list={g.totals} />}>
+            <Disclosure key={dir} id={`pos-${dir}`} title={t(`pos.${dir}`)} defaultOpen={defaultOpen} plain summary={<><Totals list={g.totals} /><Steps group={g} /></>}>
               <PositionTable group={g} top={top} />
             </Disclosure>
           );
@@ -380,36 +410,6 @@ export function AccountBalancesSection({ defaultOpen }: { defaultOpen: boolean }
     <Disclosure id="acc" title={t("acc.title")} defaultOpen={defaultOpen}>
       <AccountBalancesTable />
     </Disclosure>
-  );
-}
-
-/** Managing director: only the totals per account type, no account list. */
-export function AccountTypeTotals() {
-  const t = useWords();
-  const f = useFormat();
-  const data = useEngineData();
-  const b = useMemo(() => (data ? accountBalances(data) : null), [data]);
-  if (!b) return null;
-  return (
-    <div className="flex flex-col gap-2">
-      <p className="text-sm text-muted-foreground">{t("acc.ownerHint", { currency: b.currency })}</p>
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>{t("acc.col.type")}</TableHead>
-            <TableHead className={NUM}>{t("acc.col.balance", { currency: b.currency })}</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {b.groups.map((g) => (
-            <TableRow key={g.type}>
-              <TableCell>{t(`acc.type.${["asset", "liability", "revenue", "expense"].includes(g.type) ? g.type : "unknown"}`)}</TableCell>
-              <TableCell className={NUM}>{f.money(g.balance, { code: false })}</TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </div>
   );
 }
 

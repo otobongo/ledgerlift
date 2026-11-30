@@ -5,6 +5,7 @@ export * from "./indexes.ts";
 export * from "./answers.ts";
 export * from "./rules.ts";
 export * from "./arrival.ts";
+export * from "./migrationSummary.ts";
 export * from "./queue.ts";
 export * from "./effects.ts";
 export * from "./provenance.ts";

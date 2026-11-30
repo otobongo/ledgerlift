@@ -58,6 +58,25 @@ describe("S2 Questions", () => {
     expect(new Set(ctl.file.versions.map((v) => v.bulkId)).size).toBe(1);
   });
 
+  it("a bulk accept can be undone as one step, and an undo the server refuses keeps the answers and says so", async () => {
+    const ctl = setup({ user: "finance-lead" });
+    renderAt("/questions");
+    await screen.findByRole("heading", { level: 1, name: "Questions" });
+    const eligible = items().filter((i) => i.bulk.eligible);
+    await userEvent.click(screen.getByRole("button", { name: /^Select the \d+ that can be accepted/ }));
+    await userEvent.click(screen.getByRole("button", { name: /^Accept \d+ suggestions?$/ }));
+    const undo = await screen.findByRole("button", { name: "Undo bulk action" });
+    ctl.failPosts = true;
+    await userEvent.click(undo);
+    expect(await screen.findByText(/The bulk action was not undone\./)).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`^${eligible.length} of 30 answered`))).toBeInTheDocument();
+    ctl.failPosts = false;
+    await userEvent.click(screen.getByRole("button", { name: "Undo bulk action" }));
+    expect(await screen.findByText(/^0 of 30 answered/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Undo bulk action" })).not.toBeInTheDocument();
+    expect(ctl.file.versions.filter((v) => v.kind === "undo")).toHaveLength(eligible.length);
+  });
+
   it("bulk accept that the server refuses keeps the selection and says nothing was saved", async () => {
     const ctl = setup({ user: "finance-lead" });
     renderAt("/questions");

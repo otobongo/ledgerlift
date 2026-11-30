@@ -124,9 +124,10 @@ export function useUserName(): (userId: string) => string {
   return (id) => config.users.find((u) => u.id === id)?.name ?? id;
 }
 
-export function SectionHeading({ children, id, className }: { children: ReactNode; id?: string; className?: string }) {
+/** `focusable` lets a link move focus here (the Summary tab's links into Details). */
+export function SectionHeading({ children, id, className, focusable }: { children: ReactNode; id?: string; className?: string; focusable?: boolean }) {
   return (
-    <h2 id={id} className={cn("text-lg leading-[26px] font-semibold", className)}>
+    <h2 id={id} tabIndex={focusable ? -1 : undefined} className={cn("text-lg leading-[26px] font-semibold", focusable && "w-fit rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2", className)}>
       {children}
     </h2>
   );

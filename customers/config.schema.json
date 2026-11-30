@@ -95,6 +95,7 @@
         "required": ["label", "landing", "screens", "capabilities", "defaultDepth", "fields"],
         "properties": {
           "label": { "type": "string", "minLength": 1 },
+          "purpose": { "type": "string", "minLength": 1, "maxLength": 160, "description": "One sentence on the start page: what this role does here and what it cannot do." },
           "landing": { "$ref": "#/definitions/screen" },
           "screens": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/screen" }, "uniqueItems": true },
           "capabilities": { "type": "array", "items": { "$ref": "#/definitions/capability" }, "uniqueItems": true },

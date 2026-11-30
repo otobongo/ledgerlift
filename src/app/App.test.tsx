@@ -42,20 +42,20 @@ function renderAt(route: string) {
 describe("app shell", () => {
   it("sends a visitor without a user to the demo switch, which lists the users from config", async () => {
     renderAt("/questions");
-    expect(await screen.findByRole("heading", { level: 1, name: "Sign in" })).toBeInTheDocument();
-    expect(screen.getByText("Demo: switch user")).toBeInTheDocument();
-    expect(screen.getByLabelText(/Finance Lead \(sample\)/)).toBeInTheDocument();
-    expect(screen.getByLabelText(/Owner \(sample\), Managing director/)).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 1, name: "Your books have moved. Check them before you rely on them." })).toBeInTheDocument();
+    expect(screen.getByText(/This is a demo: pick a person/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Finance Lead \(sample\)/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Managing director.*Owner \(sample\)/ })).toBeInTheDocument();
   });
 
   it("the finance lead lands on What arrived, with stage statuses in the sidebar", async () => {
     renderAt("/");
-    await userEvent.click(await screen.findByLabelText(/Finance Lead \(sample\)/));
+    await userEvent.click(await screen.findByRole("button", { name: /Finance Lead \(sample\)/ }));
     expect(await screen.findByRole("heading", { level: 1, name: "What arrived" })).toBeInTheDocument();
     const nav = screen.getByRole("navigation", { name: "Pages" });
     expect(within(nav).getByText("Questions")).toBeInTheDocument();
     expect(within(nav).getByText("30")).toBeInTheDocument();
-    expect(within(nav).getByText("Can hand over")).toBeInTheDocument();
+    expect(within(nav).getByText("Ready")).toBeInTheDocument();
     expect(within(nav).getByText("Loaded")).toBeInTheDocument();
   });
 

@@ -8,17 +8,13 @@
     }
   },
   "s0": {
-    "intro": "Pick who you are for this demo. Each person lands on the screen their role needs first.",
+    "title": "Your books have moved. Check them before you rely on them.",
+    "intro": "See what arrived, answer what only you can decide, and open any number to its source.",
+    "who": "Who is looking?",
     "noUsers": "No users are set up for this customer. Add them in the customer config.",
-    "pick": "Pick a user to continue.",
-    "signedInAs": "Signed in as {name}, {role}. Opens {screen}.",
-    "usersTitle": "Users in this customer config",
-    "col": {
-      "user": "User",
-      "role": "Role",
-      "lands": "Lands on"
-    },
-    "whoAndWhen": "Every saved answer and note carries the user's name and the time."
+    "opens": "Opens {screen}",
+    "signedInAs": "Signed in as {name}, {role}.",
+    "demo": "This is a demo: pick a person instead of signing in. Every saved answer and note carries that person's name and the time."
   },
   "s1": {
     "status": {
@@ -69,7 +65,12 @@
         "one": "{n} invoice has two versions. Both kept.",
         "other": "{n} invoices have two versions. Both kept."
       },
-      "minus": "Shown with a minus sign."
+      "minus": "Shown with a minus sign.",
+      "total": "{total} in total.",
+      "zero": {
+        "one": "{n} movement has a zero amount.",
+        "other": "{n} movements have a zero amount."
+      }
     },
     "label": {
       "count": "{count} {kind}",
@@ -79,7 +80,8 @@
       "load": "Load {load}",
       "notSent": "{count} not sent for review, {what}",
       "debits": "Debits {amount}",
-      "credits": "Credits {amount}"
+      "credits": "Credits {amount}",
+      "countIn": "{count} {kind} in {currency}"
     },
     "rowsLine": "{read} export rows were read. {dups} were removed as duplicates, {versions} were kept as earlier versions of an invoice, and {rejected} were rejected.",
     "currencyNote": "EUR and USD are never added together.",
@@ -89,10 +91,6 @@
       "dups": "Removed as duplicates",
       "versions": "Kept as earlier versions of an invoice",
       "rejected": "Rejected"
-    },
-    "fact": {
-      "unmatched": "Bank transactions not matched",
-      "open": "Questions open"
     },
     "months": {
       "none": "No invoice dates in the data.",
@@ -151,7 +149,242 @@
       "body": "{files} could not be read. Nothing from it is shown until it is back. Ask the data owner to send it again.",
       "notLoaded": "Not loaded"
     },
-    "bankNoBalance": "Bank: money in and money out of all movements. The data has no opening balance, so no bank balance is shown."
+    "bankNoBalance": "Bank: money in and money out of all movements. The data has no opening balance, so no bank balance is shown.",
+    "sum": {
+      "title": "Migration summary",
+      "tabsLabel": "What arrived",
+      "tab": {
+        "summary": "Summary",
+        "details": "Details"
+      },
+      "col": {
+        "question": "Question",
+        "answer": "Answer",
+        "status": "Status"
+      },
+      "q": {
+        "owed": "What do customers owe you?",
+        "owe": "What do you owe suppliers?",
+        "questions": "How far are the questions?",
+        "arrived": "Did everything arrive?",
+        "wrong": "Did anything go wrong?",
+        "balance": "Do the books balance?",
+        "payments": "Do the payments match?",
+        "sure": "How sure is the system?",
+        "left": "What is left for you?"
+      },
+      "link": {
+        "rows": "See export rows",
+        "loads": "See load history",
+        "balance": "See the balance check",
+        "decided": "See who decided and how sure"
+      },
+      "status": {
+        "adds": "Adds up",
+        "doesNotAdd": "Does not add up",
+        "resolved": "Resolved",
+        "allMatched": "All matched",
+        "clear": "Clear",
+        "waitingAnswers": "Waiting for answers",
+        "waiting": "Waiting for you"
+      },
+      "notChecked": "Not checked here: opening balances and the old system's own totals.",
+      "label": {
+        "openInvoices": "Open invoices",
+        "duplicates": "{count} duplicate rows removed",
+        "failedLoad": "the failed load",
+        "both": "Debits and credits {amount}",
+        "debits": "Debits {amount}",
+        "credits": "Credits {amount}",
+        "bank": "{count} bank transactions",
+        "unmatched": "{count} bank transactions not matched",
+        "unreviewedModel": "{count} model bookings not sent for review",
+        "approximate": "{count} approximate matches not sent for review"
+      },
+      "arrived": {
+        "read": {
+          "one": "{read} invoice row was read.",
+          "other": "{read} invoice rows were read."
+        },
+        "breakdown": "{dups}, {versions}, {rejected}.",
+        "dupsNone": "None were duplicates",
+        "dups": {
+          "one": "{n} was a duplicate",
+          "other": "{n} were duplicates"
+        },
+        "versionsNone": "none are earlier versions of an invoice",
+        "versions": {
+          "one": "{n} is an earlier version of an invoice",
+          "other": "{n} are earlier versions of an invoice"
+        },
+        "rejectedNone": "none were rejected",
+        "rejected": {
+          "one": "{n} was rejected",
+          "other": "{n} were rejected"
+        },
+        "leaves": {
+          "one": "That leaves {invoices} invoice or credit note.",
+          "other": "That leaves {invoices} invoices, credit notes included."
+        },
+        "off": {
+          "one": "What is left does not match the {invoices} invoice loaded. The difference is {by}.",
+          "other": "What is left does not match the {invoices} invoices loaded. The difference is {by}."
+        }
+      },
+      "wrong": {
+        "noLoads": "The data lists no loads.",
+        "allFinished": {
+          "one": "{loads} load ran and finished.",
+          "other": "All {loads} loads finished."
+        },
+        "finished": {
+          "one": "{done} of {loads} load has finished.",
+          "other": "{done} of {loads} loads have finished."
+        },
+        "pending": {
+          "one": "{n} load is still running or waiting.",
+          "other": "{n} loads are still running or waiting."
+        },
+        "failed": {
+          "one": "{failed} of {loads} load failed.",
+          "other": "{failed} of {loads} loads failed."
+        },
+        "oneResolved": "It booked nothing, and its retry finished.",
+        "oneBooked": "It booked part of its rows.",
+        "oneBookedNothing": "It booked nothing.",
+        "oneRetried": "Its retry finished.",
+        "oneRetryOpen": "Its retry has not finished.",
+        "oneNotRetried": "It has not been retried yet.",
+        "manyResolved": "They booked nothing, and their retries finished.",
+        "manyBooked": {
+          "one": "{n} of them booked part of its rows.",
+          "other": "{n} of them booked part of their rows."
+        },
+        "manyBookedNothing": "They booked nothing.",
+        "manyRetried": {
+          "one": "{n} was retried and the retry finished.",
+          "other": "{n} were retried and the retries finished."
+        },
+        "manyRetryOpen": {
+          "one": "{n} was retried and the retry has not finished.",
+          "other": "{n} were retried and the retries have not finished."
+        },
+        "manyNotRetried": {
+          "one": "{n} has not been retried yet.",
+          "other": "{n} have not been retried yet."
+        }
+      },
+      "balance": {
+        "equal": "Debits and credits are both {amount}.",
+        "off": "Debits are {debits} and credits are {credits}. The difference is {difference}."
+      },
+      "payments": {
+        "empty": "No bank transactions were loaded.",
+        "all": {
+          "one": "The {loaded} bank transaction is matched.",
+          "other": "All {loaded} bank transactions are matched."
+        },
+        "matched": {
+          "one": "{matched} of {loaded} bank transactions is matched.",
+          "other": "{matched} of {loaded} bank transactions are matched."
+        },
+        "unmatched": {
+          "one": "{unmatched} is not.",
+          "other": "{unmatched} are not."
+        }
+      },
+      "sure": {
+        "total": {
+          "one": "The system chose an account for {total} invoice.",
+          "other": "The system chose an account for each of the {total} invoices."
+        },
+        "totalPerson": {
+          "one": "An account was chosen for {total} invoice.",
+          "other": "An account was chosen for each of the {total} invoices."
+        },
+        "ruleNone": "The system followed a set rule for none.",
+        "rule": {
+          "one": "For {n} it followed a set rule.",
+          "other": "For {n} it followed a set rule."
+        },
+        "guessNone": "It made no guesses.",
+        "guessOne": "For {model} it made its best guess: {first}.",
+        "guessTwo": "For {model} it made its best guess: {first} and {second}.",
+        "guessThree": "For {model} it made its best guess: {first}, {second} and {third}.",
+        "person": {
+          "one": "A person chose {n}.",
+          "other": "A person chose {n}."
+        },
+        "sentNone": "none of those are in the questions",
+        "sent": {
+          "one": "{n} of those is in the questions",
+          "other": "{n} of those are in the questions"
+        },
+        "sentYoursNone": "none of those are in your questions",
+        "sentYours": {
+          "one": "{n} of those is in your questions",
+          "other": "{n} of those are in your questions"
+        },
+        "notSent": {
+          "one": "{n} was booked without review",
+          "other": "{n} were booked without review"
+        },
+        "notSentYours": {
+          "one": "{n} was booked without asking you",
+          "other": "{n} were booked without asking you"
+        },
+        "below": {
+          "one": "{n} is below the review line but not in the questions",
+          "other": "{n} are below the review line but not in the questions"
+        },
+        "oneSent": "For 1 it made its best guess, which is in the questions.",
+        "oneSentYours": "For 1 it made its best guess, which is in your questions.",
+        "oneNotSent": "For 1 it made its best guess, which was booked without review.",
+        "oneNotSentYours": "For 1 it made its best guess, which was booked without asking you.",
+        "oneBelow": "For 1 it made its best guess, which is below the review line but not in the questions.",
+        "ruleBelow": {
+          "one": "{n} booking by a rule or a person is below the review line.",
+          "other": "{n} bookings by a rule or a person are below the review line."
+        },
+        "approx": {
+          "one": "{n} payment was matched on an approximate reference and not sent for review.",
+          "other": "{n} payments were matched on an approximate reference and not sent for review."
+        },
+        "approxAsked": {
+          "one": "{n} payment matched on an approximate reference is in the questions.",
+          "other": "{n} payments matched on an approximate reference are in the questions."
+        },
+        "approxNone": "No payments were matched on an approximate reference.",
+        "matchBelow": {
+          "one": "{n} payment match is below the review line.",
+          "other": "{n} payment matches are below the review line."
+        }
+      },
+      "owed": {
+        "none": "Nothing is open.",
+        "plain": "{amount}.",
+        "net": "{amount}, after credit notes and overpayments.",
+        "gross": "Open invoices: {amount}."
+      },
+      "owe": {
+        "none": "Nothing is open."
+      },
+      "overview": {
+        "arrived": "{invoices} invoices, credit notes included, and {bank} bank transactions. Of the invoice rows, {rejected}.",
+        "questions": {
+          "one": "{answered} of {total} answered.",
+          "other": "{answered} of {total} answered."
+        }
+      },
+      "left": {
+        "open": {
+          "one": "{open} question open, {answered} answered.",
+          "other": "{open} questions open, {answered} answered."
+        },
+        "done": "All questions are answered.",
+        "none": "There are no questions."
+      }
+    }
   },
   "s2": {
     "filters": "Filter the questions",
@@ -184,6 +417,7 @@
       "one": "{count} stayed open.",
       "other": "{count} stayed open."
     },
+    "bulkUndoFailed": "The bulk action was not undone.",
     "bulkFailed": "The suggestions were not accepted. Nothing was saved.",
     "selectEligible": {
       "one": "Select the {count} that can be accepted",
@@ -516,6 +750,13 @@
       "openCredit": "Open credit"
     },
     "overdueNote": "Overdue is not checked here: the data has no single reference date. Invoices the engine marks overdue show as open.",
+    "steps": {
+      "label": "How the {currency} balance is made up",
+      "invoices": "Open invoices",
+      "credits": "Less open credit notes",
+      "overpaid": "Less overpayments",
+      "balance": "Balance"
+    },
     "subtotal": "Total {currency}",
     "partnerBalance": "Balance {currency}",
     "showAll": "Show all {count}",
@@ -528,7 +769,7 @@
   },
   "acc": {
     "title": "Account balances",
-    "hint": "From every posting line, read-only. Balance is debit minus credit; no months.",
+    "hint": "From every invoice posting line, read-only. Payments and opening balances are not included. Balance is debit minus credit; no months.",
     "col": {
       "account": "Account",
       "name": "Name",
@@ -545,8 +786,6 @@
       "unknown": "Not in the chart of accounts"
     },
     "subtotal": "Total {type}",
-    "total": "All accounts",
-    "ownerTitle": "Account totals by type",
-    "ownerHint": "Totals from every posting line, in {currency}."
+    "total": "All accounts"
   }
 }

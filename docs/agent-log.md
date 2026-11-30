@@ -348,3 +348,50 @@ What they got wrong: _(Otobong to fill in)_
 - **What was wrong, and how it was caught:** one run in between had 1 failure of 333. The orchestrator did not keep the name of the failing test, so the cause is not known; the next run passed with no code change. It may be the interaction timeout seen earlier on a busy machine, but that is not confirmed.
 - **What Otobong changed or overrode:** asked for the co-author line to be removed, which rewrites the branch commits.
 - **Transcript:** not exported.
+
+## 2026-11-30, First run on the full data (Otobong, with the orchestrator)
+
+- **Task and agent:** Otobong ran the app on the full data and compared the arrival screen with the findings.
+- **What was wrong, and how it was caught:** Otobong saw that receivables did not match the two figures the orchestrator had told them to expect. The app was right and the expectation was wrong: 5,777,498.69 adds open credit notes to what customers owe, because credit notes carry their open amount as a positive number. The same wrong figure was in the design rationale and the findings checklist; both are corrected. The app takes off credit notes and overpayments and does not show the steps, so the screen cannot be reconciled with the engine's figure without help.
+- **What Otobong changed or overrode:** found the mismatch.
+- **Transcript:** not exported.
+
+## 2026-11-30, Summary and Details tabs (sub-agent, Opus)
+
+- **Task and agent:** build the Summary and Details tabs on the arrival screen, new sidebar words, two display fixes, from Otobong's request for a plain summary as a tab. Opus 5.5, high effort, separate worktree. The usual separate test agent was skipped because the weekly usage was at 95 %; the orchestrator reviewed the tests.
+- **What came back:** 376 of 376 tests, typecheck and build clean. Existing assertions changed: two sidebar words; the advisor negative test widened; eight tests open the Details tab first.
+- **What was wrong, and how it was caught:** the agent's first test run failed on its own arrow-key test (timing), which it fixed. The agent flagged, and the orchestrator fixed, two wordings: the invoice total did not say credit notes are included, and "Of those 7, 5" read as a decimal. The orchestrator also found that "rows" did not say invoice rows. Not checked: full data, second customer by eye, screen reader.
+- **What Otobong changed or overrode:** asked for the summary first, then for a tab in place of the orchestrator's on-page table.
+- **Transcript:** not exported.
+
+## 2026-11-30, Start page and a full journey on the sample (orchestrator)
+
+- **Task and agent:** Otobong asked the orchestrator to take over steps for speed. The orchestrator built the approved start page itself (no sub-agent, no separate test agent: weekly usage at 95 %) and ran the journey on the sample in the browser: answer, undo, bulk accept, hand over, advisor, sign off, managing director.
+- **What came back:** 380 of 380 tests, typecheck clean. The start page replaces the sign-in screen, so its radio, table and Continue assertions became assertions on the new list; one new config field, `purpose`, per role.
+- **What was wrong, and how it was caught:** a bulk accept could not be undone from the screen. The server supported it and the rationale said "every bulk action can be undone as one step", but no button called it. Earlier checks and tests missed it; the journey run caught it. Failing test first, then fixed. Also found, not changed: the managing director page says names are not shown, but its list shows partner names (config `partnerName: show`); and it says "every load finished" although one load failed and its retry finished. The rest of the full-data run (questions, hand-over, other roles) is still not done.
+- **What Otobong changed or overrode:** approved the small start page.
+- **Transcript:** not exported.
+
+## 2026-11-30, Names hidden from the managing director, receivables steps (orchestrator)
+
+- **Task and agent:** build Otobong's four answers. Orchestrator, no sub-agents, no separate test agent (usage).
+- **What came back:** 383 of 383 tests, typecheck clean. Two tests that asserted partner names reach the managing director now assert they do not (Otobong's decision); three texts updated.
+- **What was wrong, and how it was caught:** hiding the name fields was not enough. A new test that searches every file the managing director can fetch found partner names inside 11 question titles; the server now replaces known partner names in all text with the partner id. Names spelled differently from the partner list are not caught, and the names stay if the partner file is missing. "Every load finished" was not true after a failed load; it now says all data is loaded. Not checked on the full data.
+- **What Otobong changed or overrode:** chose to hide the names.
+- **Transcript:** not exported.
+
+## 2026-11-30, Plain words for who chose the account (orchestrator)
+
+- **Task and agent:** Otobong asked what "bookings follow a fixed rule" and "model" mean; the orchestrator proposed plain words and Otobong said to change it. No sub-agents.
+- **What came back:** 384 of 384 tests, typecheck clean. The summary speaks of set rules and best guesses, "without asking you" for the finance lead and "without review" for other roles. "Model" stays where the exact source is shown.
+- **What was wrong, and how it was caught:** Otobong could not read the line, so neither could a finance lead. The orchestrator also called it an AI model; the data only says model.
+- **What Otobong changed or overrode:** the wording.
+- **Transcript:** not exported.
+
+## 2026-11-30, Managing director figures (orchestrator)
+
+- **Task and agent:** Otobong looked at the managing director page on the full data and said it could be better. Built by the orchestrator, no sub-agents, no separate test agent (usage).
+- **What came back:** 389 of 389 tests, typecheck clean; checked in the browser on the sample at 1440 and 375.
+- **What was wrong, and how it was caught:** the account totals the agents had built for the managing director were misleading (invoice postings only; assets of paid invoices still counted, revenue shown negative), and the label the orchestrator had added to receivables hours earlier was clumsy. Otobong caught the page; the orchestrator found the cause. Tests that asserted the old list and the totals now assert the new table and that the totals are gone.
+- **What Otobong changed or overrode:** asked for a better page and approved the table.
+- **Transcript:** not exported.

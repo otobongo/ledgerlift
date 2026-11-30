@@ -52,7 +52,7 @@ export function AppSidebar() {
     if (s === "arrived") return t(`status.${stages.arrived.status === "loaded" ? "loaded" : stages.arrived.status === "running" ? "running" : "attention"}`);
     if (s === "handover") return t(`status.${stages.handover.state}`);
     if (s === "signOff") return t(stages.handover.state === "signed" ? "status.signed" : stages.handover.state === "handedOver" || stages.handover.state === "opened" ? "status.signReady" : "status.signLocked");
-    // The advisor's own state, not the finance lead's "Can hand over".
+    // The advisor's own state, not the finance lead's.
     if (s === "advisor") return t(`status.advisor.${stages.handover.state}`);
     return null;
   };

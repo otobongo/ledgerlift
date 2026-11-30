@@ -30,8 +30,8 @@ describe("second customer", () => {
     expect(document.title).toBe("Partner overview · Brandt & Voss Architekten PartG");
     const needs = screen.getByRole("heading", { level: 2, name: /What needs a partner: questions above EUR 5\.000,00/ });
     expect(needs).toBeInTheDocument();
-    const details = within(screen.getByRole("heading", { level: 2, name: "Details" }).closest("section")!);
-    expect(details.getByText("Receivables")).toBeInTheDocument();
+    const details = within(screen.getByRole("heading", { level: 2, name: "The migration in figures" }).closest("section")!);
+    expect(details.getByText("What do customers owe you?")).toBeInTheDocument();
     expect(screen.getByText(/Handed over .* Not opened yet\./)).toBeInTheDocument();
     expect(screen.getByText("External accountant")).toBeInTheDocument();
     expect(document.body.textContent).toMatch(/EUR [\d.]+,\d{2}/);

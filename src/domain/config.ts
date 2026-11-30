@@ -29,6 +29,8 @@ export type Capability =
 
 export interface RoleConfig {
   label: string;
+  /** One sentence for the start page. */
+  purpose?: string;
   landing: Screen;
   screens: Screen[];
   capabilities: Capability[];

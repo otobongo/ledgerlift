@@ -1,4 +1,4 @@
-import { maskValue, redactForRole, showField } from "./visibility";
+import { dropPartnerNames, maskValue, redactForRole, showField } from "./visibility";
 import type { BankTransaction, Invoice, Partner } from "./types";
 import { fixtures, testConfig } from "../../tests/fixtures";
 
@@ -39,15 +39,15 @@ describe("server-side redaction by role (same shape)", () => {
     expect(t!.counterparty_name).toBe(tx.counterparty_name);
   });
 
-  it("managing director: personal fields absent, business names kept", () => {
+  it("managing director: personal fields and partner names absent", () => {
     const [r] = redactForRole(config, "owner", "partners", [p]) as Partner[];
     for (const f of ["contact_person", "email", "iban", "vat_id"]) expect(r).not.toHaveProperty(f);
-    expect(r!.name).toBe(p.name);
+    expect(r).not.toHaveProperty("name");
     expect(r!._masked).toBeUndefined();
     const [t] = redactForRole(config, "owner", "bankTransactions", data.bankTransactions.slice(0, 1)) as BankTransaction[];
     expect(t).not.toHaveProperty("counterparty_iban");
     const [i] = redactForRole(config, "owner", "invoices", data.invoices.slice(0, 1)) as Invoice[];
-    expect(i!.partner_name).toBe(data.invoices[0]!.partner_name);
+    expect(i).not.toHaveProperty("partner_name");
   });
 
   it("an unknown role gets every personal field dropped; other endpoints pass through", () => {
@@ -60,5 +60,18 @@ describe("server-side redaction by role (same shape)", () => {
   it("never changes the input", () => {
     redactForRole(config, "owner", "partners", data.partners);
     expect(data.partners[0]!.iban).toBe(p.iban);
+  });
+});
+
+describe("partner names inside free text", () => {
+  const partners = [{ id: "K1", name: "Nord" }, { id: "K2", name: "Nord (Ost) GmbH" }, { id: "K3", name: "" }, { id: "K4" }];
+  it("replaces each known name by the id for a role that may not see names: longest first, any case, whole words only", () => {
+    const v = { a: "Refund to NORD (ost) GmbH", b: ["Nord paid", "Nordwind paid"], c: 5, d: null };
+    expect(dropPartnerNames(config, "owner", partners, v)).toEqual({ a: "Refund to K2", b: ["K1 paid", "Nordwind paid"], c: 5, d: null });
+    expect(v.a).toBe("Refund to NORD (ost) GmbH");
+  });
+  it("leaves the text alone for a role that sees names, and when no names are known", () => {
+    expect(dropPartnerNames(config, "finance_lead", partners, "Nord paid")).toBe("Nord paid");
+    expect(dropPartnerNames(config, "owner", [], "Nord paid")).toBe("Nord paid");
   });
 });

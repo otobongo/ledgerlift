@@ -9,7 +9,7 @@ import { Ajv, type ValidateFunction } from "ajv";
 import { applyCommand, type Command, type CommandError } from "../src/domain/answers.ts";
 import type { CustomerConfig } from "../src/domain/config.ts";
 import { can, roleOf } from "../src/domain/config.ts";
-import { REVEAL_KINDS, redactForRole } from "../src/domain/visibility.ts";
+import { REVEAL_KINDS, dropPartnerNames, redactForRole } from "../src/domain/visibility.ts";
 import { indexData } from "../src/domain/indexes.ts";
 import { journalCsv } from "../src/domain/journalCsv.ts";
 import { DATA_FILES, type DataFileKey, type EngineData } from "../src/domain/types.ts";
@@ -254,7 +254,9 @@ export function createApi(opts: ApiOptions) {
         const who = demoUser(req);
         const value = readData(key);
         if (value === null) return send(res, 404, { error: "data_file_missing", file: DATA_FILES[key] }), true;
-        return send(res, 200, redactForRole(config, who.roleId, key, value)), true;
+        const partners = readData("partners");
+        const named = Array.isArray(partners) ? (partners as { id: string; name?: string }[]) : [];
+        return send(res, 200, dropPartnerNames(config, who.roleId, named, redactForRole(config, who.roleId, key, value))), true;
       }
       if (p === "/api/export/journal.csv") {
         const user = url.searchParams.get("user") ?? "";
