@@ -70,7 +70,8 @@ export function Shell() {
   const t = useWords();
   const user = useCurrentUser();
   const location = useLocation();
-  const withSidebar = !!user && navScreens(user.role.screens).length > 1;
+  // The start page stands alone: its rows are the way in, also for someone who comes back to it.
+  const withSidebar = location.pathname !== pathFor("signIn") && !!user && navScreens(user.role.screens).length > 1;
 
   return (
     <TooltipProvider>

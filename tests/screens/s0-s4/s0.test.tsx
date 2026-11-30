@@ -56,6 +56,15 @@ describe("S0 sign in", () => {
     expect(screen.queryByText("See whether the move worked and what needs you.")).not.toBeInTheDocument();
   });
 
+  it.each([["finance-lead"], ["tax-advisor"]])("stands alone when %s comes back to it: no sidebar, which returns after entering", async (user) => {
+    setup({ user });
+    renderAt("/");
+    const row = await screen.findByRole("button", { name: /Finance Lead \(sample\).*Opens What arrived/ });
+    expect(screen.queryByRole("navigation", { name: "Pages" })).not.toBeInTheDocument();
+    await userEvent.click(row);
+    expect(await screen.findByRole("navigation", { name: "Pages" })).toBeInTheDocument();
+  });
+
   it("says so when the config has no users", async () => {
     setup({ config: (c) => void (c.users = []) });
     renderAt("/");

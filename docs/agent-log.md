@@ -395,3 +395,8 @@ What they got wrong: _(Otobong to fill in)_
 - **What was wrong, and how it was caught:** the account totals the agents had built for the managing director were misleading (invoice postings only; assets of paid invoices still counted, revenue shown negative), and the label the orchestrator had added to receivables hours earlier was clumsy. Otobong caught the page; the orchestrator found the cause. Tests that asserted the old list and the totals now assert the new table and that the totals are gone.
 - **What Otobong changed or overrode:** asked for a better page and approved the table.
 - **Transcript:** not exported.
+
+## 2026-11-30, Sidebar on the start page (orchestrator)
+
+- **What was wrong, and how it was caught:** the finance lead's sidebar stayed on the new start page after going back to it. The orchestrator had only looked at the page signed out; Otobong caught it. Failing test first, then fixed.
+- **Transcript:** not exported.
