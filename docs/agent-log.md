@@ -4,7 +4,11 @@
 
 Round 1 personas (finance lead, tax advisor, managing director, product manager) created from the brief and data README only, before any data was read.
 
-What they got wrong: _(Otobong to fill in)_
+What they got wrong, from the records (drafted by the orchestrator; Otobong has not added to it):
+- They asked for things the data does not hold. In the wireframe review, 2 of the finance lead's 21 items, 3 of the tax advisor's 21 and 3 of the managing director's 13 were not in the data (`docs/wireframe-review.md`), among them filed VAT returns, opening balances and original documents.
+- The product manager wrote that the front end starts against `engine-output/`. That broke the data rule and carries a dated correction in its file.
+- The managing director is called "owner" in the data, which no file could know before the data was read. Role names became config.
+- Invented names and the tax advisor's tax-law references were never checked; the project rules keep them out of the deliverables.
 
 ## 2026-11-27, Project structure set-up
 
@@ -399,4 +403,11 @@ What they got wrong: _(Otobong to fill in)_
 ## 2026-11-30, Sidebar on the start page (orchestrator)
 
 - **What was wrong, and how it was caught:** the finance lead's sidebar stayed on the new start page after going back to it. The orchestrator had only looked at the page signed out; Otobong caught it. Failing test first, then fixed.
+- **Transcript:** not exported.
+
+## 2026-11-30, Documents finished (orchestrator)
+
+- **Task and agent:** Otobong, exhausted, asked the orchestrator to finish. It cut the customer document from 1,575 to 843 words, removed the quote placeholders (no quotes were invented), closed the remaining placeholders in the rationale, updated it for the night's changes, and made the README work for someone who downloads the repository. It also drafted speaking notes for the two videos, kept outside the repository.
+- **What was wrong, and how it was caught:** the placeholders asked for reasons Otobong had not given. The rationale now argues from the findings and the trade-offs and says so; `docs/decisions.md` keeps "not stated". Checked: every figure in the shortened customer document appears on the findings line its tag names.
+- **What Otobong changed or overrode:** asked the orchestrator to write text `CLAUDE.md` had reserved for Otobong.
 - **Transcript:** not exported.

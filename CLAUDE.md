@@ -97,15 +97,15 @@ Cut order if time runs short: MD view becomes one card, then bulk actions and gr
 (Otobong updates this.)
 
 - [x] Brief read, personas round 1
-- [ ] Data findings
-- [ ] Scrubbed fixtures
-- [ ] Customer document committed
-- [ ] Arrival screen
-- [ ] Decision queue
-- [ ] Provenance panel
-- [ ] Sign-off and hand-off
-- [ ] Role views
-- [ ] Config and second customer
-- [ ] Tests passing from clean checkout
-- [ ] Rationale, left out, measurement
+- [x] Data findings
+- [x] Scrubbed fixtures
+- [x] Customer document committed
+- [x] Arrival screen
+- [x] Decision queue
+- [x] Provenance panel
+- [x] Sign-off and hand-off
+- [x] Role views
+- [x] Config and second customer
+- [x] Tests passing from clean checkout
+- [x] Rationale, left out, measurement
 - [ ] Recording, video, one-pager
