@@ -16,7 +16,7 @@ const NUM = "text-right tabular-nums";
 export function Disclosure({ title, summary, defaultOpen, children, id, plain }: { title: string; summary?: ReactNode; defaultOpen?: boolean; children: ReactNode; id: string; plain?: boolean }) {
   return (
     <Collapsible defaultOpen={defaultOpen} className={`${plain ? "border-t pt-4" : "surface"} group/disclosure flex flex-col gap-3`}>
-      <CollapsibleTrigger className="-my-1 flex min-h-9 w-fit items-center gap-2 rounded-sm text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" aria-describedby={summary ? `${id}-summary` : undefined}>
+      <CollapsibleTrigger id={id} className="-my-1 flex min-h-9 w-fit items-center gap-2 rounded-sm text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" aria-describedby={summary ? `${id}-summary` : undefined}>
         <ChevronRight aria-hidden className="size-4 shrink-0 transition-transform group-data-[state=open]/disclosure:rotate-90" strokeWidth={1.75} />
         <span className={plain ? "text-base font-semibold" : "text-lg leading-[26px] font-semibold"}>{title}</span>
       </CollapsibleTrigger>
@@ -34,14 +34,16 @@ export function Disclosure({ title, summary, defaultOpen, children, id, plain }:
 
 function kindNote(row: KindRow, a: ArrivalSummary, t: ReturnType<typeof useWords>, f: ReturnType<typeof useFormat>): ReactNode {
   if (row.kind === "bankTransaction") {
-    return fill(t("s1.note.bank"), {
+    // Movements with a zero amount are neither money in nor money out; say so, so the rows still reach the total.
+    const zero = a.bank.loaded - [...a.bank.moneyIn, ...a.bank.moneyOut].reduce((s, c) => s + c.count, 0);
+    return <>{fill(t("s1.note.bank"), {
       matched: f.count(a.bank.matched),
       unmatched: (
         <Fig trace="total:bank-unmatched" label={t("s1.label.unmatched", { count: f.count(a.bank.unmatched) })}>
           {f.count(a.bank.unmatched)}
         </Fig>
       ),
-    });
+    })}{zero > 0 && ` ${t("s1.note.zero", { count: zero, n: f.count(zero) })}`}</>;
   }
   const parts: string[] = [];
   if (row.withTwoVersions) parts.push(t("s1.note.versions", { count: row.withTwoVersions, n: f.count(row.withTwoVersions) }));
@@ -52,20 +54,22 @@ function kindNote(row: KindRow, a: ArrivalSummary, t: ReturnType<typeof useWords
 export function WhatCameIn({ a, children }: { a: ArrivalSummary; children?: ReactNode }) {
   const t = useWords();
   const f = useFormat();
-  // One row per kind and currency (ERP review 1.4): the kind, its count and its note only on the first row; the
-  // currency in its own column; bare amounts. Bank movements as money in and money out, never a net figure.
-  type Line = { key: string; row: KindRow; first: boolean; sub?: string; currency: string | null; amount: Money | null; trace: string | null };
+  // One row per kind and currency (ERP review 1.4): the kind, its total and its note only on the first row; each row's
+  // own count; the currency in its own column; bare amounts. Bank movements as money in and money out, never a net figure.
+  type Line = { key: string; row: KindRow; first: boolean; split: boolean; count: number; sub?: string; currency: string | null; amount: Money | null; trace: string | null };
   const lines: Line[] = [];
   for (const row of a.kinds) {
-    const parts: Omit<Line, "key" | "row" | "first">[] =
+    const parts: Omit<Line, "key" | "row" | "first" | "split">[] =
       row.kind === "bankTransaction"
         ? [
-            ...a.bank.moneyIn.map((c) => ({ sub: t("s1.col.moneyIn"), currency: c.currency, amount: c.amount, trace: null })),
-            ...a.bank.moneyOut.map((c) => ({ sub: t("s1.col.moneyOut"), currency: c.currency, amount: c.amount, trace: null })),
+            ...a.bank.moneyIn.map((c) => ({ count: c.count, sub: t("s1.col.moneyIn"), currency: c.currency, amount: c.amount, trace: null })),
+            ...a.bank.moneyOut.map((c) => ({ count: c.count, sub: t("s1.col.moneyOut"), currency: c.currency, amount: c.amount, trace: null })),
           ]
-        : row.byCurrency.map((c) => ({ currency: c.currency, amount: c.amount, trace: `total:kind:${row.kind}:${c.currency}` }));
-    if (!parts.length) parts.push({ currency: null, amount: null, trace: null });
-    parts.forEach((p, i) => lines.push({ key: `${row.kind}:${p.sub ?? ""}:${p.currency ?? ""}`, row, first: i === 0, ...p }));
+        : row.byCurrency.map((c) => ({ count: c.count, currency: c.currency, amount: c.amount, trace: `total:kind:${row.kind}:${c.currency}` }));
+    if (!parts.length) parts.push({ count: row.loaded, currency: null, amount: null, trace: null });
+    // The rows split the kind (or leave some out): the kind's total then has its own words in the note.
+    const split = parts.length > 1 || parts[0]!.count !== row.loaded;
+    parts.forEach((p, i) => lines.push({ key: `${row.kind}:${p.sub ?? ""}:${p.currency ?? ""}`, row, first: i === 0, split, ...p }));
   }
   return (
     <section aria-labelledby="s1-came-in" className="surface flex flex-col gap-4">
@@ -87,21 +91,31 @@ export function WhatCameIn({ a, children }: { a: ArrivalSummary; children?: Reac
             const single = row.amounts.length === 1 ? row.amounts[0]! : null;
             // One currency: that total. Several: the kind's records in every currency. Partners have no list to open.
             const countRef = single ? `total:kind:${row.kind}:${single.currency}` : row.hasAmount && row.amounts.length > 1 ? `total:kind:${row.kind}` : null;
+            const total = countRef ? (
+              <Fig trace={countRef} label={t("s1.label.count", { count: f.count(row.loaded), kind: label })}>
+                {f.count(row.loaded)}
+              </Fig>
+            ) : (
+              <span className="tabular-nums">{f.count(row.loaded)}</span>
+            );
             return (
               <TableRow key={l.key} data-kind={row.kind} className="align-top">
                 <TableCell data-label={t("s1.col.kind")} className="min-w-[14ch] whitespace-normal">
-                  {l.first && label}
-                  {l.sub && <span className={l.first ? "ml-1 text-muted-foreground" : "text-muted-foreground"}>{l.first ? `, ${l.sub.toLowerCase()}` : l.sub}</span>}
+                  {l.first && <span className="block">{label}</span>}
+                  {l.sub && <span className="block text-muted-foreground">{l.sub}</span>}
                 </TableCell>
                 <TableCell data-label={t("s1.col.loaded")} className={NUM}>
-                  {l.first &&
-                    (countRef ? (
-                      <Fig trace={countRef} label={t("s1.label.count", { count: f.count(row.loaded), kind: label })}>
-                        {f.count(row.loaded)}
+                  {l.split ? (
+                    l.trace ? (
+                      <Fig trace={l.trace} label={t("s1.label.countIn", { count: f.count(l.count), kind: label, currency: l.currency ?? "" })}>
+                        {f.count(l.count)}
                       </Fig>
                     ) : (
-                      <span className="tabular-nums">{f.count(row.loaded)}</span>
-                    ))}
+                      <span>{f.count(l.count)}</span>
+                    )
+                  ) : (
+                    total
+                  )}
                 </TableCell>
                 <TableCell data-label={t("s1.col.currency")}>{l.currency ?? ""}</TableCell>
                 <TableCell data-label={t("s1.col.amountLoaded")} className={NUM}>
@@ -117,7 +131,10 @@ export function WhatCameIn({ a, children }: { a: ArrivalSummary; children?: Reac
                     <span className="text-muted-foreground">{t("s1.noAmount")}</span>
                   )}
                 </TableCell>
-                <TableCell data-label={t("s1.col.note")} className="max-w-[44ch] min-w-[20ch] text-sm whitespace-normal text-muted-foreground">{l.first ? kindNote(row, a, t, f) : null}</TableCell>
+                <TableCell data-label={t("s1.col.note")} className="max-w-[44ch] min-w-[20ch] text-sm whitespace-normal text-muted-foreground">
+                  {l.first && l.split && <span className="block">{fill(t("s1.note.total"), { total })}</span>}
+                  {l.first ? kindNote(row, a, t, f) || null : null}
+                </TableCell>
               </TableRow>
             );
           })}
@@ -137,7 +154,7 @@ export function ExportRows({ a }: { a: ArrivalSummary }) {
   const f = useFormat();
   return (
     <section aria-labelledby="s1-rows" className="surface flex flex-col gap-2">
-      <SectionHeading id="s1-rows">{t("s1.rows.title")}</SectionHeading>
+      <SectionHeading id="s1-rows" focusable>{t("s1.rows.title")}</SectionHeading>
       <FactRows>
         <FactRow label={t("s1.rows.read")}>{f.count(a.rows.read)}</FactRow>
         <FactRow label={t("s1.rows.dups")}>
@@ -276,7 +293,7 @@ export function WhoDecided({ a }: { a: ArrivalSummary }) {
   const line = f.confidence(config.thresholds.reviewLine);
   return (
     <section aria-labelledby="s1-decided" className="surface flex flex-col gap-4">
-      <SectionHeading id="s1-decided">{t("s1.decided.title")}</SectionHeading>
+      <SectionHeading id="s1-decided" focusable>{t("s1.decided.title")}</SectionHeading>
       <Table className="stack-table">
         <TableHeader>
           <TableRow>
@@ -326,9 +343,10 @@ export function BalanceCheck({ a }: { a: ArrivalSummary }) {
   const diff = { currency: a.balance.debits.currency, minor: a.balance.debits.minor - a.balance.credits.minor };
   return (
     <section aria-labelledby="s1-balance" className="surface flex flex-col gap-2">
-      <SectionHeading id="s1-balance">{t("checks.booksBalance")}</SectionHeading>
+      <SectionHeading id="s1-balance" focusable>{t("checks.booksBalance")}</SectionHeading>
       <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
-        {fill(t("s1.balance.line"), {
+        {/* One flex item, so the gap never lands between a figure and its punctuation. */}
+        <span>{fill(t("s1.balance.line"), {
           debits: (
             <Fig trace="total:balance" label={t("s1.label.debits", { amount: f.money(a.balance.debits) })}>
               {f.money(a.balance.debits)}
@@ -339,7 +357,7 @@ export function BalanceCheck({ a }: { a: ArrivalSummary }) {
               {f.money(a.balance.credits)}
             </Fig>
           ),
-        })}
+        })}</span>
         {a.balance.balanced ? <StateWord tone="verified">{t("status.balanced")}</StateWord> : <StateWord tone="attention">{t("status.notBalanced")}</StateWord>}
       </p>
       {!a.balance.balanced && (

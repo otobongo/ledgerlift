@@ -55,7 +55,7 @@ describe("app shell", () => {
     const nav = screen.getByRole("navigation", { name: "Pages" });
     expect(within(nav).getByText("Questions")).toBeInTheDocument();
     expect(within(nav).getByText("30")).toBeInTheDocument();
-    expect(within(nav).getByText("Can hand over")).toBeInTheDocument();
+    expect(within(nav).getByText("Ready")).toBeInTheDocument();
     expect(within(nav).getByText("Loaded")).toBeInTheDocument();
   });
 

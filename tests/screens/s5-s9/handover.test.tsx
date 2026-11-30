@@ -92,7 +92,7 @@ describe("sign-off signposting", () => {
     await screen.findByRole("heading", { level: 1, name: "Hand over to the tax advisor" });
     const nav = screen.getAllByRole("link").filter((l) => l.closest('[data-slot="sidebar-menu-item"]'));
     expect(nav.at(-1)).toBe(signOffLink());
-    expect(signOffLink()).toHaveTextContent("Locked");
+    expect(signOffLink()).toHaveTextContent("After hand-over");
     expect(screen.queryByRole("link", { name: "Next: sign off the books" })).not.toBeInTheDocument();
   });
 
@@ -118,13 +118,14 @@ describe("sign-off signposting", () => {
     expect(screen.getByText("Available after hand-over")).toBeInTheDocument();
   });
 
-  it("gives the advisor's sidebar the advisor's own state, never Can hand over", async () => {
+  it("gives the advisor's sidebar the advisor's own state, never the finance lead's Ready", async () => {
     install({ events: [ev("handover", FL, "finance_lead", "2026-11-28T09:00:00.000Z")] });
     renderAt("/advisor", "tax-advisor");
     await screen.findByRole("heading", { level: 1, name: "Hand-over" });
     const link = screen.getAllByRole("link", { name: /^Hand-over/ })[0]!;
-    expect(link).not.toHaveTextContent("Can hand over");
+    expect(link).not.toHaveTextContent("Ready");
     expect(link).toHaveTextContent(/New, not opened|Opened/);
-    expect(document.body.textContent).not.toContain("Can hand over");
+    expect(screen.getByRole("navigation", { name: "Pages" })).not.toHaveTextContent("Ready");
+    expect(document.body.textContent).not.toMatch(/\bReady\b/);
   });
 });

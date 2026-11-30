@@ -120,6 +120,7 @@ describe("S1 account balances and S2 partner filter", () => {
   it("account balances sit one click down for the finance lead, grouped by type with a total", async () => {
     setup({ user: "finance-lead" });
     renderAt("/arrived");
+    await userEvent.click(await screen.findByRole("tab", { name: "Details" }));
     await userEvent.click(await screen.findByRole("button", { name: "Account balances" }));
     expect(screen.getByText("Assets")).toBeInTheDocument();
     expect(screen.getByText("Total Assets")).toBeInTheDocument();
