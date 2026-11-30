@@ -17,11 +17,19 @@ Open the address it prints, normally http://127.0.0.1:5173. Pick a person on the
 
 It starts on a scrubbed sample (35 invoices, 30 questions). No customer data is in this repository.
 
-**With the full data**, point `DATA_DIR` at your own `engine-output/` folder:
+**With the full data** (your `engine-output/` folder). No file needs editing:
+
+1. Stop the app (Ctrl+C) and delete the `.local/` folder if there is one, so answers given on the sample don't mix in.
+2. Start it with the path to your folder, the one that holds `summary.json` and the other five files:
 
 ```
-DATA_DIR=/path/to/engine-output npm start
+DATA_DIR="/Users/you/engine-output" npm start
 ```
+
+On Windows (PowerShell, not tested): `$env:DATA_DIR="C:\Users\you\engine-output"; npm start`
+
+It prints `Data: ... (DATA_DIR)`, so you can see which folder is in use. It also warns that answers go to the
+local file: that is fine for trying it out. To go back to the sample, stop it, delete `.local/` and run `npm start`.
 
 **The second customer**, same code and different settings:
 
@@ -63,19 +71,13 @@ example with `CUSTOMER=brandt-voss npm start`. Every user-facing word lives in
 | `CUSTOMER=<id>` | Picks `customers/<id>/config.json`. The config is checked against `customers/config.schema.json` at start-up; an invalid one stops start-up and names the field. |
 | `DATA_DIR=<folder>` | Reads the six engine files (`summary.json`, `invoices.json`, `bank_transactions.json`, `decisions.json`, `partners.json`, `accounts.json`) from this folder instead of the config's `data.path`. |
 
-**Full data:** the repository holds no customer data, only the scrubbed sample in `fixtures/`. To run against the full
-set, point `DATA_DIR` at your own `engine-output/` folder, outside this repository:
-`CUSTOMER=nordlicht DATA_DIR=/path/to/engine-output npm start`.
-
-Answers are saved by the local server to the file in the config's `answers.path` (default
+Optional, only to keep answers on full data apart for good: answers are saved by the local server to the file in the config's `answers.path` (default
 `.local/answers-<customer>.json`, not committed). `{dataDir}` in that path is replaced by the data folder in
 use, so answers for real data can live beside the data: `"answers": { "path": "{dataDir}/../answers-<customer>.json" }`.
 Start-up warns when `DATA_DIR` is set but answers would still go to the local sample file.
 
 The server redacts the data by the demo user's role (header `X-Demo-User`, resolved from config): masked
 fields arrive masked, hidden fields are left out, and revealing one value is recorded in the answers file.
-
-On Windows (PowerShell, not tested) set options first: `$env:CUSTOMER="brandt-voss"; npm start`.
 
 `npm run serve` builds first and serves on http://127.0.0.1:4173 (faster first load). `npm run typecheck` checks the types.
 The server listens on 127.0.0.1 only and makes no calls outside this machine. If port 5173 is taken, the next free one is used.
