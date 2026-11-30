@@ -31,7 +31,7 @@ describe("second customer", () => {
     const needs = screen.getByRole("heading", { level: 2, name: /What needs a partner: questions above EUR 5\.000,00/ });
     expect(needs).toBeInTheDocument();
     const details = within(screen.getByRole("heading", { level: 2, name: "Details" }).closest("section")!);
-    expect(details.getByText("Receivables")).toBeInTheDocument();
+    expect(details.getByText("Receivables, before credit notes and overpayments")).toBeInTheDocument();
     expect(screen.getByText(/Handed over .* Not opened yet\./)).toBeInTheDocument();
     expect(screen.getByText("External accountant")).toBeInTheDocument();
     expect(document.body.textContent).toMatch(/EUR [\d.]+,\d{2}/);

@@ -268,6 +268,12 @@ Project rules (data access, numbers, git, no external calls, config not code, sc
 - **Why:** not stated, beyond being out of time.
 - **Rejected:** the alternatives above.
 
+### 2026-11-30: Arrival summary, start page, names and receivables
+- **Decision:** a Summary tab and a Details tab on the arrival screen; sidebar words "Ready" and "After hand-over"; the small start page in place of the sign-in screen; partner names hidden from the managing director; the steps from open invoices to the balance shown under Receivables; frontend review items 5 to 10 stay out; no phone layout for the signed books and the advisor's tables, because they are desk work.
+- **Options considered:** summary on the page, as tabs, or not before hand-in; sidebar words kept; start page kept; names shown with the note corrected; receivables left as they were; items 5 to 10 removed from the list; "no time" as the phone reason.
+- **Why:** the summary gives a brief view before a lot of data and communicates trust. Other reasons not stated.
+- **Rejected:** the alternatives above.
+
 ## Open
 
 - Which invoice version counts when the booked one is not the latest (O10; the source panel shows both without a verdict)

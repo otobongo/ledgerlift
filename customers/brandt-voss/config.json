@@ -73,12 +73,12 @@
       ],
       "defaultDepth": "plain",
       "fields": {
-        "partnerName": "show",
+        "partnerName": "hide",
         "contactPerson": "mask",
         "email": "mask",
         "iban": "mask",
         "vatId": "show",
-        "counterpartyName": "show"
+        "counterpartyName": "hide"
       }
     },
     "external_accountant": {

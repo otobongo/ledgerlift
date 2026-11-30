@@ -43,7 +43,7 @@
       "screens": ["overview", "signed"],
       "capabilities": ["seeTrace"],
       "defaultDepth": "plain",
-      "fields": { "partnerName": "show", "contactPerson": "hide", "email": "hide", "iban": "hide", "vatId": "hide", "counterpartyName": "show" }
+      "fields": { "partnerName": "hide", "contactPerson": "hide", "email": "hide", "iban": "hide", "vatId": "hide", "counterpartyName": "hide" }
     }
   },
   "thresholds": {

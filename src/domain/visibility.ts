@@ -81,5 +81,25 @@ export function redactForRole<T>(config: Pick<CustomerConfig, "roles">, roleId: 
   }) as T;
 }
 
+/**
+ * For a role that may not see partner names: the engine writes them into free text too (question titles, references),
+ * so every string of the response has each known name replaced by the partner's id. Longest names first, any case.
+ */
+export function dropPartnerNames<T>(config: Pick<CustomerConfig, "roles">, roleId: string, partners: { id: string; name?: string | null }[], value: T): T {
+  if (fieldAccess(config, roleId, "partnerName") === "show") return value;
+  const ids = new Map<string, string>();
+  for (const p of partners) if (p.name && p.name.trim().length > 2) ids.set(p.name.trim().toLowerCase(), p.id);
+  if (!ids.size) return value;
+  const escaped = [...ids.keys()].sort((a, b) => b.length - a.length).map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const re = new RegExp(`(?<![\\p{L}\\p{N}])(?:${escaped.join("|")})(?![\\p{L}\\p{N}])`, "giu");
+  const walk = (v: unknown): unknown => {
+    if (typeof v === "string") return v.replace(re, (m) => ids.get(m.toLowerCase()) ?? m);
+    if (Array.isArray(v)) return v.map(walk);
+    if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)]));
+    return v;
+  };
+  return walk(value) as T;
+}
+
 /** Endpoint key for a record kind that can be revealed. */
 export const REVEAL_KINDS = { partner: "partners", transaction: "bankTransactions" } as const satisfies Record<string, DataFileKey>;

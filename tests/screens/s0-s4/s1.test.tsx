@@ -118,6 +118,11 @@ describe("S1 What arrived", () => {
     expect(screen.getByRole("button", { name: /Payables: you owe suppliers/ })).toBeInTheDocument();
     // The net balance per currency sits in view without opening anything.
     for (const m of pos.receivables.totals) expect(screen.getAllByText(money(m)).length).toBeGreaterThan(0);
+    // The way from the open invoices to the balance, per currency where something comes off; nothing comes off payables.
+    const eur = pos.receivables.steps.find((x) => x.currency === "EUR")!;
+    const steps = screen.getByLabelText("How the EUR balance is made up");
+    for (const m of [eur.invoices, eur.credits, eur.overpaid, eur.balance]) expect(within(steps).getByText(money(m))).toBeInTheDocument();
+    expect(screen.getAllByLabelText(/^How the EUR balance is made up$/)).toHaveLength(1);
     await userEvent.click(trigger);
     const first = pos.receivables.partners[0]!;
     expect(screen.getAllByRole("button", { name: `Open source of Balance ${first.currency}` }).length).toBeGreaterThan(0);

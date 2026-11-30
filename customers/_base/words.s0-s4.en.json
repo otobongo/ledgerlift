@@ -716,6 +716,13 @@
       "openCredit": "Open credit"
     },
     "overdueNote": "Overdue is not checked here: the data has no single reference date. Invoices the engine marks overdue show as open.",
+    "steps": {
+      "label": "How the {currency} balance is made up",
+      "invoices": "Open invoices",
+      "credits": "Less open credit notes",
+      "overpaid": "Less overpayments",
+      "balance": "Balance"
+    },
     "subtotal": "Total {currency}",
     "partnerBalance": "Balance {currency}",
     "showAll": "Show all {count}",

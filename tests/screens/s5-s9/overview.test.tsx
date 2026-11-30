@@ -33,7 +33,7 @@ describe("S9 managing director overview", () => {
       expect(needs.queryByRole("button", { name: /\bD\d{4}\b/ })).not.toBeInTheDocument();
     }
     const details = within(screen.getByRole("heading", { level: 2, name: "Details" }).closest("section")!);
-    expect(details.getByText("Receivables")).toBeInTheDocument();
+    expect(details.getByText("Receivables, before credit notes and overpayments")).toBeInTheDocument();
     expect(details.getByText("Bank matched").nextElementSibling?.textContent).toBe("27 of 37 transactions, 10 not matched");
     expect(details.getByRole("button", { name: "Open source of Books balance" })).toHaveTextContent("Balanced");
   });
@@ -42,7 +42,7 @@ describe("S9 managing director overview", () => {
     install({ events: [handed, opened] });
     renderAt("/overview", OWNER);
     await screen.findByRole("heading", { level: 1, name: "Overview" });
-    expect(screen.getByRole("status")).toHaveTextContent("Not yet: the books balance and every load finished, but questions are still open.");
+    expect(screen.getByRole("status")).toHaveTextContent("Not yet: the books balance and all data is loaded, but questions are still open.");
     const details = within(screen.getByRole("heading", { level: 2, name: "Details" }).closest("section")!);
     expect(details.getByText("Everything loaded.")).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/\b\d+ of \d+ loads\b/);
@@ -71,7 +71,7 @@ describe("S9 managing director overview", () => {
     renderAt("/overview", OWNER);
     await screen.findByRole("heading", { level: 1, name: "Overview" });
     const text = document.body.textContent ?? "";
-    for (const p of h.data.partners) for (const v of [p.email, p.iban, p.vat_id, p.contact_person]) if (v) expect(text).not.toContain(v);
+    for (const p of h.data.partners) for (const v of [p.email, p.iban, p.vat_id, p.contact_person, p.name]) if (v) expect(text).not.toContain(v);
     expect(text).not.toMatch(/load failed/i);
   });
 

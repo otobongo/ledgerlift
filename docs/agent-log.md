@@ -371,3 +371,11 @@ What they got wrong: _(Otobong to fill in)_
 - **What was wrong, and how it was caught:** a bulk accept could not be undone from the screen. The server supported it and the rationale said "every bulk action can be undone as one step", but no button called it. Earlier checks and tests missed it; the journey run caught it. Failing test first, then fixed. Also found, not changed: the managing director page says names are not shown, but its list shows partner names (config `partnerName: show`); and it says "every load finished" although one load failed and its retry finished. The rest of the full-data run (questions, hand-over, other roles) is still not done.
 - **What Otobong changed or overrode:** approved the small start page.
 - **Transcript:** not exported.
+
+## 2026-11-30, Names hidden from the managing director, receivables steps (orchestrator)
+
+- **Task and agent:** build Otobong's four answers. Orchestrator, no sub-agents, no separate test agent (usage).
+- **What came back:** 383 of 383 tests, typecheck clean. Two tests that asserted partner names reach the managing director now assert they do not (Otobong's decision); three texts updated.
+- **What was wrong, and how it was caught:** hiding the name fields was not enough. A new test that searches every file the managing director can fetch found partner names inside 11 question titles; the server now replaces known partner names in all text with the partner id. Names spelled differently from the partner list are not caught, and the names stay if the partner file is missing. "Every load finished" was not true after a failed load; it now says all data is loaded. Not checked on the full data.
+- **What Otobong changed or overrode:** chose to hide the names.
+- **Transcript:** not exported.
