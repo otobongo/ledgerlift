@@ -1,8 +1,9 @@
 import { fixtures, testConfig } from "../../tests/fixtures";
 import { arrivalSummary, type ArrivalSummary, type DecidedByRow, type LoadRow } from "./arrival";
 import { hasWord, word } from "./config";
-import { migrationSummary, type SummaryPhrase, type SummaryRowId, type SummarySlot } from "./migrationSummary";
+import { migrationSummary, overviewSummary, type SummaryPhrase, type SummaryRowId, type SummarySlot } from "./migrationSummary";
 import { formatMoney, money } from "./money";
+import { openItemPositions } from "./positions";
 import type { QueueProgress } from "./queue";
 
 const words = testConfig().words;
@@ -11,7 +12,7 @@ const progress = (open: number, answered: number): QueueProgress => ({ total: op
 /** The sentence as a reader gets it. Fails on a missing word or an unfilled slot. */
 function text(p: SummaryPhrase): string {
   expect(hasWord(words, `s1.sum.${p.key}`)).toBe(true);
-  const slot = (s: SummarySlot): string => (s.type === "phrase" ? text(s.phrase) : s.type === "money" ? formatMoney(s.value, "en-GB") : String(s.value));
+  const slot = (s: SummarySlot): string => (s.type === "phrase" ? text(s.phrase) : s.type === "money" ? formatMoney(s.value, "en-GB") : s.type === "moneys" ? s.list.map((m) => formatMoney(m, "en-GB")).join(" and ") : String(s.value));
   return word(words, `s1.sum.${p.key}`, p.count === undefined ? {} : { count: p.count }).replace(/\{(\w+)\}/g, (_, n: string) => {
     expect(p.slots[n]).toBeDefined();
     return slot(p.slots[n]!);
@@ -24,8 +25,8 @@ function row(id: SummaryRowId, edit: (a: ArrivalSummary) => void = () => {}, p: 
   const a = base();
   edit(a);
   const r = migrationSummary(a, p).find((x) => x.id === id)!;
-  expect(hasWord(words, r.status)).toBe(true);
-  return { text: r.answer.map(text).join(" "), tone: r.tone, status: word(words, r.status), section: r.section, answer: r.answer };
+  expect(hasWord(words, r.status!)).toBe(true);
+  return { text: r.answer.map(text).join(" "), tone: r.tone, status: word(words, r.status!), section: r.section, answer: r.answer };
 }
 
 describe("migration summary rows", () => {
@@ -199,5 +200,48 @@ describe("what is left", () => {
     expect(row("left", undefined, progress(1, 0)).text).toBe("1 question open, 0 answered.");
     expect(row("left", undefined, progress(0, 5))).toMatchObject({ text: "All questions are answered.", tone: "verified" });
     expect(row("left", undefined, progress(0, 0))).toMatchObject({ text: "There are no questions.", tone: "verified" });
+  });
+});
+
+describe("overview rows", () => {
+  const rows = (edit: (a: ArrivalSummary) => void = () => {}, p = progress(30, 0), data = fixtures()) => {
+    const a = base();
+    edit(a);
+    return Object.fromEntries(overviewSummary(a, openItemPositions(data, ["EUR", "USD"]), p).map((r) => [r.id, { text: r.answer.map(text).join(" "), tone: r.tone, status: r.status && word(words, r.status), section: r.section }]));
+  };
+
+  it("lists six questions, each with its word, and links to no section of another screen", () => {
+    expect(Object.keys(rows())).toEqual(["arrived", "balance", "owed", "owe", "payments", "questions"]);
+    for (const [id, r] of Object.entries(rows())) {
+      expect(hasWord(words, `s1.sum.q.${id}`)).toBe(true);
+      expect(r.section).toBeNull();
+    }
+  });
+
+  it("does not tell a failed load that was redone, and does tell one that was not", () => {
+    expect(rows().arrived).toMatchObject({ tone: "verified", status: "Adds up" });
+    expect(rows().arrived!.text).not.toMatch(/failed/);
+    const bad = rows((a) => void (a.loads = a.loads.filter((l) => !l.retryOf))).arrived!;
+    expect(bad).toMatchObject({ tone: "failed", status: "Failed" });
+    expect(bad.text).toMatch(/failed/);
+    expect(rows((a) => void (a.loads = [{ ...a.loads[0]!, state: "running" }])).arrived!.tone).toBe("notFinal");
+  });
+
+  it("says so when the rows do not add up", () => {
+    expect(rows((a) => void (a.rows.read += 3)).arrived).toMatchObject({ tone: "attention", status: "Does not add up" });
+    expect(rows((a) => void (a.rows.read += 3)).arrived!.text).toContain("The difference is 3.");
+  });
+
+  it("states what is owed without judging it, net of credits, and nothing when nothing is open", () => {
+    const s = openItemPositions(fixtures(), ["EUR", "USD"]).receivables.steps;
+    expect(rows().owed).toMatchObject({ tone: null, status: null });
+    expect(rows().owed!.text).toBe(`${s.map((x) => formatMoney(x.balance, "en-GB")).join(" and ")}, after credit notes and overpayments. Open invoices: ${s.map((x) => formatMoney(x.invoices, "en-GB")).join(" and ")}.`);
+    const none = rows(() => {}, progress(0, 0), { ...fixtures(), invoices: [] });
+    expect([none.owed!.text, none.owe!.text]).toEqual(["Nothing is open.", "Nothing is open."]);
+    expect(none.questions).toMatchObject({ text: "There are no questions.", tone: "verified" });
+  });
+
+  it("all questions answered", () => {
+    expect(rows(() => {}, progress(0, 30)).questions).toMatchObject({ text: "30 of 30 answered.", tone: "verified" });
   });
 });

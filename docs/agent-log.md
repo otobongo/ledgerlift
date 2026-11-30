@@ -387,3 +387,11 @@ What they got wrong: _(Otobong to fill in)_
 - **What was wrong, and how it was caught:** Otobong could not read the line, so neither could a finance lead. The orchestrator also called it an AI model; the data only says model.
 - **What Otobong changed or overrode:** the wording.
 - **Transcript:** not exported.
+
+## 2026-11-30, Managing director figures (orchestrator)
+
+- **Task and agent:** Otobong looked at the managing director page on the full data and said it could be better. Built by the orchestrator, no sub-agents, no separate test agent (usage).
+- **What came back:** 389 of 389 tests, typecheck clean; checked in the browser on the sample at 1440 and 375.
+- **What was wrong, and how it was caught:** the account totals the agents had built for the managing director were misleading (invoice postings only; assets of paid invoices still counted, revenue shown negative), and the label the orchestrator had added to receivables hours earlier was clumsy. Otobong caught the page; the orchestrator found the cause. Tests that asserted the old list and the totals now assert the new table and that the totals are gone.
+- **What Otobong changed or overrode:** asked for a better page and approved the table.
+- **Transcript:** not exported.

@@ -21,13 +21,14 @@ describe("positions per role", () => {
     expect(acc.getByRole("button", { name: "Open source of Account 1200" })).toBeInTheDocument();
     expect(acc.getByRole("columnheader", { name: "Balance (EUR)" })).toBeInTheDocument();
     expect(acc.getByText("All accounts")).toBeInTheDocument();
+    expect(acc.getByText(/Payments and opening balances are not included/)).toBeInTheDocument();
   });
 
-  it("the managing director sees account totals by type only: no account numbers, no open items per partner", async () => {
+  it("the managing director sees no account totals or numbers, no open items per partner", async () => {
     install({ events: handed });
     renderAt("/overview", "owner");
-    expect(await screen.findByRole("heading", { level: 3, name: "Account totals by type" })).toBeInTheDocument();
-    expect(screen.getByText("Assets")).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 2, name: "The migration in figures" })).toBeInTheDocument();
+    for (const w of ["Account totals by type", "Assets", "Liabilities", "Revenue", "Expenses"]) expect(screen.queryByText(w)).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Open source of Account \d+/ })).not.toBeInTheDocument();
     expect(screen.queryByText(/Receivables: customers owe you/)).not.toBeInTheDocument();
   });

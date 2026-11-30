@@ -163,6 +163,9 @@
         "status": "Status"
       },
       "q": {
+        "owed": "What do customers owe you?",
+        "owe": "What do you owe suppliers?",
+        "questions": "How far are the questions?",
         "arrived": "Did everything arrive?",
         "wrong": "Did anything go wrong?",
         "balance": "Do the books balance?",
@@ -182,10 +185,12 @@
         "resolved": "Resolved",
         "allMatched": "All matched",
         "clear": "Clear",
+        "waitingAnswers": "Waiting for answers",
         "waiting": "Waiting for you"
       },
       "notChecked": "Not checked here: opening balances and the old system's own totals.",
       "label": {
+        "openInvoices": "Open invoices",
         "duplicates": "{count} duplicate rows removed",
         "failedLoad": "the failed load",
         "both": "Debits and credits {amount}",
@@ -353,6 +358,22 @@
         "matchBelow": {
           "one": "{n} payment match is below the review line.",
           "other": "{n} payment matches are below the review line."
+        }
+      },
+      "owed": {
+        "none": "Nothing is open.",
+        "plain": "{amount}.",
+        "net": "{amount}, after credit notes and overpayments.",
+        "gross": "Open invoices: {amount}."
+      },
+      "owe": {
+        "none": "Nothing is open."
+      },
+      "overview": {
+        "arrived": "{invoices} invoices, credit notes included, and {bank} bank transactions. Of the invoice rows, {rejected}.",
+        "questions": {
+          "one": "{answered} of {total} answered.",
+          "other": "{answered} of {total} answered."
         }
       },
       "left": {
@@ -748,7 +769,7 @@
   },
   "acc": {
     "title": "Account balances",
-    "hint": "From every posting line, read-only. Balance is debit minus credit; no months.",
+    "hint": "From every invoice posting line, read-only. Payments and opening balances are not included. Balance is debit minus credit; no months.",
     "col": {
       "account": "Account",
       "name": "Name",
@@ -765,8 +786,6 @@
       "unknown": "Not in the chart of accounts"
     },
     "subtotal": "Total {type}",
-    "total": "All accounts",
-    "ownerTitle": "Account totals by type",
-    "ownerHint": "Totals from every posting line, in {currency}."
+    "total": "All accounts"
   }
 }

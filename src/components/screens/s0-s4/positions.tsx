@@ -413,33 +413,3 @@ export function AccountBalancesSection({ defaultOpen }: { defaultOpen: boolean }
   );
 }
 
-/** Managing director: only the totals per account type, no account list. */
-export function AccountTypeTotals() {
-  const t = useWords();
-  const f = useFormat();
-  const data = useEngineData();
-  const b = useMemo(() => (data ? accountBalances(data) : null), [data]);
-  if (!b) return null;
-  return (
-    <div className="flex flex-col gap-2">
-      <p className="text-sm text-muted-foreground">{t("acc.ownerHint", { currency: b.currency })}</p>
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>{t("acc.col.type")}</TableHead>
-            <TableHead className={NUM}>{t("acc.col.balance", { currency: b.currency })}</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {b.groups.map((g) => (
-            <TableRow key={g.type}>
-              <TableCell>{t(`acc.type.${["asset", "liability", "revenue", "expense"].includes(g.type) ? g.type : "unknown"}`)}</TableCell>
-              <TableCell className={NUM}>{f.money(g.balance, { code: false })}</TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </div>
-  );
-}
-

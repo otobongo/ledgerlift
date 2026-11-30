@@ -274,6 +274,12 @@ Project rules (data access, numbers, git, no external calls, config not code, sc
 - **Why:** the summary gives a brief view before a lot of data and communicates trust. Other reasons not stated.
 - **Rejected:** the alternatives above.
 
+### 2026-11-30: Managing director page
+- **Decision:** one table in the Summary tab's style replaces the details list and the account totals by type; what customers owe is shown after credit notes and overpayments; the lines under "What needs you" carry the question number. The account balances for the finance lead and the tax advisor say that payments and opening balances are not included.
+- **Options considered:** keep the details list and the account totals.
+- **Why:** Otobong said the page "can be better". The account totals add up invoice postings only, so they do not show what the company owns, and revenue carried a minus sign.
+- **Rejected:** account totals for the managing director (replaces the 2026-11-29 build).
+
 ## Open
 
 - Which invoice version counts when the booked one is not the latest (O10; the source panel shows both without a verdict)

@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useFormat, useWords } from "@/app/data";
 import type { SummaryPhrase, SummaryRow, SummarySection, SummarySlot } from "@/domain/migrationSummary";
-import { QuestionsLink } from "@/components/screens/s5-s9/ui";
+import { MoneyList, QuestionsLink } from "@/components/screens/s5-s9/ui";
 import { Fig, SectionHeading, StateWord, fill } from "./shared";
 
 export const VIEW_PARAM = "view";
@@ -22,6 +22,7 @@ function Slot({ slot }: { slot: SummarySlot }) {
   const t = useWords();
   const f = useFormat();
   if (slot.type === "phrase") return <Phrase phrase={slot.phrase} />;
+  if (slot.type === "moneys") return <MoneyList list={slot.list} {...(slot.trace ? { trace: (c: string) => `${slot.trace}${c}` } : {})} {...(slot.label ? { label: t(`s1.sum.label.${slot.label}`) } : {})} />;
   const text = slot.type === "money" ? f.money(slot.value) : f.count(slot.value);
   if (slot.type === "count" && slot.questions) return <QuestionsLink label={t("s59.l.openQuestions")}>{text}</QuestionsLink>;
   if (!slot.trace) return <span className="tabular-nums">{text}</span>;
@@ -47,11 +48,11 @@ function SectionLink({ section, children }: { section: SummarySection; children:
   );
 }
 
-export function MigrationSummary({ rows }: { rows: SummaryRow[] }) {
+export function MigrationSummary({ rows, id = "s1-summary", title, note }: { rows: SummaryRow[]; id?: string; title?: string; note?: string }) {
   const t = useWords();
   return (
-    <section aria-labelledby="s1-summary" className="surface flex flex-col gap-4">
-      <SectionHeading id="s1-summary">{t("s1.sum.title")}</SectionHeading>
+    <section aria-labelledby={id} className="surface flex flex-col gap-4">
+      <SectionHeading id={id}>{title ?? t("s1.sum.title")}</SectionHeading>
       <Table className="stack-table">
         <TableHeader>
           <TableRow>
@@ -78,13 +79,13 @@ export function MigrationSummary({ rows }: { rows: SummaryRow[] }) {
                 {r.section && <SectionLink section={r.section}>{t(`s1.sum.link.${r.section}`)}</SectionLink>}
               </TableCell>
               <TableCell data-label={t("s1.sum.col.status")} className="align-top">
-                <StateWord tone={r.tone}>{t(r.status)}</StateWord>
+                {r.tone && r.status ? <StateWord tone={r.tone}>{t(r.status)}</StateWord> : null}
               </TableCell>
             </TableRow>
           ))}
         </TableBody>
       </Table>
-      <p className="text-sm text-muted-foreground">{t("s1.sum.notChecked")}</p>
+      <p className="text-sm text-muted-foreground">{note ?? t("s1.sum.notChecked")}</p>
     </section>
   );
 }

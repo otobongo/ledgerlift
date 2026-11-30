@@ -3,6 +3,8 @@ import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ev, install, renderAt } from "./harness";
 import { fixtures, testConfig } from "../../fixtures";
+import { formatMoney } from "@/domain/money";
+import { openItemPositions } from "@/domain/positions";
 import { isAboveDirectorAmount } from "@/domain/rules";
 
 const OWNER = "owner";
@@ -32,10 +34,23 @@ describe("S9 managing director overview", () => {
       expect(needs.queryByText(/\bD\d{4}\b/)).not.toBeInTheDocument();
       expect(needs.queryByRole("button", { name: /\bD\d{4}\b/ })).not.toBeInTheDocument();
     }
-    const details = within(screen.getByRole("heading", { level: 2, name: "Details" }).closest("section")!);
-    expect(details.getByText("Receivables, before credit notes and overpayments")).toBeInTheDocument();
-    expect(details.getByText("Bank matched").nextElementSibling?.textContent).toBe("27 of 37 transactions, 10 not matched");
-    expect(details.getByRole("button", { name: "Open source of Books balance" })).toHaveTextContent("Balanced");
+    const details = within(screen.getByRole("heading", { level: 2, name: "The migration in figures" }).closest("section")!);
+    const cells = (q: string) => [...details.getByText(q).closest("tr")!.querySelectorAll("td")].map((c) => c.textContent);
+    const pos = openItemPositions(fixtures(), ["EUR", "USD"]);
+    const m = (x: Parameters<typeof formatMoney>[0]) => formatMoney(x, "en-GB");
+    const eur = pos.receivables.steps[0]!;
+    expect(cells("What do customers owe you?")[1]).toContain(`${m(eur.balance)} and ${m(pos.receivables.steps[1]!.balance)}, after credit notes and overpayments.`);
+    expect(details.getAllByRole("button", { name: "Open source of Open invoices" })[0]).toHaveTextContent(m(eur.invoices));
+    expect(cells("What do customers owe you?")[2]).toBe("");
+    expect(cells("What do you owe suppliers?")[1]).toBe(`${m(pos.payables.steps[0]!.balance)}.`);
+    expect(cells("Do the payments match?").slice(1)).toEqual(["27 of 37 bank transactions are matched. 10 are not.", "Attention"]);
+    expect(cells("Do the books balance?")[2]).toBe("Balanced");
+    expect(details.getByRole("button", { name: /Debits and credits|Debits/ })).toHaveTextContent(/^EUR /);
+    expect(cells("How far are the questions?").slice(1)).toEqual(["0 of 30 answered.", "Waiting for answers"]);
+    // Names are hidden: each line in the list above still reads differently.
+    const lines = needs.queryAllByText(/, question \d+$/).map((e) => e.textContent);
+    expect(lines).toHaveLength(above.length);
+    expect(new Set(lines).size).toBe(above.length);
   });
 
   it("answers did the move work in one sentence with its reason, and says loads the way the arrival screen does", async () => {
@@ -43,8 +58,10 @@ describe("S9 managing director overview", () => {
     renderAt("/overview", OWNER);
     await screen.findByRole("heading", { level: 1, name: "Overview" });
     expect(screen.getByRole("status")).toHaveTextContent("Not yet: the books balance and all data is loaded, but questions are still open.");
-    const details = within(screen.getByRole("heading", { level: 2, name: "Details" }).closest("section")!);
-    expect(details.getByText("Everything loaded.")).toBeInTheDocument();
+    const details = within(screen.getByRole("heading", { level: 2, name: "The migration in figures" }).closest("section")!);
+    const cells = [...details.getByText("Did everything arrive?").closest("tr")!.querySelectorAll("td")].map((c) => c.textContent);
+    expect(cells[1]).toBe("35 invoices, credit notes included, and 37 bank transactions. Of the invoice rows, none were rejected.");
+    expect(cells[2]).toBe("Adds up");
     expect(document.body.textContent).not.toMatch(/\b\d+ of \d+ loads\b/);
   });
 
