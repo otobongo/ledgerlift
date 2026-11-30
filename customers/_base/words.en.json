@@ -3,7 +3,6 @@
     "productName": "Migration review",
     "demoSwitch": "Demo: switch user",
     "switchUser": "Switch user",
-    "demoSwitchHint": "This is a demo. Pick a person to see the app as they would.",
     "signedInAs": "Signed in as {name}",
     "skipToContent": "Skip to content",
     "loading": "Loading",

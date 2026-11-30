@@ -8,17 +8,13 @@
     }
   },
   "s0": {
-    "intro": "Pick who you are for this demo. Each person lands on the screen their role needs first.",
+    "title": "Your books have moved. Check them before you rely on them.",
+    "intro": "See what arrived, answer what only you can decide, and open any number to its source.",
+    "who": "Who is looking?",
     "noUsers": "No users are set up for this customer. Add them in the customer config.",
-    "pick": "Pick a user to continue.",
-    "signedInAs": "Signed in as {name}, {role}. Opens {screen}.",
-    "usersTitle": "Users in this customer config",
-    "col": {
-      "user": "User",
-      "role": "Role",
-      "lands": "Lands on"
-    },
-    "whoAndWhen": "Every saved answer and note carries the user's name and the time."
+    "opens": "Opens {screen}",
+    "signedInAs": "Signed in as {name}, {role}.",
+    "demo": "This is a demo: pick a person instead of signing in. Every saved answer and note carries that person's name and the time."
   },
   "s1": {
     "status": {
@@ -387,6 +383,7 @@
       "one": "{count} stayed open.",
       "other": "{count} stayed open."
     },
+    "bulkUndoFailed": "The bulk action was not undone.",
     "bulkFailed": "The suggestions were not accepted. Nothing was saved.",
     "selectEligible": {
       "one": "Select the {count} that can be accepted",

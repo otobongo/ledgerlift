@@ -72,7 +72,8 @@ export function QueueList({ selectedId, failedIds, notice }: { selectedId: strin
   const [closed, setClosed] = useState<Set<string>>(new Set());
   const [busy, setBusy] = useState(false);
   const [bulkError, setBulkError] = useState<ErrorInfo | null>(null);
-  const [done, setDone] = useState<string | null>(null);
+  const [done, setDone] = useState<{ text: string; bulkId: string | null } | null>(null);
+  const [undoError, setUndoError] = useState<ErrorInfo | null>(null);
 
   const { groups, filtered } = useFilteredGroups();
   const canBulk = !!user?.can("bulkAccept");
@@ -113,12 +114,27 @@ export function QueueList({ selectedId, failedIds, notice }: { selectedId: strin
       const r = await actions.bulkAccept(chosen);
       const now = new Date().toISOString();
       const who = user?.user.name ?? "";
-      setDone(
-        [t("s2.bulkDone", { count: r.accepted.length, name: who, date: f.date(now), time: f.time(now) }), r.skipped.length ? t("s2.bulkSkipped", { count: r.skipped.length }) : ""].filter(Boolean).join(" "),
-      );
+      const text = [t("s2.bulkDone", { count: r.accepted.length, name: who, date: f.date(now), time: f.time(now) }), r.skipped.length ? t("s2.bulkSkipped", { count: r.skipped.length }) : ""].filter(Boolean).join(" ");
+      // The bulk action's id, so it can be undone as one step.
+      const bulkId = r.answers.versions.findLast((v) => v.kind === "bulk" && r.accepted.includes(v.decisionId))?.bulkId ?? null;
+      setUndoError(null);
+      setDone({ text, bulkId });
       setPicked(new Set());
     } catch (e) {
       setBulkError(describeError(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function undoBulk(bulkId: string) {
+    setBusy(true);
+    setUndoError(null);
+    try {
+      await actions.undo({ bulkId });
+      setDone(null);
+    } catch (e) {
+      setUndoError(describeError(e));
     } finally {
       setBusy(false);
     }
@@ -150,7 +166,25 @@ export function QueueList({ selectedId, failedIds, notice }: { selectedId: strin
   return (
     <div className="surface flex flex-col gap-4">
       {notice}
-      {done && <Notice tone="changed">{done}</Notice>}
+      {done && (
+        <Notice
+          tone="changed"
+          actions={
+            done.bulkId ? (
+              <Button size="sm" variant="outline" onClick={() => void undoBulk(done.bulkId!)} disabled={busy}>
+                {t("actions.undoBulk")}
+              </Button>
+            ) : undefined
+          }
+        >
+          {done.text}
+          {undoError && (
+            <span role="alert" className="mt-1 block text-failed">
+              {t("s2.bulkUndoFailed")} {t(undoError.key)}
+            </span>
+          )}
+        </Notice>
+      )}
       {bulkError && (
         <Notice
           tone="failed"

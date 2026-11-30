@@ -6,7 +6,7 @@ A new customer is a new folder. No code is copied and none changes.
 2. **Edit `customers/<new-id>/config.json`.** These keys are the whole difference between two customers:
    - `id`, `company.name`, `company.shortName`.
    - `locale`: `numberLocale` and `dateLocale` (for example `de-DE` gives `EUR 1.234,50`), `timeZone`.
-   - `users` and `roles`: who can sign in in the demo, what each role is called (`label`), which screens it sees, what it may do (`capabilities`), and which personal fields it sees (`fields`: `show`, `mask` or `hide`).
+   - `users` and `roles`: who can sign in in the demo, what each role is called (`label`), its sentence on the start page (`purpose`), which screens it sees, what it may do (`capabilities`), and which personal fields it sees (`fields`: `show`, `mask` or `hide`).
    - `thresholds`: the review line, the confidence bands, the bulk-accept limit and the amount above which the managing director sees a question.
    - `rules.changesVat`: the question types that can change VAT. `ranking`: how the question list is ordered.
    - `brand.primary`: the main colour. Under 4.5:1 contrast on white it falls back to stone-900 with a warning at start-up.
